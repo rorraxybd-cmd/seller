@@ -434,7 +434,7 @@ body { display: flex; flex-direction: column; align-items: center; justify-conte
 <input type="text" class="form-control" id="product_sku" maxlength="32" placeholder="e.g. ROR-AB12CD" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9\-_]/g, ''); currentProductSKU = this.value;" required style="text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
 <button type="button" onclick="generateSKU()" class="btn-secondary" style="padding: 8px 12px; white-space: nowrap; font-size: 0.65rem;"><i class="fa-solid fa-bolt"></i> AUTO</button>
 </div>
-<p style="font-size: 0.58rem; color: var(--text-gray); margin-top: 5px; text-transform: none;">SKU দিয়ে Cloudflare R2-তে ফাইলগুলো আলাদা ফোল্ডারে সাজানো হবে।</p>
+<p style="font-size: 0.58rem; color: var(--text-gray); margin-top: 5px; text-transform: none;"></p>
 </div>
 <div class="preview-container" id="image-preview"></div>
 <div class="upload-box" onclick="document.getElementById('image-file-input').click();" style="margin-bottom: 8px;">
