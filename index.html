@@ -56,8 +56,6 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .custom-req-prod{display:flex;align-items:center;gap:10px}
 .custom-req-prod img{width:44px;height:44px;border-radius:10px;object-fit:cover}
 .customer-note-box{background:rgba(0,0,0,.6);border-left:3px solid var(--gold-solid);padding:9px 11px;border-radius:8px;font-size:.73rem;color:#f1f1f5;text-transform:none;line-height:1.4}
-.offer-price-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,42,133,.14);border:1px solid rgba(255,42,133,.35);color:#ff6eb0;padding:4px 9px;border-radius:8px;font-size:.66rem;font-weight:800}
-.net-earn-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(46,213,115,.12);border:1px solid rgba(46,213,115,.3);color:#4ade80;padding:4px 9px;border-radius:8px;font-size:.64rem;font-weight:700}
 .commission-notice{background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.25);border-radius:10px;padding:9px 11px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.66rem;color:#e5e7eb;text-transform:none}
 .net-preview-strip{margin-top:8px;padding:7px 10px;border-radius:8px;background:rgba(46,213,115,.08);border:1px solid rgba(46,213,115,.22);display:flex;align-items:center;justify-content:space-between;font-size:.64rem;color:#4ade80;font-weight:700;text-transform:none}
 .pagination-bar{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
@@ -271,9 +269,9 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 
 <div id="settings-panel-payout" style="display:none;width:100%">
 <div class="info-card">
-<div class="info-card-title"><span><i class="fa-solid fa-hand-holding-dollar"></i> PAYOUT &amp; WITHDRAW</span><span style="font-size:.6rem;color:var(--pink)">15% PLATFORM &amp; AFFILIATE FEE</span></div>
+<div class="info-card-title"><span><i class="fa-solid fa-hand-holding-dollar"></i> PAYOUT &amp; WITHDRAW</span><span style="font-size:.6rem;color:var(--pink)">RETAIL 15% | WHOLESALE 7% FEE</span></div>
 <div class="stat-card" style="max-width:210px;margin:0 auto 12px auto;padding:12px">
-<h3 class="gold-title">NET AVAILABLE BALANCE (85%)</h3>
+<h3 class="gold-title">NET AVAILABLE BALANCE</h3>
 <div class="value" id="payoutBalanceVal">$0.00</div>
 </div>
 <div style="max-width:440px;margin:0 auto;background:var(--surface);padding:14px;border-radius:12px">
@@ -299,7 +297,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 <div class="form-grid" style="margin-bottom:8px">
 <div class="stat-card"><h3 class="gold-title">PENDING</h3><span id="statPendingShipments" style="font-size:.85rem;color:#facc15">0</span></div>
 <div class="stat-card"><h3 class="gold-title">COMPLETED</h3><span id="statCompletedOrders" style="font-size:.85rem;color:#4ade80">0</span></div>
-<div class="stat-card" style="grid-column:span 2"><h3 class="gold-title">NET EARNINGS (AFTER 15% FEE)</h3><span id="statStoreEarnings" style="font-size:.85rem;color:var(--gold-solid)">$0.00</span></div>
+<div class="stat-card" style="grid-column:span 2"><h3 class="gold-title">NET EARNINGS</h3><span id="statStoreEarnings" style="font-size:.85rem;color:var(--gold-solid)">$0.00</span></div>
 </div>
 <div class="table-responsive">
 <table class="seller-table">
@@ -383,49 +381,76 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 </div>
 </div>
 
+<!-- STEP 4: RETAIL (AUTO-SYNCED TO SAMPLE) & WHOLESALE 3-PRICE WITH QUANTITY -->
 <div class="step-section" id="upload-step-4" style="display:none;width:100%">
 <div class="info-card">
-<div class="info-card-title"><span><i class="fa-solid fa-tag"></i> STEP 4: RETAIL &amp; WHOLESALE RANGE</span></div>
+<div class="info-card-title"><span><i class="fa-solid fa-tag"></i> STEP 4: RETAIL &amp; WHOLESALE PRICING</span></div>
 <button type="button" class="btn-secondary" onclick="prevUploadStep(3)" style="margin-bottom:10px"><i class="fa-solid fa-arrow-left"></i> BACK</button>
 <div class="commission-notice">
-<span><i class="fa-solid fa-circle-info" style="color:var(--gold-solid)"></i> Total Platform &amp; Affiliate Commission: <strong style="color:var(--gold-solid)">15%</strong></span>
-<span style="color:#4ade80;font-weight:700">Seller Net Payout: 85%</span>
+<span><i class="fa-solid fa-circle-info" style="color:var(--gold-solid)"></i> Retail Fee: <strong style="color:var(--gold-solid)">15%</strong> (8% Platform + 7% Affiliate)</span>
+<span style="color:#4ade80;font-weight:700">Wholesale Fee: 7% (5% + 2%)</span>
 </div>
+
+<!-- RETAIL / SAMPLE (1 PC) PRICE — SETS BOTH RETAIL & WHOLESALE SAMPLE -->
 <div class="pricing-sub-box" id="retail-price-row">
-<div class="pricing-sub-header"><span><i class="fa-solid fa-store"></i> RETAIL RANGE (MIN – MAX)</span></div>
-<div class="form-grid">
-<div class="form-group"><label>MIN PRICE (USD $)<span class="req-star">*</span></label><input type="number" step="0.01" min="0" class="form-control" id="retail_min_price" placeholder="12.00" inputmode="decimal" oninput="updateNetCommissionPreview()"></div>
-<div class="form-group"><label>MAX PRICE (USD $)<span class="req-star">*</span></label><input type="number" step="0.01" min="0" class="form-control" id="retail_max_price" placeholder="18.00" inputmode="decimal" oninput="updateNetCommissionPreview()"></div>
+<div class="pricing-sub-header">
+<span><i class="fa-solid fa-store"></i> RETAIL &amp; SAMPLE (1 PC) PRICE</span>
+<span style="color:#34d399">FREE SHIPPING</span>
 </div>
 <div class="form-grid" style="margin-bottom:0">
-<div class="form-group"><label>MIN PRICE (BDT ৳)<span class="req-star">*</span></label><input type="number" step="1" min="0" class="form-control" id="retail_min_price_bdt" placeholder="1000" inputmode="numeric" oninput="updateNetCommissionPreview()"></div>
-<div class="form-group"><label>MAX PRICE (BDT ৳)<span class="req-star">*</span></label><input type="number" step="1" min="0" class="form-control" id="retail_max_price_bdt" placeholder="1500" inputmode="numeric" oninput="updateNetCommissionPreview()"></div>
+<div class="form-group">
+<label>RETAIL / SAMPLE PRICE (USD $)<span class="req-star">*</span></label>
+<input type="number" step="0.01" min="0" class="form-control" id="retail_min_price" placeholder="15.00" inputmode="decimal" oninput="syncRetailSamplePrice();updateNetCommissionPreview()">
+<input type="hidden" id="retail_max_price" value="0">
+</div>
+<div class="form-group">
+<label>RETAIL PRICE (BDT ৳)<span class="req-star">*</span></label>
+<input type="number" step="1" min="0" class="form-control" id="retail_min_price_bdt" placeholder="1800" inputmode="numeric" oninput="syncRetailSamplePrice();updateNetCommissionPreview()">
+<input type="hidden" id="retail_max_price_bdt" value="0">
+</div>
 </div>
 <div class="net-preview-strip">
-<span>You Receive (85% Net):</span>
-<span id="retailNetPreviewText">$0 – $0 | ৳0 – ৳0</span>
+<span>Retail Net Payout (85%):</span>
+<span id="retailNetPreviewText">$0.00 | ৳0</span>
 </div>
 </div>
+
+<!-- WHOLESALE 3-PRICE SYSTEM (SAMPLE 1 PC + TIER 1 QTY + TIER 2 QTY) -->
 <div class="pricing-sub-box" id="wholesale-price-row" style="display:none">
-<div class="pricing-sub-header"><span><i class="fa-solid fa-boxes-stacked"></i> WHOLESALE RANGE (MIN – MAX)</span></div>
+<div class="pricing-sub-header">
+<span><i class="fa-solid fa-boxes-stacked"></i> WHOLESALE 3-PRICE TIERS (USD $)</span>
+<span id="wholesaleSampleMirrorBadge" style="color:var(--gold-solid)">SAMPLE (1 PC): $0.00</span>
+</div>
 <div class="form-grid">
-<div class="form-group"><label>MIN WHOLESALE (USD $)</label><input type="number" step="0.01" min="0" class="form-control" id="wholesale_min_price" placeholder="8.00" inputmode="decimal" oninput="updateNetCommissionPreview()"></div>
-<div class="form-group"><label>MAX WHOLESALE (USD $)</label><input type="number" step="0.01" min="0" class="form-control" id="wholesale_max_price" placeholder="11.00" inputmode="decimal" oninput="updateNetCommissionPreview()"></div>
+<div class="form-group">
+<label>TIER 1 QUANTITY (MOQ PCS)<span class="req-star">*</span></label>
+<input type="number" min="2" class="form-control" id="moq_units" placeholder="10" value="10" inputmode="numeric" oninput="updateNetCommissionPreview()">
+</div>
+<div class="form-group">
+<label>TIER 1 PRICE (USD $)<span class="req-star">*</span></label>
+<input type="number" step="0.01" min="0" class="form-control" id="wholesale_min_price" placeholder="11.00" inputmode="decimal" oninput="updateNetCommissionPreview()">
+</div>
 </div>
 <div class="form-grid" style="margin-bottom:0">
-<div class="form-group"><label>MIN WHOLESALE (BDT ৳)</label><input type="number" step="1" min="0" class="form-control" id="wholesale_min_price_bdt" placeholder="700" inputmode="numeric" oninput="updateNetCommissionPreview()"></div>
-<div class="form-group"><label>MAX WHOLESALE (BDT ৳)</label><input type="number" step="1" min="0" class="form-control" id="wholesale_max_price_bdt" placeholder="950" inputmode="numeric" oninput="updateNetCommissionPreview()"></div>
+<div class="form-group">
+<label>TIER 2 QUANTITY (BULK PCS)<span class="req-star">*</span></label>
+<input type="number" min="3" class="form-control" id="wholesale_tier2_qty" placeholder="50" value="50" inputmode="numeric" oninput="updateNetCommissionPreview()">
+</div>
+<div class="form-group">
+<label>TIER 2 PRICE (USD $)<span class="req-star">*</span></label>
+<input type="number" step="0.01" min="0" class="form-control" id="wholesale_max_price" placeholder="9.00" inputmode="decimal" oninput="updateNetCommissionPreview()">
+</div>
 </div>
 <div class="net-preview-strip">
-<span>You Receive (85% Net):</span>
-<span id="wholesaleNetPreviewText">$0 – $0 | ৳0 – ৳0</span>
+<span>Wholesale Net (93%):</span>
+<span id="wholesaleNetPreviewText">Sample: $0.00 | T1: $0.00 | T2: $0.00</span>
 </div>
 </div>
+
 <div class="form-grid" style="margin-top:6px">
 <div class="form-group"><label>TARGET COUNTRY<span class="req-star">*</span></label><select id="target_country" class="form-select"></select></div>
 <div class="form-group"><label>DISCOUNT (%)<span class="req-star">*</span></label><input type="number" min="0" max="100" class="form-control" id="discount_rate" placeholder="10" required inputmode="numeric"></div>
-<div class="form-group" id="moq-input-group" style="display:none"><label>MOQ</label><input type="number" min="1" class="form-control" id="moq_units" placeholder="10" value="1" inputmode="numeric"></div>
-<div class="form-group"><label>STOCK<span class="req-star">*</span></label><input type="number" min="1" class="form-control" id="stock_count" placeholder="100" value="10" required inputmode="numeric"></div>
+<div class="form-group full-width"><label>STOCK<span class="req-star">*</span></label><input type="number" min="1" class="form-control" id="stock_count" placeholder="100" value="10" required inputmode="numeric"></div>
 </div>
 <div style="margin-top:10px;text-align:right"><button type="button" class="btn-gold" onclick="nextUploadStep(5)">NEXT <i class="fa-solid fa-arrow-right"></i></button></div>
 </div>
@@ -463,7 +488,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 <div class="info-card-title"><span><i class="fa-solid fa-boxes-packing"></i> PRODUCT INVENTORY (MAX 50)</span><span id="pageIndicatorText" style="font-size:.62rem;color:var(--gold-solid)">PAGE 1</span></div>
 <div class="table-responsive">
 <table class="seller-table">
-<thead><tr><th>#</th><th>PRODUCT</th><th>CATEGORY</th><th>RANGE ($ / ৳)</th><th>STOCK</th><th>ACTIONS</th></tr></thead>
+<thead><tr><th>#</th><th>PRODUCT</th><th>CATEGORY</th><th>PRICING ($ / ৳)</th><th>STOCK</th><th>ACTIONS</th></tr></thead>
 <tbody id="desktopTableBody"><tr><td colspan="6" style="text-align:center;padding:16px;color:var(--gray)">LOADING...</td></tr></tbody>
 </table>
 </div>
@@ -531,7 +556,7 @@ const COUNTRY_DATA=[{c:'us',d:'+1',n:'United States'},{c:'af',d:'+93',n:'Afghani
 const getFlag=cc=>(!cc||cc.length!==2)?'🌐':String.fromCodePoint(...cc.toUpperCase().split('').map(c=>127397+c.charCodeAt()));
 function populateCountrySelects(){const dSel=document.getElementById('countryDialCode'),tSel=document.getElementById('target_country'),cSel=document.getElementById('countrySelect');if(dSel){const seen=new Set();let h='';COUNTRY_DATA.forEach(c=>{if(!seen.has(c.d)){seen.add(c.d);h+=`<option value="${c.d}"${c.c==='bd'?' selected':''}>${getFlag(c.c)} ${c.d}</option>`;}});dSel.innerHTML=h;}if(tSel){tSel.innerHTML=COUNTRY_DATA.map(c=>`<option value="${c.c}"${c.c==='bd'?' selected':''}>${getFlag(c.c)} ${c.n.toUpperCase()}</option>`).join('');}if(cSel){cSel.innerHTML=COUNTRY_DATA.map(c=>`<option value="${c.n}"${c.c==='bd'?' selected':''}>${c.n}</option>`).join('');}}
 
-const MAX_SELLER_PRODUCTS=50,ITEMS_PER_PAGE=20,COMMISSION_RATE=15,NET_MULTIPLIER=(100-COMMISSION_RATE)/100;
+const MAX_SELLER_PRODUCTS=50,ITEMS_PER_PAGE=20,RETAIL_COMMISSION_RATE=15,RETAIL_NET_MULTIPLIER=(100-RETAIL_COMMISSION_RATE)/100,WHOLESALE_COMMISSION_RATE=7,WHOLESALE_NET_MULTIPLIER=(100-WHOLESALE_COMMISSION_RATE)/100;
 let cachedSellerProducts=[],currentProductPage=1,customBoxPollTimer=null,lastPendingCustomCount=0,approvalPollTimer=null;
 const chartInstances={};
 let currentUploadStep=1,selectedModeValue="retail",uploadedImageUrls=[],uploadedVideoUrl="",currentProductSKU="",generatedMagicCode='',temporarySellerEmail='',temporarySellerPhone='';
@@ -548,18 +573,27 @@ const isAuthenticEmail=e=>{const b=['tempmail','10minutemail','throwaway','maili
 const isSellerVerifiedAndComplete=()=>localStorage.getItem('rorraxy_seller_verified')==='true'&&localStorage.getItem('rorraxy_seller_info_completed')==='true';
 const isSellerApproved=()=>((localStorage.getItem('rorraxy_seller_approval_status')||currentApprovalStatus)||'pending').toLowerCase()==='approved';
 
-function formatRangeDisplay(min,max,sym,isBdt=false){const a=isBdt?Math.round(parseFloat(min)||0):Number((parseFloat(min)||0).toFixed(2)),b=isBdt?Math.round(parseFloat(max)||0):Number((parseFloat(max)||0).toFixed(2)),f=n=>isBdt?n.toLocaleString('en-US'):n.toString();if(a<=0&&b<=0)return`${sym}0`;if(b<=a)return`${sym}${f(a)}`;return`${sym}${f(a)} – ${sym}${f(b)}`;}
+function syncRetailSamplePrice(){
+    const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
+    const rBdtIn=document.getElementById('retail_min_price_bdt').value;
+    const rBdt=rBdtIn!==""?Math.round(parseFloat(rBdtIn)):Math.round(rUsd*120);
+    document.getElementById('retail_max_price').value=rUsd;
+    document.getElementById('retail_max_price_bdt').value=rBdt;
+    const mirror=document.getElementById('wholesaleSampleMirrorBadge');
+    if(mirror)mirror.innerText=`SAMPLE (1 PC): $${rUsd.toFixed(2)}`;
+}
 
 function updateNetCommissionPreview(){
-    const rMin=parseFloat(document.getElementById('retail_min_price').value)||0,rMax=Math.max(parseFloat(document.getElementById('retail_max_price').value)||0,rMin);
-    const rMinBIn=document.getElementById('retail_min_price_bdt').value,rMaxBIn=document.getElementById('retail_max_price_bdt').value;
-    const rMinB=rMinBIn!==""?parseFloat(rMinBIn):Math.round(rMin*120),rMaxB=rMaxBIn!==""?parseFloat(rMaxBIn):Math.round(rMax*120);
-    document.getElementById('retailNetPreviewText').innerText=`${formatRangeDisplay(rMin*NET_MULTIPLIER,rMax*NET_MULTIPLIER,'$',false)} | ${formatRangeDisplay(rMinB*NET_MULTIPLIER,rMaxB*NET_MULTIPLIER,'৳',true)}`;
+    const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
+    const rBdtIn=document.getElementById('retail_min_price_bdt').value;
+    const rBdt=rBdtIn!==""?Math.round(parseFloat(rBdtIn)):Math.round(rUsd*120);
+    document.getElementById('retailNetPreviewText').innerText=`$${(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2)} | ৳${Math.round(rBdt*RETAIL_NET_MULTIPLIER).toLocaleString('en-US')}`;
 
-    const wMin=parseFloat(document.getElementById('wholesale_min_price').value)||0,wMax=Math.max(parseFloat(document.getElementById('wholesale_max_price').value)||0,wMin);
-    const wMinBIn=document.getElementById('wholesale_min_price_bdt').value,wMaxBIn=document.getElementById('wholesale_max_price_bdt').value;
-    const wMinB=wMinBIn!==""?parseFloat(wMinBIn):Math.round(wMin*120),wMaxB=wMaxBIn!==""?parseFloat(wMaxBIn):Math.round(wMax*120);
-    document.getElementById('wholesaleNetPreviewText').innerText=`${formatRangeDisplay(wMin*NET_MULTIPLIER,wMax*NET_MULTIPLIER,'$',false)} | ${formatRangeDisplay(wMinB*NET_MULTIPLIER,wMaxB*NET_MULTIPLIER,'৳',true)}`;
+    const q1=parseInt(document.getElementById('moq_units')?.value||10,10);
+    const q2=parseInt(document.getElementById('wholesale_tier2_qty')?.value||50,10);
+    const w1=parseFloat(document.getElementById('wholesale_min_price').value)||0;
+    const w2=parseFloat(document.getElementById('wholesale_max_price').value)||0;
+    document.getElementById('wholesaleNetPreviewText').innerText=`1pc: $${(rUsd*WHOLESALE_NET_MULTIPLIER).toFixed(2)} | ${q1}+: $${(w1*WHOLESALE_NET_MULTIPLIER).toFixed(2)} | ${q2}+: $${(w2*WHOLESALE_NET_MULTIPLIER).toFixed(2)}`;
 }
 
 function switchSettingsSubTab(sub){document.getElementById('sub-btn-info').classList.toggle('active',sub==='info');document.getElementById('sub-btn-payout').classList.toggle('active',sub==='payout');document.getElementById('settings-panel-info').style.display=sub==='info'?'block':'none';document.getElementById('settings-panel-payout').style.display=sub==='payout'?'block':'none';document.getElementById('mainPortalTitle').innerText=sub==='info'?'SETTINGS • INFO':'SETTINGS • PAYOUT';}
@@ -632,8 +666,8 @@ async function loadCustomBoxRequests(manual=false){
         container.innerHTML=requests.map(req=>{
             const isAgreed=(req.status||'pending').toLowerCase()==='agreed',img=req.product_image||'https://placehold.co/44x44/09090f/d4af37?text=ITEM';
             const usd=parseFloat(req.customer_offer_usd||0),bdt=Math.round(parseFloat(req.customer_offer_bdt||0));
-            const feeUsd=(usd*(COMMISSION_RATE/100)).toFixed(2),feeBdt=Math.round(bdt*(COMMISSION_RATE/100));
-            const netUsd=(usd*NET_MULTIPLIER).toFixed(2),netBdt=Math.round(bdt*NET_MULTIPLIER);
+            const feeUsd=(usd*(RETAIL_COMMISSION_RATE/100)).toFixed(2),feeBdt=Math.round(bdt*(RETAIL_COMMISSION_RATE/100));
+            const netUsd=(usd*RETAIL_NET_MULTIPLIER).toFixed(2),netBdt=Math.round(bdt*RETAIL_NET_MULTIPLIER);
             const priceTag=usd>0?`$${usd.toFixed(2)} (৳${bdt})`:(bdt>0?`৳${bdt}`:'Budget Open');
             const feeTag=usd>0?`-$${feeUsd} (-৳${feeBdt})`:(bdt>0?`-৳${feeBdt}`:'15%');
             const netTag=usd>0?`$${netUsd} (৳${netBdt})`:(bdt>0?`৳${netBdt}`:'--');
@@ -647,7 +681,7 @@ async function agreeCustomRequest(reqId){
     const el=document.getElementById(`seller-reply-${reqId}`),txt=el?el.value.trim():"";
     if(!txt){showCustomNotify("Write a comment before agreeing.",false);return;}
     try{
-        const res=await fetch('/api/custom-requests',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:reqId,status:'agreed',seller_comment:txt,commission_rate:COMMISSION_RATE})});
+        const res=await fetch('/api/custom-requests',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:reqId,status:'agreed',seller_comment:txt,commission_rate:RETAIL_COMMISSION_RATE})});
         const d=await res.json();
         if(d.success){showCustomNotify("Agreed! Sent to buyer payout.",true);if(typeof confetti==='function')confetti({particleCount:90,spread:70,origin:{y:.6}});loadCustomBoxRequests(false);}
         else showCustomNotify(d.error||"Failed to submit.",false);
@@ -685,12 +719,12 @@ function renderProductPage(page){
     document.getElementById('pageIndicatorText').innerText=`PAGE ${currentProductPage} OF ${totalPages}`;
     document.getElementById('desktopTableBody').innerHTML=items.map((p,i)=>{
         const serial=start+i+1,safeId=p.id||p.product_code||p.sku,skuText=p.sku||p.product_code||'N/A';
-        const rMin=p.retail_min_price??p.price??0,rMax=p.retail_max_price??p.price??0;
-        const rUsd=formatRangeDisplay(rMin,rMax,'$',false);
-        const rBdt=formatRangeDisplay(p.retail_min_price_bdt??p.price_bdt,p.retail_max_price_bdt??p.price_bdt,'৳',true);
-        const netUsd=formatRangeDisplay(rMin*NET_MULTIPLIER,rMax*NET_MULTIPLIER,'$',false);
-        const wUsd=formatRangeDisplay(p.wholesale_min_price??p.price_min_whole,p.wholesale_max_price??p.price_bulk,'$',false);
-        return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/36x36/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText}</div></div></div></td><td>${(p.category||'').toUpperCase().replace(/-/g,' ')}</td><td><div style="font-weight:700">R: ${rUsd} <span style="color:var(--gold-solid)">(${rBdt})</span></div><div style="font-size:.58rem;color:#4ade80">Net (85%): ${netUsd}</div>${(p.upload_mode==='wholesale'||p.upload_mode==='both')?`<div style="font-size:.58rem;color:var(--pink)">W: ${wUsd}</div>`:''}</td><td>${p.stock}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);color:var(--gold-solid);padding:4px 8px;border-radius:6px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.12);border:1px solid rgba(255,42,133,.35);color:var(--pink);padding:4px 8px;border-radius:6px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+        const rUsd=parseFloat(p.retail_min_price??p.price??0)||0;
+        const rBdt=Math.round(parseFloat(p.retail_min_price_bdt??p.price_bdt??(rUsd*120))||0);
+        const netUsd=(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2);
+        const q1=p.moq||10,q2=p.wholesale_tier2_qty||50;
+        const w1=parseFloat(p.wholesale_min_price||0).toFixed(2),w2=parseFloat(p.wholesale_max_price||0).toFixed(2);
+        return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/36x36/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText}</div></div></div></td><td>${(p.category||'').toUpperCase().replace(/-/g,' ')}</td><td><div style="font-weight:700">Retail: $${rUsd.toFixed(2)} <span style="color:var(--gold-solid)">(৳${rBdt.toLocaleString('en-US')})</span></div><div style="font-size:.58rem;color:#4ade80">Retail Net (85%): $${netUsd}</div>${(p.upload_mode==='wholesale'||p.upload_mode==='both')?`<div style="font-size:.58rem;color:var(--pink)">W: 1pc $${rUsd.toFixed(2)} | ${q1}+ $${w1} | ${q2}+ $${w2}</div>`:''}</td><td>${p.stock}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);color:var(--gold-solid);padding:4px 8px;border-radius:6px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.12);border:1px solid rgba(255,42,133,.35);color:var(--pink);padding:4px 8px;border-radius:6px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
     }).join('');
     const pagBar=document.getElementById('productPaginationBar');
     pagBar.innerHTML=totalPages<=1?'':Array.from({length:totalPages},(_,i)=>`<button type="button" class="page-btn ${i+1===currentProductPage?'active':''}" onclick="renderProductPage(${i+1})">${i+1}</button>`).join('');
@@ -700,13 +734,13 @@ function pickFlatCategory(el,key){window.selectedCategoryValue=key;syncFlatCateg
 function syncFlatCategorySelection(key){const k=(key||'').toLowerCase().trim(),inp=document.getElementById('selected-category-input');if(inp)inp.value=k;document.querySelectorAll('#main-categories .cat-box').forEach(b=>b.classList.toggle('clicked',Boolean(k)&&(b.dataset.categoryKey||'').toLowerCase()===k));}
 
 function renderPaymentFields(){const gw=document.getElementById('payoutGateway').value,c=document.getElementById('payoutDynamicFields');if(gw==='bank')c.innerHTML=`<div class="form-group"><label>BANK NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="payBankName" placeholder="Bank Name" required></div><div class="form-group"><label>BRANCH NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="payBranchName" placeholder="Branch Name" required></div><div class="form-group"><label>ACCOUNT NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="payAccNum" placeholder="102030405060" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>`;else if(gw==='payoneer')c.innerHTML=`<div class="form-group"><label>PAYONEER EMAIL<span class="req-star">*</span></label><input type="email" class="form-control" id="payAccNum" placeholder="seller@payoneer.com" required></div>`;else c.innerHTML=`<div class="form-group"><label>${gw.toUpperCase()} NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="payAccNum" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>`;}
-function verifyAndRequestPayout(){const p=document.getElementById('payoutVerifyPhone').value.trim(),m=document.getElementById('payoutStatusMsg');if(!p||p.length<5){m.innerText="Enter registered mobile number.";m.className="status-msg error";m.style.display="block";return;}m.innerText="Withdrawal request submitted (15% platform & affiliate fee applied).";m.className="status-msg success";m.style.display="block";if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});}
+function verifyAndRequestPayout(){const p=document.getElementById('payoutVerifyPhone').value.trim(),m=document.getElementById('payoutStatusMsg');if(!p||p.length<5){m.innerText="Enter registered mobile number.";m.className="status-msg error";m.style.display="block";return;}m.innerText="Withdrawal request submitted.";m.className="status-msg success";m.style.display="block";if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});}
 function openMultiDeviceSyncModal(){document.getElementById('deviceSyncModal').style.display='flex';const d=document.getElementById('qrcodeContainer');d.innerHTML='';new QRCode(d,{text:window.location.origin+"/seller/index.html?sync_token=rorraxy_"+Math.random().toString(36).substring(2)+Date.now().toString(36),width:110,height:110,colorDark:"#000",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.H});}
 function closeMultiDeviceSyncModal(){document.getElementById('deviceSyncModal').style.display='none';}
-function updateUploadStepUI(step){currentUploadStep=step;document.querySelectorAll('#view-upload .step-section').forEach(s=>s.style.display='none');document.getElementById(`upload-step-${step}`).style.display='block';for(let i=1;i<=5;i++){const el=document.getElementById(`prog-ind-${i}`);el.className=i<step?'step-prog-item completed':(i===step?'step-prog-item active':'step-prog-item');}if(step===4)updateNetCommissionPreview();window.scrollTo({top:0,behavior:'smooth'});}
+function updateUploadStepUI(step){currentUploadStep=step;document.querySelectorAll('#view-upload .step-section').forEach(s=>s.style.display='none');document.getElementById(`upload-step-${step}`).style.display='block';for(let i=1;i<=5;i++){const el=document.getElementById(`prog-ind-${i}`);el.className=i<step?'step-prog-item completed':(i===step?'step-prog-item active':'step-prog-item');}if(step===4){syncRetailSamplePrice();updateNetCommissionPreview();}window.scrollTo({top:0,behavior:'smooth'});}
 function nextUploadStep(t){if(!document.getElementById('editingProductId').value&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached.`,false);return;}if(t===2&&!selectedModeValue){showCustomNotify("Select upload mode.",false);return;}if(t===3&&!window.selectedCategoryValue){showCustomNotify("Select category.",false);return;}if(t===4&&uploadedImageUrls.length===0){showCustomNotify("Upload at least one image.",false);return;}updateUploadStepUI(t);}
 function prevUploadStep(t){updateUploadStepUI(t);}
-function selectUploadMode(mode,el){document.querySelectorAll('.mode-box').forEach(b=>b.classList.remove('clicked'));el.classList.add('clicked');selectedModeValue=mode;document.getElementById('retail-price-row').style.display=mode==='wholesale'?'none':'block';const showW=mode==='wholesale'||mode==='both';document.getElementById('wholesale-price-row').style.display=showW?'block':'none';document.getElementById('moq-input-group').style.display=showW?'flex':'none';setTimeout(()=>nextUploadStep(2),160);}
+function selectUploadMode(mode,el){document.querySelectorAll('.mode-box').forEach(b=>b.classList.remove('clicked'));el.classList.add('clicked');selectedModeValue=mode;document.getElementById('retail-price-row').style.display='block';const showW=mode==='wholesale'||mode==='both';document.getElementById('wholesale-price-row').style.display=showW?'block':'none';setTimeout(()=>nextUploadStep(2),160);}
 function generateSKU(){const b=(localStorage.getItem('seller_id')||'ROR').replace(/[^a-z0-9]/gi,'').substring(0,3).toUpperCase()||'ROR',sku=`${b}-${Math.random().toString(36).substring(2,6).toUpperCase()}${Date.now().toString(36).substring(5).toUpperCase()}`,el=document.getElementById('product_sku');if(el)el.value=sku;currentProductSKU=sku;}
 const buildR2Folder=()=>`products/${localStorage.getItem('seller_id')||'unknown'}/${(currentProductSKU||'misc').replace(/[^A-Z0-9\-_]/gi,'')}`;
 function compressImageToWebP(file,maxW=1000,maxH=1000,q=.8){return new Promise(res=>{const r=new FileReader();r.readAsDataURL(file);r.onload=e=>{const img=new Image();img.src=e.target.result;img.onload=()=>{let w=img.width,h=img.height;if(w>h&&w>maxW){h=Math.round(h*maxW/w);w=maxW;}else if(h>=w&&h>maxH){w=Math.round(w*maxH/h);h=maxH;}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>res(b||file),'image/webp',q);};img.onerror=()=>res(file);};r.onerror=()=>res(file);});}
@@ -716,11 +750,11 @@ window.handleVideoSelection=async function(ev){const f=ev.target.files[0];if(!f)
 function checkMediaButtonState(){const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=uploadedImageUrls.length===0;}
 
 function resetUploadForm(){
-    ['editingProductId','product_title','product_description','retail_min_price','retail_max_price','retail_min_price_bdt','retail_max_price_bdt','wholesale_min_price','wholesale_max_price','wholesale_min_price_bdt','wholesale_max_price_bdt','product_video','youtube_live','product_sku'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-    document.getElementById('stock_count').value='10';document.getElementById('discount_rate').value='10';document.getElementById('custom_size_note').checked=true;
+    ['editingProductId','product_title','product_description','retail_min_price','retail_max_price','retail_min_price_bdt','retail_max_price_bdt','wholesale_min_price','wholesale_max_price','product_video','youtube_live','product_sku'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    document.getElementById('stock_count').value='10';document.getElementById('moq_units').value='10';document.getElementById('wholesale_tier2_qty').value='50';document.getElementById('discount_rate').value='10';document.getElementById('custom_size_note').checked=true;
     currentProductSKU='';applyAutoTargetCountry();uploadedImageUrls=[];uploadedVideoUrl='';
     document.getElementById('image-preview').innerHTML='';document.getElementById('video-preview').innerHTML='';
-    window.selectedCategoryValue='';syncFlatCategorySelection('');updateNetCommissionPreview();
+    window.selectedCategoryValue='';syncFlatCategorySelection('');syncRetailSamplePrice();updateNetCommissionPreview();
     const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=true;
     document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';
 }
@@ -733,20 +767,23 @@ async function submitMasterForm(ev){
     const sku=(document.getElementById('product_sku').value||currentProductSKU||'').trim().toUpperCase();
     if(sku.length<3){showCustomNotify("SKU must be at least 3 characters.",false);return;}
     currentProductSKU=sku;
-    const rMin=parseFloat(document.getElementById('retail_min_price').value||0),rMax=Math.max(parseFloat(document.getElementById('retail_max_price').value||0),rMin);
-    const rMinB=document.getElementById('retail_min_price_bdt').value,rMaxB=document.getElementById('retail_max_price_bdt').value;
-    const wMin=parseFloat(document.getElementById('wholesale_min_price').value||0),wMax=Math.max(parseFloat(document.getElementById('wholesale_max_price').value||0),wMin);
-    const wMinB=document.getElementById('wholesale_min_price_bdt').value,wMaxB=document.getElementById('wholesale_max_price_bdt').value;
+    const rUsd=parseFloat(document.getElementById('retail_min_price').value||0);
+    const rBdtIn=document.getElementById('retail_min_price_bdt').value;
+    const rBdt=rBdtIn!==""?Math.round(parseFloat(rBdtIn)):Math.round(rUsd*120);
+    const w1=parseFloat(document.getElementById('wholesale_min_price').value||0);
+    const w2=parseFloat(document.getElementById('wholesale_max_price').value||0);
+    const q1=Math.max(2,parseInt(document.getElementById('moq_units')?.value||10,10));
+    const q2=Math.max(q1+1,parseInt(document.getElementById('wholesale_tier2_qty')?.value||50,10));
     const payload={
         id:editingId||undefined,seller_id:localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"rorraxy-unknown",
+        seller_email:localStorage.getItem('rorraxy_seller_email')||"",
         sku,product_code:sku,title:document.getElementById('product_title').value.toUpperCase(),
         category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"watches",upload_mode:selectedModeValue,
-        platform_commission_rate:COMMISSION_RATE,
-        retail_min_price:rMin,retail_max_price:rMax,
-        retail_min_price_bdt:rMinB!==""?parseFloat(rMinB):Math.round(rMin*120),retail_max_price_bdt:rMaxB!==""?parseFloat(rMaxB):Math.round(rMax*120),
-        wholesale_min_price:wMin,wholesale_max_price:wMax,
-        wholesale_min_price_bdt:wMinB!==""?parseFloat(wMinB):Math.round(wMin*120),wholesale_max_price_bdt:wMaxB!==""?parseFloat(wMaxB):Math.round(wMax*120),
-        stock:parseInt(document.getElementById('stock_count').value||10),moq:parseInt(document.getElementById('moq_units')?.value||1),
+        retail_min_price:rUsd,retail_max_price:rUsd,
+        retail_min_price_bdt:rBdt,retail_max_price_bdt:rBdt,
+        wholesale_min_price:w1,wholesale_max_price:w2,
+        moq:q1,wholesale_tier2_qty:q2,
+        stock:parseInt(document.getElementById('stock_count').value||10),
         image_url:uploadedImageUrls[0]||"",images_json:JSON.stringify(uploadedImageUrls),video_url:uploadedVideoUrl||"",
         youtube_video:document.getElementById('product_video').value||"",youtube_live:document.getElementById('youtube_live').value||"",
         target_country:document.getElementById('target_country').value||"bd",discount_rate:document.getElementById('discount_rate').value||"10",
@@ -768,20 +805,22 @@ async function editProduct(pid){
         document.getElementById('editingProductId').value=p.id||p.product_code||p.sku;
         const sku=p.sku||p.product_code||'';document.getElementById('product_sku').value=sku;currentProductSKU=sku;
         document.getElementById('product_title').value=p.title||"";document.getElementById('product_description').value=p.description||"";
-        document.getElementById('retail_min_price').value=p.retail_min_price??p.price??"";document.getElementById('retail_max_price').value=p.retail_max_price??p.price??"";
-        document.getElementById('retail_min_price_bdt').value=p.retail_min_price_bdt??p.price_bdt??"";document.getElementById('retail_max_price_bdt').value=p.retail_max_price_bdt??p.price_bdt??"";
-        document.getElementById('wholesale_min_price').value=p.wholesale_min_price??"";document.getElementById('wholesale_max_price').value=p.wholesale_max_price??"";
-        document.getElementById('wholesale_min_price_bdt').value=p.wholesale_min_price_bdt??"";document.getElementById('wholesale_max_price_bdt').value=p.wholesale_max_price_bdt??"";
-        document.getElementById('stock_count').value=p.stock||"10";document.getElementById('moq_units').value=p.moq||"1";document.getElementById('discount_rate').value=p.discount_rate||"10";
+        document.getElementById('retail_min_price').value=p.retail_min_price??p.price??"";
+        document.getElementById('retail_min_price_bdt').value=p.retail_min_price_bdt??p.price_bdt??"";
+        document.getElementById('wholesale_min_price').value=p.wholesale_min_price??"";
+        document.getElementById('wholesale_max_price').value=p.wholesale_max_price??"";
+        document.getElementById('moq_units').value=p.moq||"10";
+        document.getElementById('wholesale_tier2_qty').value=p.wholesale_tier2_qty||"50";
+        document.getElementById('stock_count').value=p.stock||"10";document.getElementById('discount_rate').value=p.discount_rate||"10";
         document.getElementById('product_video').value=p.youtube_video||"";document.getElementById('youtube_live').value=p.youtube_live||"";document.getElementById('custom_size_note').checked=p.allow_custom_note===1;
         if(p.target_country)document.getElementById('target_country').value=p.target_country;
         selectedModeValue=p.upload_mode||"retail";
         const showW=selectedModeValue==='wholesale'||selectedModeValue==='both';
-        document.getElementById('wholesale-price-row').style.display=showW?'block':'none';document.getElementById('moq-input-group').style.display=showW?'flex':'none';
+        document.getElementById('wholesale-price-row').style.display=showW?'block':'none';
         window.selectedCategoryValue=p.category||"";syncFlatCategorySelection(window.selectedCategoryValue);
         uploadedImageUrls=p.images_json?JSON.parse(p.images_json):[p.image_url];
         document.getElementById('image-preview').innerHTML=uploadedImageUrls.map(u=>`<div class="preview-card"><img src="${u}"><button type="button" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(x=>x!=='${u}');checkMediaButtonState()" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,.85);color:#fff;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:9px"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
-        checkMediaButtonState();updateNetCommissionPreview();document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-floppy-disk"></i> UPDATE';switchTab('upload');
+        checkMediaButtonState();syncRetailSamplePrice();updateNetCommissionPreview();document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-floppy-disk"></i> UPDATE';switchTab('upload');
     }catch(e){showCustomNotify("Fetch failed.",false);}
 }
 
