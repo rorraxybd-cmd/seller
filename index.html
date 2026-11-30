@@ -82,12 +82,12 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #0c0c13 inset!important;-webkit-text-fill-color:#ffffff!important;caret-color:#ffffff!important;transition:background-color 5000s ease-in-out 0s}
-.form-select option{background:#07070b;color:#fff}
-.logo-upload-hero{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.025);border:1px dashed rgba(212,175,55,.35);border-radius:14px;padding:12px 14px;margin-bottom:14px;cursor:pointer;transition:all .2s}
+.logo-upload-hero{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.025);border:1px dashed rgba(212,175,55,.35);border-radius:14px;padding:12px 14px;margin-bottom:14px;cursor:pointer;transition:all .2s;width:100%}
 .logo-upload-hero:hover{border-color:var(--pink);background:rgba(255,42,133,.06)}
 .logo-avatar-ring{position:relative;width:62px;height:62px;border-radius:50%;border:2px solid var(--gold-solid);flex-shrink:0;overflow:visible}
 .logo-avatar-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .logo-cam-badge{position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;border-radius:50%;background:var(--pink-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;border:2px solid #07070b}
+@media(max-width:600px){.logo-upload-hero{gap:10px;padding:10px 12px}.logo-avatar-ring{width:52px;height:52px}}
 .clean-phone-group{display:flex;align-items:center;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:11px;overflow:hidden;transition:border-color .2s}
 .clean-phone-group:focus-within{border-color:var(--gold-solid)}
 .country-code-select{background:transparent;color:var(--gold-solid);border:none;padding:11px 8px 11px 11px;font-size:.8rem;font-weight:700;outline:none;cursor:pointer;max-width:118px}
@@ -274,25 +274,11 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/mr%20masudar%20logo%20(3).png" alt="Logo" id="avatarPreview">
 <span class="logo-cam-badge"><i class="fa-solid fa-camera"></i></span>
 </div>
-<div style="flex:1">
+<div style="flex:1;min-width:0">
 <div style="font-size:.74rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:4px">UPLOAD BRAND LOGO <span class="req-star">*</span></div>
 <div style="font-size:.64rem;color:var(--gray);text-transform:none;margin-top:2px" id="logoUploadHint">Tap camera or + to upload your store logo (Required)</div>
 </div>
-<div class="btn-gold" style="padding:7px 12px;font-size:.64rem"><i class="fa-solid fa-plus"></i> UPLOAD</div>
-<input type="file" id="profilePhotoInput" style="display:none" accept="image/*" onchange="uploadLogoToR2(event)">
-</label>
-<div class="form-grid">
-<form id="businessInfoForm" style="display:none">
-<label for="profilePhotoInput" class="logo-upload-hero">
-<div class="logo-avatar-ring">
-<img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/mr%20masudar%20logo%20(3).png" alt="Logo" id="avatarPreview">
-<span class="logo-cam-badge"><i class="fa-solid fa-camera"></i></span>
-</div>
-<div style="flex:1">
-<div class="shimmer-text" style="font-size:.76rem;font-weight:800;display:flex;align-items:center;gap:4px">STORE LOGO <span class="req-star">*</span></div>
-<div style="font-size:.64rem;color:var(--gray);text-transform:none;margin-top:2px" id="logoUploadHint">Tap camera or + to upload store logo (Required)</div>
-</div>
-<div class="btn-gold" style="padding:7px 12px;font-size:.64rem"><i class="fa-solid fa-plus"></i> UPLOAD</div>
+<div class="btn-gold" style="padding:7px 12px;font-size:.64rem;flex-shrink:0"><i class="fa-solid fa-plus"></i> UPLOAD</div>
 <input type="file" id="profilePhotoInput" style="display:none" accept="image/*" onchange="uploadLogoToR2(event)">
 </label>
 <div class="form-grid">
