@@ -22,11 +22,18 @@ export async function onRequest(context) {
     return json({ success: false, error: "Database binding not found" }, 500);
   }
 
+  // Ensure optional columns exist safely in D1
+  for (const col of ["videos_json TEXT", "wholesale_tier2_qty INTEGER DEFAULT 300"]) {
+    try {
+      await db.prepare(`ALTER TABLE products ADD COLUMN ${col}`).run();
+    } catch (_) {}
+  }
+
   const BDT_RATE = parseFloat(env.BDT_RATE || "120");
   const MAX_PRODUCTS_PER_SELLER = 50;
-  const PLATFORM_FEE_RATE = 8;   // 8% Platform Share
-  const AFFILIATE_FEE_RATE = 7;  // 7% Affiliate Share
-  const TOTAL_COMMISSION_RATE = PLATFORM_FEE_RATE + AFFILIATE_FEE_RATE; // 15% Total
+  const PLATFORM_FEE_RATE = 8;
+  const AFFILIATE_FEE_RATE = 7;
+  const TOTAL_COMMISSION_RATE = PLATFORM_FEE_RATE + AFFILIATE_FEE_RATE;
 
   function formatRange(min, max, symbol, isBdt = false) {
     const minVal = isBdt ? Math.round(min) : Number(min.toFixed(2));
@@ -201,10 +208,10 @@ export async function onRequest(context) {
           retail_min_price, retail_max_price, retail_min_price_bdt, retail_max_price_bdt,
           wholesale_min_price, wholesale_max_price, wholesale_min_price_bdt, wholesale_max_price_bdt,
           platform_commission_rate, affiliate_commission_rate, total_commission_rate,
-          stock, moq, discount_rate, image_url, images_json, variants_sku_json,
-          video_url, youtube_video, youtube_live, facebook_live,
+          stock, moq, wholesale_tier2_qty, discount_rate, image_url, images_json, variants_sku_json,
+          video_url, videos_json, youtube_video, youtube_live, facebook_live,
           target_country, allow_custom_note, chat_with_seller, description, like_count, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, datetime('now'))
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, datetime('now'))
       `;
 
       const result = await db
@@ -214,7 +221,7 @@ export async function onRequest(context) {
           body.seller_email || null,
           body.product_code || cleanSku,
           cleanSku,
-          body.title.trim(),
+          body.title.trim().slice(0, 250),
           body.upload_mode || "both",
           body.category || null,
           rMin,
@@ -229,12 +236,14 @@ export async function onRequest(context) {
           AFFILIATE_FEE_RATE,
           TOTAL_COMMISSION_RATE,
           parseInt(body.stock) || 0,
-          parseInt(body.moq) || 1,
+          parseInt(body.moq) || 100,
+          parseInt(body.wholesale_tier2_qty) || 300,
           body.discount_rate ?? "0",
           body.image_url || null,
           body.images_json ? (typeof body.images_json === "string" ? body.images_json : JSON.stringify(body.images_json)) : null,
           body.variants_sku_json ? (typeof body.variants_sku_json === "string" ? body.variants_sku_json : JSON.stringify(body.variants_sku_json)) : null,
           body.video_url || null,
+          body.videos_json ? (typeof body.videos_json === "string" ? body.videos_json : JSON.stringify(body.videos_json)) : null,
           body.youtube_video || null,
           body.youtube_live || null,
           body.facebook_live || null,
@@ -281,8 +290,8 @@ export async function onRequest(context) {
         "sku", "title", "upload_mode", "category", "seller_email",
         "retail_min_price", "retail_max_price", "retail_min_price_bdt", "retail_max_price_bdt",
         "wholesale_min_price", "wholesale_max_price", "wholesale_min_price_bdt", "wholesale_max_price_bdt",
-        "stock", "moq", "discount_rate", "image_url", "images_json", "variants_sku_json",
-        "video_url", "youtube_video", "youtube_live", "facebook_live",
+        "stock", "moq", "wholesale_tier2_qty", "discount_rate", "image_url", "images_json", "variants_sku_json",
+        "video_url", "videos_json", "youtube_video", "youtube_live", "facebook_live",
         "target_country", "allow_custom_note", "chat_with_seller", "description",
       ];
 
@@ -293,7 +302,8 @@ export async function onRequest(context) {
         if (body[field] === undefined) continue;
         let val = body[field];
         if (field === "sku" && val !== null) val = String(val).trim().toUpperCase();
-        if ((field === "images_json" || field === "variants_sku_json") && val !== null && typeof val !== "string") {
+        if (field === "title" && val !== null) val = String(val).trim().slice(0, 250);
+        if ((field === "images_json" || field === "videos_json" || field === "variants_sku_json") && val !== null && typeof val !== "string") {
           val = JSON.stringify(val);
         }
         if (field === "allow_custom_note" || field === "chat_with_seller") val = val ? 1 : 0;
