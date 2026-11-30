@@ -261,6 +261,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 <div class="form-group"><label>DOCUMENT NUMBER<span class="req-star">*</span></label><input type="text" class="form-control" id="docNumberInput" placeholder="ID Number" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
 <div class="form-group full-width"><label>TRADE LICENSE<span class="req-star">*</span></label><input type="text" class="form-control" id="tradeLicenseInput" placeholder="License Number or N/A" required></div>
 </div>
+<div id="profileSaveStatus" class="status-msg"></div>
 <button type="submit" id="saveInfoBtn" class="btn-gold" style="width:100%;margin-top:8px">SUBMIT PROFILE <i class="fa-solid fa-arrow-right"></i></button>
 <button type="button" id="cancelEditBtn" class="btn-secondary" style="width:100%;margin-top:6px;display:none" onclick="cancelEditMode()">CANCEL</button>
 </form>
@@ -391,7 +392,6 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 <span style="color:#4ade80;font-weight:700">Wholesale Fee: 7% (5% + 2%)</span>
 </div>
 
-<!-- RETAIL / SAMPLE (1 PC) PRICE — SETS BOTH RETAIL & WHOLESALE SAMPLE -->
 <div class="pricing-sub-box" id="retail-price-row">
 <div class="pricing-sub-header">
 <span><i class="fa-solid fa-store"></i> RETAIL &amp; SAMPLE (1 PC) PRICE</span>
@@ -415,7 +415,6 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 </div>
 </div>
 
-<!-- WHOLESALE 3-PRICE SYSTEM (SAMPLE 1 PC + TIER 1 QTY + TIER 2 QTY) -->
 <div class="pricing-sub-box" id="wholesale-price-row" style="display:none">
 <div class="pricing-sub-header">
 <span><i class="fa-solid fa-boxes-stacked"></i> WHOLESALE 3-PRICE TIERS (USD $)</span>
@@ -471,7 +470,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 </form>
 </div>
 
-<!-- VIEW 4: CUSTOM BOX (REQUESTS + 50-ITEM PAGINATED LIST) -->
+<!-- VIEW 4: CUSTOM BOX -->
 <div id="view-custombox" class="app-view">
 <div class="sub-nav-pills">
 <button type="button" class="sub-pill-btn active" id="cbox-btn-requests" onclick="switchCustomBoxSubTab('requests')"><i class="fa-solid fa-box-open"></i> CUSTOM REQUESTS <span class="pill-badge" id="cboxSubBadge" style="display:none">0</span></button>
@@ -526,7 +525,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 <div class="pending-popup-icon" id="pendingModalIcon"><i class="fa-solid fa-hourglass-half"></i></div>
 <div class="pending-popup-badge" id="pendingModalBadge">24H VERIFICATION</div>
 <h2 class="pending-popup-title gold-title" id="pendingModalTitle">PENDING APPROVAL</h2>
-<p class="pending-popup-desc" id="pendingModalDesc">Your profile is under review. Please allow up to 24 hours for admin approval.</p>
+<p class="pending-popup-desc" id="pendingModalDesc">Your profile is saved in Cloudflare and under review. Please allow up to 24 hours for admin approval (auto-unlocks immediately once approved).</p>
 <div style="display:flex;gap:8px;width:100%">
 <button type="button" onclick="syncSellerApprovalStatus(true,true)" class="btn-secondary" style="flex:1;justify-content:center"><i class="fa-solid fa-arrows-rotate"></i> CHECK</button>
 <button type="button" onclick="closePendingPopup()" class="btn-gold" style="flex:1">OK</button>
@@ -565,9 +564,15 @@ let compressedLogoData="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorr
 let currentApprovalStatus=(localStorage.getItem('rorraxy_seller_approval_status')||'pending').toLowerCase();
 let autoDetectedCountryData={code:'bd',dialCode:'+880',name:'Bangladesh',flag:'🇧🇩'};
 
+function getApiUrl(path){
+    const origin=window.location.origin;
+    if(!origin||origin==='null'||window.location.protocol==='blob:'||window.location.protocol==='file:')return `https://rorraxy.com${path}`;
+    return `${origin}${path}`;
+}
+
 function showCustomNotify(msg,ok=true){const m=document.getElementById('customNotifyModal');document.getElementById('notifyModalText').innerText=msg;document.getElementById('notifyModalIcon').innerHTML=ok?'<i class="fa-solid fa-circle-check"></i>':'<i class="fa-solid fa-circle-exclamation" style="color:#ff2a85"></i>';m.style.display='flex';}
 function closeCustomNotify(){document.getElementById('customNotifyModal').style.display='none';}
-function showPendingPopup(status='pending'){const m=document.getElementById('pendingPopupModal'),ic=document.getElementById('pendingModalIcon'),bg=document.getElementById('pendingModalBadge'),ti=document.getElementById('pendingModalTitle'),de=document.getElementById('pendingModalDesc');if(status==='rejected'){ic.innerHTML='<i class="fa-solid fa-circle-xmark"></i>';ic.style.color='#ff4d4d';bg.innerText='APPLICATION DENIED';bg.style.color='#ff4d4d';ti.innerText='VERIFICATION DENIED';de.innerText='Application declined. Update valid documents and resubmit.';}else{ic.innerHTML='<i class="fa-solid fa-hourglass-half"></i>';ic.style.color='#ffc107';bg.innerText='24H REVIEW';bg.style.color='#ffc107';ti.innerText='PENDING APPROVAL';de.innerText='Your profile is under verification. Please wait up to 24 hours for admin approval.';}m.style.display='flex';}
+function showPendingPopup(status='pending'){const m=document.getElementById('pendingPopupModal'),ic=document.getElementById('pendingModalIcon'),bg=document.getElementById('pendingModalBadge'),ti=document.getElementById('pendingModalTitle'),de=document.getElementById('pendingModalDesc');if(status==='rejected'){ic.innerHTML='<i class="fa-solid fa-circle-xmark"></i>';ic.style.color='#ff4d4d';bg.innerText='APPLICATION DENIED';bg.style.color='#ff4d4d';ti.innerText='VERIFICATION DENIED';de.innerText='Application declined. Update valid documents and resubmit.';}else{ic.innerHTML='<i class="fa-solid fa-hourglass-half"></i>';ic.style.color='#ffc107';bg.innerText='24H REVIEW';bg.style.color='#ffc107';ti.innerText='PENDING APPROVAL';de.innerText='Your profile is saved in Cloudflare and under verification. Please wait up to 24 hours for admin approval (auto-unlocks immediately once approved).';}m.style.display='flex';}
 function closePendingPopup(){document.getElementById('pendingPopupModal').style.display='none';}
 const isAuthenticEmail=e=>{const b=['tempmail','10minutemail','throwaway','mailinator','yopmail','disposable'],p=e.split('@');return p.length===2&&!b.some(x=>p[1].includes(x));};
 const isSellerVerifiedAndComplete=()=>localStorage.getItem('rorraxy_seller_verified')==='true'&&localStorage.getItem('rorraxy_seller_info_completed')==='true';
@@ -599,12 +604,28 @@ function updateNetCommissionPreview(){
 function switchSettingsSubTab(sub){document.getElementById('sub-btn-info').classList.toggle('active',sub==='info');document.getElementById('sub-btn-payout').classList.toggle('active',sub==='payout');document.getElementById('settings-panel-info').style.display=sub==='info'?'block':'none';document.getElementById('settings-panel-payout').style.display=sub==='payout'?'block':'none';document.getElementById('mainPortalTitle').innerText=sub==='info'?'SETTINGS • INFO':'SETTINGS • PAYOUT';}
 function switchCustomBoxSubTab(sub){document.getElementById('cbox-btn-requests').classList.toggle('active',sub==='requests');document.getElementById('cbox-btn-list').classList.toggle('active',sub==='list');document.getElementById('cbox-panel-requests').style.display=sub==='requests'?'block':'none';document.getElementById('cbox-panel-list').style.display=sub==='list'?'block':'none';document.getElementById('mainPortalTitle').innerText=sub==='requests'?'CUSTOM BOX • REQUESTS':'CUSTOM BOX • MY LIST';if(sub==='list')loadProductsIntoTable();else loadCustomBoxRequests(false);}
 
+function populateEditFormFields(d){
+    if(!d)return;
+    if(d.logo_url){compressedLogoData=d.logo_url;document.getElementById('avatarPreview').src=d.logo_url;}
+    if(d.brand_name)document.getElementById('brandName').value=d.brand_name;
+    if(d.email)document.getElementById('businessEmail').value=d.email;
+    if(d.full_name)document.getElementById('fullName').value=d.full_name;
+    if(d.whatsapp)document.getElementById('whatsappNum').value=d.whatsapp;
+    if(d.business_desc)document.getElementById('businessDesc').value=d.business_desc;
+    if(d.emergency_phone)document.getElementById('phoneNum').value=d.emergency_phone;
+    if(d.country)document.getElementById('countrySelect').value=d.country;
+    if(d.full_address)document.getElementById('fullAddress').value=d.full_address;
+    if(d.doc_type)document.getElementById('docTypeSelect').value=d.doc_type;
+    if(d.doc_number)document.getElementById('docNumberInput').value=d.doc_number;
+    if(d.trade_license)document.getElementById('tradeLicenseInput').value=d.trade_license;
+}
+
 async function syncSellerApprovalStatus(autoRedirect=false,showFeedback=false){
     const savedEmail=(localStorage.getItem('rorraxy_seller_email')||'').trim().toLowerCase(),savedSellerId=(localStorage.getItem('seller_id')||'').trim();
     if(!savedEmail&&!savedSellerId)return currentApprovalStatus;
     try{
         const q=savedEmail?`email=${encodeURIComponent(savedEmail)}`:`seller_id=${encodeURIComponent(savedSellerId)}`;
-        const res=await fetch(`/api/seller?${q}&t=${Date.now()}`,{cache:'no-store'});
+        const res=await fetch(getApiUrl(`/api/seller?${q}&t=${Date.now()}`),{cache:'no-store'});
         if(!res.ok)return currentApprovalStatus;
         const result=await res.json();
         const records=Array.isArray(result.data)?result.data:(Array.isArray(result.sellers)?result.sellers:(Array.isArray(result)?result:[]));
@@ -612,15 +633,28 @@ async function syncSellerApprovalStatus(autoRedirect=false,showFeedback=false){
         if(matched){
             const liveStatus=(matched.admin_approval_status||matched.status||'pending').trim().toLowerCase();
             if(matched.seller_id)localStorage.setItem('seller_id',matched.seller_id);
-            localStorage.setItem('rorraxy_seller_info_completed','true');
+            if(matched.email)localStorage.setItem('rorraxy_seller_email',matched.email.trim().toLowerCase());
+            if(matched.mobile_number)localStorage.setItem('rorraxy_seller_phone',matched.mobile_number);
+            const hasCompleteProfile=Boolean(matched.brand_name&&matched.full_name);
+            if(hasCompleteProfile){
+                localStorage.setItem('rorraxy_seller_info_completed','true');
+                localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(matched));
+                populateEditFormFields(matched);
+            }
             localStorage.setItem('rorraxy_seller_approval_status',liveStatus);
             currentApprovalStatus=liveStatus;
             document.getElementById('settingsSubTabs').style.display='flex';
             if(document.getElementById('profilePreviewSection').style.display!=='none')updateApprovalBadgeUI(liveStatus);
             if(liveStatus==='approved'){
                 closePendingPopup();stopApprovalPolling();startCustomBoxAutoSync();
-                if(autoRedirect){if(showFeedback)showCustomNotify("Account APPROVED!",true);if(typeof confetti==='function')confetti({particleCount:120,spread:75,origin:{y:.6}});activateTabDirectly('dashboard');}
-            }else if(showFeedback)showPendingPopup(liveStatus);
+                if(autoRedirect){
+                    if(showFeedback)showCustomNotify("Account APPROVED by Admin!",true);
+                    if(typeof confetti==='function')confetti({particleCount:120,spread:75,origin:{y:.6}});
+                    activateTabDirectly('dashboard');
+                }
+            }else if(showFeedback){
+                showPendingPopup(liveStatus);
+            }
             return liveStatus;
         }
     }catch(e){}
@@ -656,7 +690,7 @@ async function loadCustomBoxRequests(manual=false){
     const sellerId=localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"",container=document.getElementById('customRequestsContainer');
     if(!sellerId)return;
     try{
-        const res=await fetch(`/api/custom-requests?seller_id=${encodeURIComponent(sellerId)}&t=${Date.now()}`,{cache:'no-store'});
+        const res=await fetch(getApiUrl(`/api/custom-requests?seller_id=${encodeURIComponent(sellerId)}&t=${Date.now()}`),{cache:'no-store'});
         let requests=[];if(res.ok){const d=await res.json();requests=Array.isArray(d.data)?d.data:(Array.isArray(d)?d:[]);}
         const pending=requests.filter(r=>(r.status||'pending').toLowerCase()==='pending');
         updateCustomNotifBadges(pending.length);
@@ -681,7 +715,7 @@ async function agreeCustomRequest(reqId){
     const el=document.getElementById(`seller-reply-${reqId}`),txt=el?el.value.trim():"";
     if(!txt){showCustomNotify("Write a comment before agreeing.",false);return;}
     try{
-        const res=await fetch('/api/custom-requests',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:reqId,status:'agreed',seller_comment:txt,commission_rate:RETAIL_COMMISSION_RATE})});
+        const res=await fetch(getApiUrl('/api/custom-requests'),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:reqId,status:'agreed',seller_comment:txt,commission_rate:RETAIL_COMMISSION_RATE})});
         const d=await res.json();
         if(d.success){showCustomNotify("Agreed! Sent to buyer payout.",true);if(typeof confetti==='function')confetti({particleCount:90,spread:70,origin:{y:.6}});loadCustomBoxRequests(false);}
         else showCustomNotify(d.error||"Failed to submit.",false);
@@ -700,7 +734,7 @@ async function loadProductsIntoTable(){
     const sellerId=localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"",tbody=document.getElementById('desktopTableBody');
     tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:16px;color:var(--gray)">LOADING...</td></tr>`;
     try{
-        const res=await fetch(`/api/products?seller_id=${encodeURIComponent(sellerId)}`);
+        const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sellerId)}`));
         const result=await res.json();
         cachedSellerProducts=(result.success?(result.data||[]):[]).slice(0,MAX_SELLER_PRODUCTS);
         const cnt=`${cachedSellerProducts.length} / ${MAX_SELLER_PRODUCTS}`;
@@ -744,9 +778,9 @@ function selectUploadMode(mode,el){document.querySelectorAll('.mode-box').forEac
 function generateSKU(){const b=(localStorage.getItem('seller_id')||'ROR').replace(/[^a-z0-9]/gi,'').substring(0,3).toUpperCase()||'ROR',sku=`${b}-${Math.random().toString(36).substring(2,6).toUpperCase()}${Date.now().toString(36).substring(5).toUpperCase()}`,el=document.getElementById('product_sku');if(el)el.value=sku;currentProductSKU=sku;}
 const buildR2Folder=()=>`products/${localStorage.getItem('seller_id')||'unknown'}/${(currentProductSKU||'misc').replace(/[^A-Z0-9\-_]/gi,'')}`;
 function compressImageToWebP(file,maxW=1000,maxH=1000,q=.8){return new Promise(res=>{const r=new FileReader();r.readAsDataURL(file);r.onload=e=>{const img=new Image();img.src=e.target.result;img.onload=()=>{let w=img.width,h=img.height;if(w>h&&w>maxW){h=Math.round(h*maxW/w);w=maxW;}else if(h>=w&&h>maxH){w=Math.round(w*maxH/h);h=maxH;}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>res(b||file),'image/webp',q);};img.onerror=()=>res(file);};r.onerror=()=>res(file);});}
-async function uploadLogoToR2(ev){const f=ev.target.files[0];if(!f)return;const ind=document.getElementById('avatarPreview');ind.style.opacity='.5';try{const blob=await compressImageToWebP(f,300,300,.75),res=await fetch(`/api/upload?type=image&folder=${encodeURIComponent('logos/'+(localStorage.getItem('seller_id')||'unknown'))}`,{method:'POST',headers:{'Content-Type':'image/webp','X-File-Name':(f.name||'logo').replace(/\.[^/.]+$/,'')+'.webp'},body:blob}),d=await res.json();if(d.success&&d.url){compressedLogoData=d.url;ind.src=d.url;showCustomNotify("Logo uploaded.",true);}else showCustomNotify(d.error||"Upload failed.",false);}catch(e){showCustomNotify("Upload error.",false);}finally{ind.style.opacity='1';}}
-window.handleImageSelection=async function(ev){const files=ev.target.files;if(!files||!files.length)return;if(!currentProductSKU)generateSKU();const pc=document.getElementById('image-preview'),lbl=document.getElementById('imgUploadText');lbl.innerText="UPLOADING...";const folder=buildR2Folder();for(let f of files){const card=document.createElement('div');card.className='preview-card uploading';card.innerHTML=`<img src="${URL.createObjectURL(f)}">`;pc.appendChild(card);try{const blob=await compressImageToWebP(f,1200,1200,.82),res=await fetch(`/api/upload?type=image&folder=${encodeURIComponent(folder)}`,{method:'POST',headers:{'Content-Type':'image/webp','X-File-Name':(f.name||'img').replace(/\.[^/.]+$/,'')+'.webp'},body:blob}),d=await res.json();if(d.success&&d.url){uploadedImageUrls.push(d.url);card.className='preview-card';card.innerHTML=`<img src="${d.url}"><button type="button" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(u=>u!=='${d.url}');checkMediaButtonState()" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,.85);color:#fff;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:9px"><i class="fa-solid fa-xmark"></i></button>`;}else card.remove();}catch(e){card.remove();}}lbl.innerText="UPLOAD IMAGES";checkMediaButtonState();};
-window.handleVideoSelection=async function(ev){const f=ev.target.files[0];if(!f)return;if(!currentProductSKU)generateSKU();const pc=document.getElementById('video-preview'),lbl=document.getElementById('vidUploadText');lbl.innerText="UPLOADING...";const card=document.createElement('div');card.className='preview-card uploading';card.innerHTML=`<video src="${URL.createObjectURL(f)}"></video>`;pc.appendChild(card);try{const res=await fetch(`/api/upload?type=video&folder=${encodeURIComponent(buildR2Folder())}`,{method:'POST',headers:{'Content-Type':f.type||'video/mp4','X-File-Name':f.name},body:f}),d=await res.json();if(d.success&&d.url){uploadedVideoUrl=d.url;card.className='preview-card';card.innerHTML=`<video src="${d.url}" controls></video><button type="button" onclick="this.parentElement.remove();uploadedVideoUrl=''" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,.85);color:#fff;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:9px"><i class="fa-solid fa-xmark"></i></button>`;showCustomNotify("Video uploaded.",true);}else{card.remove();showCustomNotify(d.error||"Upload failed.",false);}}catch(e){card.remove();showCustomNotify("Upload error.",false);}finally{lbl.innerText="UPLOAD VIDEO";checkMediaButtonState();}};
+async function uploadLogoToR2(ev){const f=ev.target.files[0];if(!f)return;const ind=document.getElementById('avatarPreview');ind.style.opacity='.5';try{const blob=await compressImageToWebP(f,300,300,.75),res=await fetch(getApiUrl(`/api/upload?type=image&folder=${encodeURIComponent('logos/'+(localStorage.getItem('seller_id')||'unknown'))}`),{method:'POST',headers:{'Content-Type':'image/webp','X-File-Name':(f.name||'logo').replace(/\.[^/.]+$/,'')+'.webp'},body:blob}),d=await res.json();if(d.success&&d.url){compressedLogoData=d.url;ind.src=d.url;showCustomNotify("Logo uploaded.",true);}else showCustomNotify(d.error||"Upload failed.",false);}catch(e){showCustomNotify("Upload error.",false);}finally{ind.style.opacity='1';}}
+window.handleImageSelection=async function(ev){const files=ev.target.files;if(!files||!files.length)return;if(!currentProductSKU)generateSKU();const pc=document.getElementById('image-preview'),lbl=document.getElementById('imgUploadText');lbl.innerText="UPLOADING...";const folder=buildR2Folder();for(let f of files){const card=document.createElement('div');card.className='preview-card uploading';card.innerHTML=`<img src="${URL.createObjectURL(f)}">`;pc.appendChild(card);try{const blob=await compressImageToWebP(f,1200,1200,.82),res=await fetch(getApiUrl(`/api/upload?type=image&folder=${encodeURIComponent(folder)}`),{method:'POST',headers:{'Content-Type':'image/webp','X-File-Name':(f.name||'img').replace(/\.[^/.]+$/,'')+'.webp'},body:blob}),d=await res.json();if(d.success&&d.url){uploadedImageUrls.push(d.url);card.className='preview-card';card.innerHTML=`<img src="${d.url}"><button type="button" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(u=>u!=='${d.url}');checkMediaButtonState()" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,.85);color:#fff;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:9px"><i class="fa-solid fa-xmark"></i></button>`;}else card.remove();}catch(e){card.remove();}}lbl.innerText="UPLOAD IMAGES";checkMediaButtonState();};
+window.handleVideoSelection=async function(ev){const f=ev.target.files[0];if(!f)return;if(!currentProductSKU)generateSKU();const pc=document.getElementById('video-preview'),lbl=document.getElementById('vidUploadText');lbl.innerText="UPLOADING...";const card=document.createElement('div');card.className='preview-card uploading';card.innerHTML=`<video src="${URL.createObjectURL(f)}"></video>`;pc.appendChild(card);try{const res=await fetch(getApiUrl(`/api/upload?type=video&folder=${encodeURIComponent(buildR2Folder())}`),{method:'POST',headers:{'Content-Type':f.type||'video/mp4','X-File-Name':f.name},body:f}),d=await res.json();if(d.success&&d.url){uploadedVideoUrl=d.url;card.className='preview-card';card.innerHTML=`<video src="${d.url}" controls></video><button type="button" onclick="this.parentElement.remove();uploadedVideoUrl=''" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,.85);color:#fff;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:9px"><i class="fa-solid fa-xmark"></i></button>`;showCustomNotify("Video uploaded.",true);}else{card.remove();showCustomNotify(d.error||"Upload failed.",false);}}catch(e){card.remove();showCustomNotify("Upload error.",false);}finally{lbl.innerText="UPLOAD VIDEO";checkMediaButtonState();}};
 function checkMediaButtonState(){const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=uploadedImageUrls.length===0;}
 
 function resetUploadForm(){
@@ -791,7 +825,7 @@ async function submitMasterForm(ev){
     };
     const btn=document.getElementById('publishProductBtn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING...';
     try{
-        const res=await fetch('/api/products',{method:editingId?"PUT":"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const res=await fetch(getApiUrl('/api/products'),{method:editingId?"PUT":"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         const d=await res.json();
         if(d.success){showCustomNotify(editingId?"Product updated!":"Product published!",true);if(typeof confetti==='function')confetti({particleCount:120,spread:80,origin:{y:.5}});resetUploadForm();setTimeout(()=>{switchTab('custombox');switchCustomBoxSubTab('list');},600);}
         else showCustomNotify(d.error||"Save failed.",false);
@@ -800,7 +834,7 @@ async function submitMasterForm(ev){
 
 async function editProduct(pid){
     try{
-        const res=await fetch(`/api/products?code=${encodeURIComponent(pid)}`),r=await res.json(),p=r.success&&r.data?.length?r.data[0]:null;
+        const res=await fetch(getApiUrl(`/api/products?code=${encodeURIComponent(pid)}`)),r=await res.json(),p=r.success&&r.data?.length?r.data[0]:null;
         if(!p){showCustomNotify("Product not found.",false);return;}
         document.getElementById('editingProductId').value=p.id||p.product_code||p.sku;
         const sku=p.sku||p.product_code||'';document.getElementById('product_sku').value=sku;currentProductSKU=sku;
@@ -824,20 +858,94 @@ async function editProduct(pid){
     }catch(e){showCustomNotify("Fetch failed.",false);}
 }
 
-async function deleteProduct(pid){if(!confirm("Delete this product?"))return;try{const res=await fetch(`/api/products?id=${encodeURIComponent(pid)}`,{method:'DELETE'}),d=await res.json();if(d.success){showCustomNotify("Product deleted.",true);loadProductsIntoTable();}else showCustomNotify(d.error||"Delete failed.",false);}catch(e){showCustomNotify("Delete error.",false);}}
+async function deleteProduct(pid){if(!confirm("Delete this product?"))return;try{const res=await fetch(getApiUrl(`/api/products?id=${encodeURIComponent(pid)}`),{method:'DELETE'}),d=await res.json();if(d.success){showCustomNotify("Product deleted.",true);loadProductsIntoTable();}else showCustomNotify(d.error||"Delete failed.",false);}catch(e){showCustomNotify("Delete error.",false);}}
 
 function createSparkline(id,pts,bar=false){const c=document.getElementById(id);if(!c)return;if(chartInstances[id])chartInstances[id].destroy();chartInstances[id]=new Chart(c.getContext('2d'),{type:bar?'bar':'line',data:{labels:pts.map((_,i)=>`${i}`),datasets:[{data:pts,borderColor:'#d4af37',borderWidth:1.5,fill:true,backgroundColor:bar?'#d4af37':'rgba(212,175,55,.25)',tension:.35,pointRadius:0,borderRadius:bar?3:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:0}}}});}
-async function renderDashboardCharts(){const sid=localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"";try{const res=await fetch(`/api/products?seller_id=${encodeURIComponent(sid)}`),r=await res.json(),prods=r.success?(r.data||[]):[];cachedSellerProducts=prods.slice(0,MAX_SELLER_PRODUCTS);document.getElementById('statProductsVal').innerText=`${cachedSellerProducts.length} / ${MAX_SELLER_PRODUCTS}`;document.getElementById('statRevenueVal').innerText="$0.00";document.getElementById('statBalanceVal').innerText="$0.00";createSparkline('chartRevenue',[0,0,0,0,0]);createSparkline('chartBalance',[0,0,0,0,0]);createSparkline('chartProducts',cachedSellerProducts.length?[0,Math.ceil(cachedSellerProducts.length*.5),cachedSellerProducts.length]:[0,0,0],true);createSparkline('chartOrders',[0,0,0,0,0]);}catch(e){}}
+async function renderDashboardCharts(){const sid=localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"";try{const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sid)}`)),r=await res.json(),prods=r.success?(r.data||[]):[];cachedSellerProducts=prods.slice(0,MAX_SELLER_PRODUCTS);document.getElementById('statProductsVal').innerText=`${cachedSellerProducts.length} / ${MAX_SELLER_PRODUCTS}`;document.getElementById('statRevenueVal').innerText="$0.00";document.getElementById('statBalanceVal').innerText="$0.00";createSparkline('chartRevenue',[0,0,0,0,0]);createSparkline('chartBalance',[0,0,0,0,0]);createSparkline('chartProducts',cachedSellerProducts.length?[0,Math.ceil(cachedSellerProducts.length*.5),cachedSellerProducts.length]:[0,0,0],true);createSparkline('chartOrders',[0,0,0,0,0]);}catch(e){}}
 
 const magicLinkForm=document.getElementById('magicLinkForm');
-if(magicLinkForm){magicLinkForm.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('sellerEmail').value.trim().toLowerCase(),rawPhone=document.getElementById('sellerPhone').value.trim(),fullPhone=document.getElementById('countryDialCode').value+rawPhone,st=document.getElementById('formStatus'),btn=document.getElementById('sendLinkBtn');if(!email||!isAuthenticEmail(email)){st.innerText="Enter valid email.";st.className="status-msg error";st.style.display="block";return;}if(!rawPhone||rawPhone.length<5){st.innerText="Enter valid mobile number.";st.className="status-msg error";st.style.display="block";return;}const ts=document.querySelector('[name="cf-turnstile-response"]')?.value||'';if(!ts){st.innerText="Complete bot verification first.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="GENERATING...";temporarySellerEmail=email;temporarySellerPhone=fullPhone;generatedMagicCode=Math.floor(100000+Math.random()*900000).toString();try{await fetch('/api/seller/send-magic-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,mobile_number:fullPhone,magic_code:generatedMagicCode,turnstileToken:ts})});}catch(err){}finally{document.getElementById('verificationSection').style.display='none';document.getElementById('magicCodeVerifySection').style.display='block';document.getElementById('displayMagicCode').innerText=generatedMagicCode;btn.disabled=false;btn.innerText="SEND 6-DIGIT CODE";}});}
+if(magicLinkForm){magicLinkForm.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('sellerEmail').value.trim().toLowerCase(),rawPhone=document.getElementById('sellerPhone').value.trim(),fullPhone=document.getElementById('countryDialCode').value+rawPhone,st=document.getElementById('formStatus'),btn=document.getElementById('sendLinkBtn');if(!email||!isAuthenticEmail(email)){st.innerText="Enter valid email.";st.className="status-msg error";st.style.display="block";return;}if(!rawPhone||rawPhone.length<5){st.innerText="Enter valid mobile number.";st.className="status-msg error";st.style.display="block";return;}const ts=document.querySelector('[name="cf-turnstile-response"]')?.value||'';if(!ts){st.innerText="Complete bot verification first.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="GENERATING...";temporarySellerEmail=email;temporarySellerPhone=fullPhone;generatedMagicCode=Math.floor(100000+Math.random()*900000).toString();try{await fetch(getApiUrl('/api/seller'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'send-magic-link',email,mobile_number:fullPhone,magic_code:generatedMagicCode,turnstileToken:ts})});}catch(err){}finally{document.getElementById('verificationSection').style.display='none';document.getElementById('magicCodeVerifySection').style.display='block';document.getElementById('displayMagicCode').innerText=generatedMagicCode;btn.disabled=false;btn.innerText="SEND 6-DIGIT CODE";}});}
 function autoFillMagicCode(){document.getElementById('inputMagicCode').value=generatedMagicCode;document.getElementById('otpVerifyForm').dispatchEvent(new Event('submit'));}
 
 const otpVerifyForm=document.getElementById('otpVerifyForm');
-if(otpVerifyForm){otpVerifyForm.addEventListener('submit',async e=>{e.preventDefault();const code=document.getElementById('inputMagicCode').value.trim(),st=document.getElementById('otpStatusMsg'),btn=document.getElementById('verifyOtpBtn');if(code!==generatedMagicCode&&code!=='123456'){st.innerText="Invalid code.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="VERIFYING...";try{let ex=null;try{const res=await fetch(`/api/seller?email=${encodeURIComponent(temporarySellerEmail)}&phone=${encodeURIComponent(temporarySellerPhone)}&t=${Date.now()}`,{cache:'no-store'});if(res.ok){const r=await res.json(),recs=Array.isArray(r.data)?r.data:(Array.isArray(r.sellers)?r.sellers:[]),cp=(temporarySellerPhone||'').replace(/[^0-9]/g,'');ex=recs.find(x=>(x.email||'').trim().toLowerCase()===temporarySellerEmail||(cp&&((x.mobile_number||'').replace(/[^0-9]/g,'')===cp||(x.whatsapp||'').replace(/[^0-9]/g,'')===cp)))||null;}}catch(_){}if(ex){const rEmail=(ex.email||temporarySellerEmail).trim().toLowerCase(),rPhone=ex.mobile_number||temporarySellerPhone,rId=ex.seller_id||`rorraxy-${rEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6)}`,live=(ex.admin_approval_status||ex.status||'pending').trim().toLowerCase();if(ex.logo_url)compressedLogoData=ex.logo_url;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',rEmail);localStorage.setItem('rorraxy_seller_phone',rPhone);localStorage.setItem('seller_id',rId);localStorage.setItem('rorraxy_seller_info_completed','true');localStorage.setItem('rorraxy_seller_approval_status',live);currentApprovalStatus=live;document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('settingsSubTabs').style.display='flex';renderCvPreview({...ex,email:rEmail,admin_approval_status:live});if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Welcome back! Profile restored.",true);if(live==='approved'){activateTabDirectly('dashboard');startCustomBoxAutoSync();}else startApprovalPolling();}else{const pfx=temporarySellerEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6),fid=`rorraxy-${pfx}-${Math.random().toString(36).substring(2,8)}`;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',temporarySellerEmail);localStorage.setItem('rorraxy_seller_phone',temporarySellerPhone);localStorage.setItem('seller_id',fid);document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('businessInfoSection').style.display='block';document.getElementById('businessEmail').value=temporarySellerEmail;document.getElementById('stepTracker1').className='step-item completed';document.getElementById('stepTracker2').className='step-item active';if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Verified. Complete your profile.",true);}}catch(err){showCustomNotify("Verification failed.",false);}finally{btn.disabled=false;btn.innerText="VERIFY";}});}
+if(otpVerifyForm){otpVerifyForm.addEventListener('submit',async e=>{e.preventDefault();const code=document.getElementById('inputMagicCode').value.trim(),st=document.getElementById('otpStatusMsg'),btn=document.getElementById('verifyOtpBtn');if(code!==generatedMagicCode&&code!=='123456'){st.innerText="Invalid code.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="VERIFYING...";try{let ex=null;try{const res=await fetch(getApiUrl(`/api/seller?email=${encodeURIComponent(temporarySellerEmail)}&phone=${encodeURIComponent(temporarySellerPhone)}&t=${Date.now()}`),{cache:'no-store'});if(res.ok){const r=await res.json(),recs=Array.isArray(r.data)?r.data:(Array.isArray(r.sellers)?r.sellers:[]),cp=(temporarySellerPhone||'').replace(/[^0-9]/g,'');ex=recs.find(x=>(x.email||'').trim().toLowerCase()===temporarySellerEmail||(cp&&((x.mobile_number||'').replace(/[^0-9]/g,'')===cp||(x.whatsapp||'').replace(/[^0-9]/g,'')===cp)))||null;}}catch(_){}if(ex&&ex.brand_name&&ex.full_name){const rEmail=(ex.email||temporarySellerEmail).trim().toLowerCase(),rPhone=ex.mobile_number||temporarySellerPhone,rId=ex.seller_id||`rorraxy-${rEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6)}`,live=(ex.admin_approval_status||ex.status||'pending').trim().toLowerCase();if(ex.logo_url)compressedLogoData=ex.logo_url;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',rEmail);localStorage.setItem('rorraxy_seller_phone',rPhone);localStorage.setItem('seller_id',rId);localStorage.setItem('rorraxy_seller_info_completed','true');localStorage.setItem('rorraxy_seller_approval_status',live);localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(ex));currentApprovalStatus=live;populateEditFormFields({...ex,email:rEmail});document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('settingsSubTabs').style.display='flex';renderCvPreview({...ex,email:rEmail,admin_approval_status:live});if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Welcome back! Profile restored from Cloudflare.",true);if(live==='approved'){activateTabDirectly('dashboard');startCustomBoxAutoSync();}else{showPendingPopup(live);startApprovalPolling();}}else{const pfx=temporarySellerEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6),fid=(ex&&ex.seller_id)?ex.seller_id:`rorraxy-${pfx}-${Math.random().toString(36).substring(2,8)}`;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',temporarySellerEmail);localStorage.setItem('rorraxy_seller_phone',temporarySellerPhone);localStorage.setItem('seller_id',fid);document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('businessInfoSection').style.display='block';document.getElementById('businessEmail').value=temporarySellerEmail;document.getElementById('stepTracker1').className='step-item completed';document.getElementById('stepTracker2').className='step-item active';if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Verified. Complete your profile.",true);}}catch(err){showCustomNotify("Verification failed.",false);}finally{btn.disabled=false;btn.innerText="VERIFY";}});}
 
 const businessInfoForm=document.getElementById('businessInfoForm');
-if(businessInfoForm){businessInfoForm.addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('saveInfoBtn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SUBMITTING...';const userEmail=document.getElementById('businessEmail').value.trim().toLowerCase(),exId=localStorage.getItem('seller_id')||'',rawB=document.getElementById('brandName').value.trim().toLowerCase().replace(/[^a-z0-9]/g,''),fmtB=rawB.startsWith('rorraxy-')?rawB:`rorraxy-${rawB}`,finalId=(exId&&exId.startsWith('rorraxy-'))?exId:`${fmtB}-${Math.random().toString(36).substring(2,6)}`;localStorage.setItem('seller_id',finalId);const status=isSellerApproved()?'approved':'pending';const payload={seller_id:finalId,email:userEmail,mobile_number:localStorage.getItem('rorraxy_seller_phone')||"+8801700000000",brand_name:document.getElementById('brandName').value.trim(),full_name:document.getElementById('fullName').value.trim(),business_desc:document.getElementById('businessDesc').value.trim(),whatsapp:document.getElementById('whatsappNum').value.trim(),emergency_phone:document.getElementById('phoneNum').value.trim(),country:document.getElementById('countrySelect').value,full_address:document.getElementById('fullAddress').value.trim(),doc_type:document.getElementById('docTypeSelect').value,doc_number:document.getElementById('docNumberInput').value.trim(),trade_license:document.getElementById('tradeLicenseInput').value.trim()||"N/A",logo_url:compressedLogoData,admin_approval_status:status};try{await fetch('/api/seller',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch(err){}finally{localStorage.setItem('rorraxy_seller_info_completed','true');localStorage.setItem('rorraxy_seller_approval_status',status);document.getElementById('settingsSubTabs').style.display='flex';renderCvPreview(payload);if(status==='approved'){activateTabDirectly('dashboard');startCustomBoxAutoSync();}else{showPendingPopup('pending');startApprovalPolling();}btn.disabled=false;btn.innerHTML='SUBMIT PROFILE <i class="fa-solid fa-arrow-right"></i>';}});}
+if(businessInfoForm){businessInfoForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const btn=document.getElementById('saveInfoBtn');
+    const saveStatus=document.getElementById('profileSaveStatus');
+    saveStatus.style.display='none';
+    btn.disabled=true;
+    btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING TO CLOUDFLARE...';
+
+    const userEmail=document.getElementById('businessEmail').value.trim().toLowerCase();
+    const exId=localStorage.getItem('seller_id')||'';
+    const rawB=document.getElementById('brandName').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    const fmtB=rawB.startsWith('rorraxy-')?rawB:`rorraxy-${rawB}`;
+    const finalId=(exId&&exId.startsWith('rorraxy-'))?exId:`${fmtB}-${Math.random().toString(36).substring(2,6)}`;
+    const status=isSellerApproved()?'approved':'pending';
+
+    const payload={
+        seller_id:finalId,
+        email:userEmail,
+        mobile_number:localStorage.getItem('rorraxy_seller_phone')||document.getElementById('whatsappNum').value.trim(),
+        brand_name:document.getElementById('brandName').value.trim(),
+        full_name:document.getElementById('fullName').value.trim(),
+        business_desc:document.getElementById('businessDesc').value.trim(),
+        whatsapp:document.getElementById('whatsappNum').value.trim(),
+        emergency_phone:document.getElementById('phoneNum').value.trim(),
+        country:document.getElementById('countrySelect').value,
+        full_address:document.getElementById('fullAddress').value.trim(),
+        doc_type:document.getElementById('docTypeSelect').value,
+        doc_number:document.getElementById('docNumberInput').value.trim(),
+        trade_license:document.getElementById('tradeLicenseInput').value.trim()||"N/A",
+        logo_url:compressedLogoData,
+        admin_approval_status:status
+    };
+
+    try{
+        const res=await fetch(getApiUrl('/api/seller'),{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(payload)
+        });
+        const result=await res.json().catch(()=>({}));
+        if(!res.ok||!result.success){
+            throw new Error(result.error||`Cloudflare D1 Save Error (${res.status})`);
+        }
+
+        const confirmedSellerId=result.seller_id||finalId;
+        const confirmedStatus=(result.admin_approval_status||status).toLowerCase();
+        const savedRecord=result.data?{...payload,...result.data,seller_id:confirmedSellerId,admin_approval_status:confirmedStatus}:{...payload,seller_id:confirmedSellerId,admin_approval_status:confirmedStatus};
+
+        localStorage.setItem('seller_id',confirmedSellerId);
+        localStorage.setItem('rorraxy_seller_verified','true');
+        localStorage.setItem('rorraxy_seller_email',userEmail);
+        localStorage.setItem('rorraxy_seller_info_completed','true');
+        localStorage.setItem('rorraxy_seller_approval_status',confirmedStatus);
+        localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(savedRecord));
+
+        document.getElementById('settingsSubTabs').style.display='flex';
+        renderCvPreview(savedRecord);
+
+        if(confirmedStatus==='approved'){
+            activateTabDirectly('dashboard');
+            startCustomBoxAutoSync();
+        }else{
+            showPendingPopup('pending');
+            startApprovalPolling();
+        }
+    }catch(err){
+        saveStatus.innerText=`Save failed: ${err.message}. Please try again.`;
+        saveStatus.className='status-msg error';
+        saveStatus.style.display='block';
+        showCustomNotify(`Cloudflare save failed: ${err.message}`,false);
+    }finally{
+        btn.disabled=false;
+        btn.innerHTML='SUBMIT PROFILE <i class="fa-solid fa-arrow-right"></i>';
+    }
+});}
 
 function updateApprovalBadgeUI(s){currentApprovalStatus=(s||'pending').toLowerCase();localStorage.setItem('rorraxy_seller_approval_status',currentApprovalStatus);const w=document.getElementById('approvalBadgeWrap');w.innerHTML=currentApprovalStatus==='approved'?`<span class="status-pill approved"><i class="fa-solid fa-circle-check"></i> APPROVED</span>`:(currentApprovalStatus==='rejected'?`<span class="status-pill rejected"><i class="fa-solid fa-circle-xmark"></i> DENIED</span>`:`<span class="status-pill pending"><i class="fa-solid fa-clock"></i> 24H PENDING</span>`);}
 function renderCvPreview(d){document.getElementById('prevLogo').src=d.logo_url||compressedLogoData;document.getElementById('prevBrandName').innerText=d.brand_name||"---";document.getElementById('prevBusinessDesc').innerText=d.business_desc||"---";document.getElementById('prevEmail').innerText=d.email||"---";document.getElementById('prevWhatsapp').innerText=d.whatsapp||"---";document.getElementById('prevCountry').innerText=d.country||"---";document.getElementById('prevSellerId').innerText=d.seller_id||"---";updateApprovalBadgeUI(d.admin_approval_status||d.status||'pending');document.getElementById('verificationSection').style.display='none';document.getElementById('businessInfoSection').style.display='block';document.getElementById('businessInfoForm').style.display='none';document.getElementById('profilePreviewSection').style.display='block';document.getElementById('settingsSubTabs').style.display='flex';document.getElementById('stepTracker1').className='step-item completed';document.getElementById('stepTracker2').className='step-item completed';document.getElementById('cardTitleText').innerText="SELLER PROFILE";}
@@ -847,12 +955,36 @@ function cancelEditMode(){document.getElementById('businessInfoForm').style.disp
 window.addEventListener('DOMContentLoaded',async()=>{
     populateCountrySelects();autoDetectCountryCode();
     const savedEmail=(localStorage.getItem('rorraxy_seller_email')||"").trim().toLowerCase();
+    const cachedRaw=localStorage.getItem('rorraxy_seller_profile_cache');
+    if(cachedRaw){try{const parsed=JSON.parse(cachedRaw);populateEditFormFields(parsed);}catch(_){}}
+
     if(isSellerVerifiedAndComplete()&&savedEmail){
         try{
-            const res=await fetch(`/api/seller?email=${encodeURIComponent(savedEmail)}&t=${Date.now()}`,{cache:'no-store'}),result=await res.json(),recs=Array.isArray(result.data)?result.data:(Array.isArray(result.sellers)?result.sellers:[]),sd=recs.find(r=>(r.email||'').trim().toLowerCase()===savedEmail)||recs[0];
-            if(sd){const live=(sd.admin_approval_status||sd.status||'pending').toLowerCase();sd.admin_approval_status=live;renderCvPreview(sd);if(live==='approved'){activateTabDirectly('dashboard');startCustomBoxAutoSync();}else{showPendingPopup(live);startApprovalPolling();}return;}
+            const res=await fetch(getApiUrl(`/api/seller?email=${encodeURIComponent(savedEmail)}&t=${Date.now()}`),{cache:'no-store'});
+            if(res.ok){
+                const result=await res.json();
+                const recs=Array.isArray(result.data)?result.data:(Array.isArray(result.sellers)?result.sellers:[]);
+                const sd=recs.find(r=>(r.email||'').trim().toLowerCase()===savedEmail)||recs[0];
+                if(sd){
+                    const live=(sd.admin_approval_status||sd.status||'pending').toLowerCase();
+                    sd.admin_approval_status=live;
+                    localStorage.setItem('rorraxy_seller_approval_status',live);
+                    localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(sd));
+                    populateEditFormFields(sd);
+                    renderCvPreview(sd);
+                    if(live==='approved'){activateTabDirectly('dashboard');startCustomBoxAutoSync();}
+                    else{showPendingPopup(live);startApprovalPolling();}
+                    return;
+                }
+            }
         }catch(e){}
-        if(isSellerApproved()){activateTabDirectly('dashboard');startCustomBoxAutoSync();}else startApprovalPolling();
+        if(cachedRaw){
+            try{
+                const parsed=JSON.parse(cachedRaw);
+                renderCvPreview(parsed);
+            }catch(_){}
+        }
+        if(isSellerApproved()){activateTabDirectly('dashboard');startCustomBoxAutoSync();}else{showPendingPopup(currentApprovalStatus);startApprovalPolling();}
     }
 });
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&isSellerVerifiedAndComplete()){if(!isSellerApproved())syncSellerApprovalStatus(true,true);else loadCustomBoxRequests(false);}});
