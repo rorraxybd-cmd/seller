@@ -17,211 +17,1376 @@
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
-:root{
-  --bg:#000000;
-  --card:#08080e;
-  --gold:linear-gradient(135deg,#bf953f 0%,#fcf6ba 25%,#b38728 50%,#fbf5b7 75%,#aa771c 100%);
-  --shimmer:linear-gradient(110deg,#bf953f 0%,#fcf6ba 20%,#b38728 40%,#fff8d6 50%,#aa771c 65%,#fcf6ba 85%,#bf953f 100%);
-  --gold-solid:#d4af37;
-  --pink:#ff2a85;
-  --pink-grad:linear-gradient(135deg,#ff2a85 0%,#ff479b 100%);
-  --white:#ffffff;
-  --gray:#9ca3af;
-  --surface:rgba(255,255,255,0.028);
-  --font:'Poppins',sans-serif;
+:root {
+  --bg: #000000;
+  --card: #08080e;
+  --gold: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+  --shimmer: linear-gradient(110deg, #bf953f 0%, #fcf6ba 20%, #b38728 40%, #fff8d6 50%, #aa771c 65%, #fcf6ba 85%, #bf953f 100%);
+  --gold-solid: #d4af37;
+  --pink: #ff2a85;
+  --pink-grad: linear-gradient(135deg, #ff2a85 0%, #ff479b 100%);
+  --white: #ffffff;
+  --gray: #9ca3af;
+  --surface: rgba(255, 255, 255, 0.032);
+  --border: rgba(212, 175, 55, 0.14);
+  --font: 'Poppins', sans-serif;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;max-width:100vw;overflow-x:hidden;background:#000000!important;color:var(--white);font-family:var(--font);min-height:100vh;font-size:14px;-webkit-font-smoothing:antialiased}
-body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 12px 92px 12px;text-transform:uppercase}
-.main-container{width:100%;max-width:860px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
-.app-view{display:none;width:100%;animation:fadeIn .24s ease-out}
-.app-view.active{display:flex;flex-direction:column;align-items:center;width:100%}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@keyframes goldShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes softGlow{0%,100%{box-shadow:0 6px 26px rgba(212,175,55,.07),inset 0 0 18px rgba(212,175,55,.03)}50%{box-shadow:0 8px 34px rgba(212,175,55,.15),inset 0 0 24px rgba(252,246,186,.06)}}
 
-.shimmer-text,.gold-title{font-weight:800;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 3.8s ease-in-out infinite}
-.dashboard-header{text-align:center;margin:0 auto 14px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%}
-.header-logo-img{width:60px;height:60px;object-fit:contain;background:#000000}
-.dashboard-header h1{font-size:1.15rem;letter-spacing:1.2px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
-.sub-nav-pills{display:flex;gap:8px;width:100%;background:var(--card);padding:6px;border-radius:14px;margin-bottom:12px;box-shadow:0 4px 20px rgba(0,0,0,.6)}
-.sub-pill-btn{flex:1;padding:9px 10px;border-radius:10px;background:transparent;border:none;color:var(--gray);font-family:var(--font);font-size:.7rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
-.sub-pill-btn.active{background:var(--shimmer);background-size:220% auto;color:#000;animation:goldShimmer 3.5s infinite}
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: #000000 !important;
+  color: var(--white);
+  font-family: var(--font);
+  min-height: 100vh;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 12px 92px 12px;
+  text-transform: uppercase;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-view {
+  display: none;
+  width: 100%;
+  animation: fadeIn 0.22s ease-out;
+}
+
+.app-view.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cardSweep {
+  0% { left: -100%; }
+  60%, 100% { left: 160%; }
+}
+
+@keyframes goldenSpring {
+  0% { transform: scale(0.62); opacity: 0.65; box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+  100% { transform: scale(1.12); opacity: 1; box-shadow: 0 0 18px 4px rgba(252, 246, 186, 0.35); }
+}
+
+.shimmer-text, .gold-title {
+  font-weight: 800;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 4s ease-in-out infinite;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin: 0 auto 14px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.header-logo-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background: #000000;
+}
+
+.dashboard-header h1 {
+  font-size: 1.15rem;
+  letter-spacing: 1.2px;
+}
+
+.sub-nav-pills {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  background: var(--card);
+  padding: 6px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.sub-pill-btn {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  color: var(--gray);
+  font-family: var(--font);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.sub-pill-btn.active {
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--gold-solid);
+}
 
 /* SOFT BORDERLESS SHIMMER CARDS */
-.info-card{background:linear-gradient(160deg,#0b0b12 0%,#06060a 100%);border:none;border-radius:18px;padding:18px 15px;margin-bottom:14px;width:100%;text-align:left;position:relative;animation:softGlow 5s ease-in-out infinite}
-.info-card::after{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:linear-gradient(135deg,rgba(212,175,55,.28),rgba(255,255,255,.03),rgba(252,246,186,.24));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.info-card-title{font-size:.82rem;font-weight:800;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 4s infinite;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px solid rgba(212,175,55,.12)}
-
-.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
-.mode-box{background:linear-gradient(145deg,rgba(212,175,55,.06),rgba(255,255,255,.02));border:none;border-radius:14px;padding:18px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:all .22s;text-align:center;position:relative;overflow:hidden}
-.mode-box::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(252,246,186,.08) 50%,transparent 75%);background-size:200% 100%;animation:goldShimmer 4.5s infinite;pointer-events:none}
-.mode-box i{font-size:1.4rem;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 3.5s infinite}
-.mode-box span{font-size:.68rem;font-weight:800;color:#fff;letter-spacing:.4px}
-.mode-box:hover,.mode-box.clicked{background:rgba(255,42,133,.14);transform:translateY(-2px)}
-.mode-box.clicked i,.mode-box.clicked span{background:none;-webkit-text-fill-color:var(--pink);color:var(--pink);animation:none}
-
-/* BORDERLESS SOFT SHIMMER CATEGORY GRID */
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
-@media(max-width:640px){.category-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
-@media(max-width:380px){.category-grid{grid-template-columns:repeat(2,1fr)}}
-.cat-box{background:linear-gradient(155deg,rgba(212,175,55,.055) 0%,rgba(255,255,255,.018) 100%);border:none!important;border-radius:14px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:80px;text-align:center;transition:all .24s;position:relative;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.45)}
-.cat-box::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(252,246,186,.09),transparent);transform:skewX(-20deg);animation:cardSweep 4.2s infinite}
-@keyframes cardSweep{0%{left:-100%}55%,100%{left:160%}}
-.cat-box i{font-size:1.3rem;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 3.6s infinite;line-height:1}
-.cat-box span{font-size:.62rem;font-weight:700;color:#f3f4f6;line-height:1.25;word-break:break-word}
-.cat-box:hover{transform:translateY(-2px);background:linear-gradient(155deg,rgba(212,175,55,.12),rgba(255,255,255,.03))}
-.cat-box.clicked{background:rgba(255,42,133,.14);box-shadow:0 0 18px rgba(255,42,133,.2)}
-.cat-box.clicked i,.cat-box.clicked span{background:none;-webkit-text-fill-color:var(--pink);color:var(--pink);animation:none}
-
-.commission-notice{background:rgba(212,175,55,.07);border:none;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.68rem;color:#e5e7eb;text-transform:none}
-.net-preview-strip{margin-top:9px;padding:8px 11px;border-radius:10px;background:rgba(46,213,115,.08);display:flex;align-items:center;justify-content:space-between;font-size:.66rem;color:#4ade80;font-weight:700;text-transform:none}
-
-.pagination-bar{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
-.page-btn{min-width:30px;height:30px;border-radius:8px;background:var(--surface);border:none;color:var(--gray);font-size:.7rem;font-weight:700;cursor:pointer}
-.page-btn.active{background:var(--shimmer);background-size:220% auto;color:#000}
-
-.step-tracker{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 16px auto;width:100%;max-width:430px}
-.step-item{flex:1;padding:10px 12px;border-radius:12px;background:var(--card);border:none;text-align:center;font-size:.65rem;font-weight:700;color:var(--gray);transition:all .2s}
-.step-item.active{background:rgba(255,42,133,.14);color:var(--pink)}
-.step-item.completed{background:rgba(46,213,115,.14);color:#2ed573}
-
-.step-progress-bar{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:12px;padding:10px;background:var(--card);border-radius:14px;border:none}
-.step-prog-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
-.step-prog-circle{width:25px;height:25px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;color:var(--gray)}
-.step-prog-item.active .step-prog-circle{background:var(--pink-grad);color:#fff}
-.step-prog-item.completed .step-prog-circle{background:var(--shimmer);background-size:220% auto;color:#000}
-.step-prog-title{font-size:.55rem;font-weight:700;color:var(--gray)}
-.step-prog-item.active .step-prog-title{color:var(--pink)}
-
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:10px;width:100%}
-.form-group{display:flex;flex-direction:column;gap:5px;min-width:0}
-.form-group.full-width{grid-column:span 2}
-.form-group label{font-size:.66rem;font-weight:700;color:#e5e7eb;display:flex;align-items:center;gap:4px;letter-spacing:.3px}
-.req-star{color:#ff2a85;font-weight:900;font-size:.82rem;line-height:1}
-
-.form-control,.form-select,textarea.form-control,.clean-input{width:100%;background:#0e0e16!important;border:1px solid rgba(212,175,55,.14);border-radius:12px;padding:11px 13px;color:#ffffff!important;font-size:.82rem;outline:none;font-family:var(--font);text-transform:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
-.form-control::placeholder,textarea.form-control::placeholder{color:#6b7280!important;opacity:1}
-.form-control:focus,.form-select:focus,.clean-input:focus{border-color:rgba(212,175,55,.55);box-shadow:0 0 0 2px rgba(212,175,55,.12);background:#12121d!important}
-input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-input[type=number]{-moz-appearance:textfield}
-input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #0e0e16 inset!important;-webkit-text-fill-color:#ffffff!important;caret-color:#ffffff!important;transition:background-color 5000s ease-in-out 0s}
-
-/* FLAG + DISCOUNT INPUT GROUP */
-.flag-discount-group{display:flex;align-items:center;background:#0e0e16;border:1px solid rgba(212,175,55,.16);border-radius:12px;overflow:hidden;transition:border-color .2s}
-.flag-discount-group:focus-within{border-color:rgba(212,175,55,.55);box-shadow:0 0 0 2px rgba(212,175,55,.12)}
-.flag-country-select{background:rgba(212,175,55,.08);color:#fff;border:none;border-right:1px solid rgba(212,175,55,.15);padding:11px 8px 11px 10px;font-size:.84rem;font-weight:700;outline:none;cursor:pointer;max-width:128px;flex-shrink:0}
-.flag-country-select option{background:#09090f;color:#fff}
-.flag-discount-input{border:none!important;border-radius:0!important;background:transparent!important;flex:1;min-width:0}
-
-.logo-upload-hero{display:flex;align-items:center;gap:14px;background:rgba(212,175,55,.04);border:none;border-radius:14px;padding:12px 14px;margin-bottom:14px;cursor:pointer;transition:all .2s;width:100%}
-.logo-upload-hero:hover{background:rgba(212,175,55,.09)}
-.logo-avatar-ring{position:relative;width:60px;height:60px;border-radius:50%;border:2px solid var(--gold-solid);flex-shrink:0}
-.logo-avatar-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-.logo-cam-badge{position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;border-radius:50%;background:var(--shimmer);background-size:220% auto;color:#000;display:flex;align-items:center;justify-content:center;font-size:.68rem;border:2px solid #07070b}
-
-.clean-phone-group{display:flex;align-items:center;background:#0e0e16;border:1px solid rgba(212,175,55,.14);border-radius:12px;overflow:hidden}
-.country-code-select{background:transparent;color:var(--gold-solid);border:none;padding:11px 8px 11px 11px;font-size:.8rem;font-weight:700;outline:none;cursor:pointer;max-width:118px}
-.country-code-select option{background:#07070b;color:#fff}
-.phone-control{border:none!important;border-radius:0!important;background:transparent!important;flex:1}
-
-.turnstile-bottom-wrap{width:100%;display:flex;justify-content:center;margin-top:4px}
-.turnstile-clip{width:298px;height:63px;border-radius:10px;overflow:hidden;display:flex;justify-content:center;align-items:center}
-.status-msg{font-size:.7rem;text-transform:none;display:none;text-align:center;padding:8px 10px;border-radius:8px;margin-top:6px}
-.status-msg.error{color:#ff6b6b;background:rgba(255,77,77,.12)}
-.status-msg.success{color:#4ade80;background:rgba(74,222,128,.12)}
-.status-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:.62rem;font-weight:800}
-.status-pill.pending{background:rgba(255,193,7,.14);color:#ffc107}
-.status-pill.approved{background:rgba(46,213,115,.14);color:#2ed573}
-.status-pill.rejected{background:rgba(255,77,77,.14);color:#ff4d4d}
-
-/* BORDERLESS SOFT SHIMMER MEDIA UPLOAD BOXES */
-.preview-container{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;width:100%}
-.preview-card{position:relative;width:88px;height:88px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12121b,#09090f);flex-shrink:0;box-shadow:0 6px 18px rgba(0,0,0,.6)}
-.preview-card.video-card{width:136px;height:88px}
-.preview-card img,.preview-card video{width:100%;height:100%;object-fit:cover;display:block}
-.preview-dur-badge{position:absolute;bottom:4px;left:5px;background:rgba(0,0,0,.78);color:#fcf6ba;font-size:.55rem;font-weight:800;padding:2px 6px;border-radius:6px;pointer-events:none}
-.preview-del-btn{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.85);color:#fff;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.preview-del-btn:hover{background:var(--pink)}
-.preview-card.uploading::after{content:"";position:absolute;inset:0;background:rgba(8,8,14,.72) url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/spinner.svg') center/22px no-repeat;filter:invert(1);animation:spin 1s linear infinite}
-@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-
-.upload-box{border:none!important;border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;background:linear-gradient(145deg,rgba(212,175,55,.07) 0%,rgba(255,255,255,.02) 100%);width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;overflow:hidden;transition:all .24s;box-shadow:0 4px 20px rgba(0,0,0,.4)}
-.upload-box::after{content:"";position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(252,246,186,.1),transparent);transform:skewX(-20deg);animation:cardSweep 3.8s infinite}
-.upload-box:hover{transform:translateY(-2px);background:linear-gradient(145deg,rgba(212,175,55,.13) 0%,rgba(255,255,255,.03) 100%)}
-.upload-box i{font-size:1.55rem;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 3.5s infinite}
-.upload-box p{font-size:.68rem;font-weight:800;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 3.5s infinite;letter-spacing:.4px}
-.upload-box small{font-size:.58rem;color:var(--gray);text-transform:none}
-
-/* GOLDEN GRADIENT BUTTONS */
-.btn-gold{background:var(--shimmer);background-size:220% auto;animation:goldShimmer 3.5s ease-in-out infinite;border:none;border-radius:12px;padding:12px 16px;color:#000;font-weight:800;font-size:.76rem;cursor:pointer;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 16px rgba(212,175,55,.22);transition:transform .18s}
-.btn-gold:hover:not(:disabled){transform:translateY(-1px)}
-.btn-gold:disabled{opacity:.42;cursor:not-allowed;animation:none}
-.btn-pink{background:var(--shimmer);background-size:220% auto;animation:goldShimmer 3.5s ease-in-out infinite;border:none;border-radius:12px;padding:10px 15px;color:#000;font-weight:800;font-size:.72rem;cursor:pointer;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn-secondary{background:rgba(212,175,55,.08);color:#fcf6ba;border:none;padding:9px 14px;border-radius:11px;font-weight:700;font-size:.7rem;cursor:pointer;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
-.btn-secondary:hover{background:rgba(212,175,55,.16)}
-
-/* HOME DASHBOARD STATS GRID — FIXED MOBILE & DESKTOP ALIGNMENT */
-.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;width:100%}
-.stat-card{background:linear-gradient(155deg,#0d0d16 0%,#07070c 100%);border:none;border-radius:16px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;min-width:0;width:100%;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-.stat-card::after{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(135deg,rgba(212,175,55,.24),transparent,rgba(252,246,186,.18));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.stat-card h3{font-size:.6rem;font-weight:700;letter-spacing:.3px;line-height:1.25}
-.stat-card .value{font-size:1.12rem;font-weight:800;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 4s infinite;word-break:break-word}
-.graph-container{width:100%;height:44px;position:relative;margin-top:2px}
-.graph-container canvas{width:100%!important;height:100%!important;display:block}
-@media(max-width:768px){
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
-  .stat-card{padding:15px 10px}
-  .stat-card .value{font-size:1.18rem}
+.info-card {
+  background: linear-gradient(160deg, #0b0b12 0%, #06060a 100%);
+  border: none;
+  border-radius: 18px;
+  padding: 18px 15px;
+  margin-bottom: 14px;
+  width: 100%;
+  text-align: left;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
 }
 
-.table-responsive{width:100%;overflow-x:auto}
-.seller-table{width:100%;border-collapse:collapse;font-size:.7rem;text-align:left;white-space:nowrap}
-.seller-table th,.seller-table td{padding:10px 8px}
-.seller-table tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
-.seller-table th{font-weight:800;background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.seller-table td{text-transform:none;color:var(--white)}
-.prod-thumb{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#000}
-.pricing-sub-box{background:rgba(255,255,255,.024);border:none;border-radius:14px;padding:12px;margin-bottom:10px}
-.pricing-sub-header{font-size:.66rem;font-weight:800;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 4s infinite;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between}
+.info-card-shimmer {
+  box-shadow: 0 10px 35px rgba(212, 175, 55, 0.08);
+}
 
-/* CLEAN 5-ICON BOTTOM NAVIGATION (SETTINGS, SHIPMENT, UPLOAD, LIST, HOME) */
-.seller-bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#050508;border-top:1px solid rgba(212,175,55,.14);display:flex;justify-content:space-around;align-items:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px)) 4px;z-index:1000}
-.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;background:transparent!important;border:none!important;outline:none!important;box-shadow:none!important;cursor:pointer;padding:4px 2px;position:relative}
-.nav-item i{font-size:1.22rem;margin-bottom:3px;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 3.5s ease-in-out infinite;transition:transform .2s}
-.nav-item span{font-size:.56rem;font-weight:700;letter-spacing:.35px;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 3.5s ease-in-out infinite}
-.nav-item.active i{transform:translateY(-2px);background:none!important;-webkit-background-clip:initial!important;-webkit-text-fill-color:var(--pink)!important;color:var(--pink)!important;animation:none!important}
-.nav-item.active span{background:none!important;-webkit-background-clip:initial!important;-webkit-text-fill-color:var(--pink)!important;color:var(--pink)!important;animation:none!important}
+.info-card-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 4s infinite;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
 
-/* SLIM NON-BLOCKING TOAST (NO OK BUTTON EVER) */
-.slim-toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(12,12,18,.97);border:1px solid rgba(212,175,55,.45);color:#fff;padding:11px 18px;border-radius:99px;font-size:.75rem;font-weight:700;text-transform:none;z-index:99999;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:all .25s ease;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.9)}
-.slim-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* MODE & CATEGORY BOXES WITH SOFT SHIMMER */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+}
 
-/* PROFESSIONAL FULL-WIDTH 24H VERIFICATION CARD */
-.verification-24h-banner{width:100%;background:linear-gradient(145deg,rgba(212,175,55,.11) 0%,rgba(10,10,16,.98) 60%,rgba(255,42,133,.08) 100%);border-radius:18px;padding:24px 18px;margin-bottom:14px;text-align:center}
-.v24-icon-ring{width:68px;height:68px;border-radius:50%;background:rgba(212,175,55,.14);color:var(--gold-solid);font-size:1.85rem;display:flex;align-items:center;justify-content:center;margin:0 auto 12px auto}
-.v24-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,193,7,.16);color:#ffc107;padding:5px 14px;border-radius:99px;font-size:.66rem;font-weight:800;letter-spacing:.6px;margin-bottom:10px}
-.v24-title{font-size:1.18rem;font-weight:800;margin-bottom:8px;letter-spacing:.5px}
-.v24-text{font-size:.8rem;color:#e5e7eb;text-transform:none;line-height:1.65;max-width:540px;margin:0 auto 16px auto}
-.v24-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:540px;margin:0 auto 16px auto;text-align:center}
-.v24-step{background:rgba(0,0,0,.48);border-radius:12px;padding:11px 6px;font-size:.63rem;font-weight:700;color:#f3f4f6}
-.v24-step i{display:block;font-size:1.05rem;color:var(--gold-solid);margin-bottom:4px}
-@media(max-width:520px){.v24-steps{grid-template-columns:1fr}.v24-title{font-size:1.02rem}}
+.mode-box {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: none;
+  border-radius: 14px;
+  padding: 18px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s, background 0.22s;
+  text-align: center;
+}
 
-.borderless-verify-wrap{width:100%;max-width:430px;margin:0 auto;padding:6px 4px;text-align:left}
-.verify-center-header{text-align:center;margin-bottom:16px}
-.verify-center-header h2{font-size:1rem;font-weight:800;margin-bottom:4px}
-.verify-center-header p{font-size:.66rem;color:var(--gray);text-transform:none}
-.email-label-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;width:100%}
-.email-providers-hint{display:inline-flex;align-items:center;gap:4px;font-size:.56rem;color:var(--gray);text-transform:none}
-.email-providers-hint span{display:inline-flex;align-items:center;gap:3px;background:var(--card);padding:2px 6px;border-radius:6px;color:#d6d6e2}
-.email-providers-hint i{font-size:.64rem;color:var(--gold-solid)}
+.mode-box::after, .cat-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(252, 246, 186, 0.09), transparent);
+  transform: skewX(-20deg);
+  animation: cardSweep 4.2s infinite;
+  pointer-events: none;
+}
 
-@media(max-width:600px){
-  .form-grid{grid-template-columns:1fr;gap:9px}
-  .form-group.full-width{grid-column:span 1}
-  body{padding:14px 10px 88px 10px}
+.mode-box i {
+  font-size: 1.4rem;
+  background: var(--gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mode-box span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.mode-box:hover, .mode-box.clicked {
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.18) 0%, rgba(255, 42, 133, 0.12) 100%);
+  transform: translateY(-2px);
+}
+
+.mode-box.clicked i, .mode-box.clicked span {
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cat-box {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.012) 100%);
+  border: none;
+  border-radius: 14px;
+  padding: 15px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s, background 0.22s;
+}
+
+.cat-box i {
+  font-size: 1.3rem;
+  background: var(--gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+.cat-box span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.cat-box:hover, .cat-box.clicked {
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.2) 0%, rgba(255, 42, 133, 0.14) 100%);
+  transform: translateY(-2px);
+}
+
+.cat-box.clicked i, .cat-box.clicked span {
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.commission-notice {
+  background: rgba(212, 175, 55, 0.06);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.68rem;
+  color: #e5e7eb;
+}
+
+.net-preview-strip {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(46, 213, 115, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: #4ade80;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  min-width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: none;
+  color: var(--gray);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page-btn.active {
+  background: var(--gold);
+  color: #000;
+}
+
+.step-tracker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 16px auto;
+  width: 100%;
+  max-width: 430px;
+}
+
+.step-item {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  text-align: center;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--gray);
+  transition: all 0.2s;
+}
+
+.step-item.active {
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--gold-solid);
+}
+
+.step-item.completed {
+  background: rgba(46, 213, 115, 0.12);
+  color: #2ed573;
+}
+
+.step-progress-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: var(--card);
+  border-radius: 14px;
+}
+
+.step-prog-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+
+.step-prog-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gray);
+}
+
+.step-prog-item.active .step-prog-circle {
+  background: var(--gold);
+  color: #000;
+}
+
+.step-prog-item.completed .step-prog-circle {
+  background: rgba(46, 213, 115, 0.22);
+  color: #4ade80;
+}
+
+.step-prog-title {
+  font-size: 0.54rem;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.step-prog-item.active .step-prog-title {
+  color: var(--gold-solid);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+.form-group label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0.3px;
+}
+
+.req-star {
+  color: #ff2a85;
+  font-weight: 900;
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.form-control, .form-select, textarea.form-control, .clean-input {
+  width: 100%;
+  background: #0e0e16 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 11px 13px;
+  color: #ffffff !important;
+  font-size: 0.82rem;
+  outline: none;
+  font-family: var(--font);
+  text-transform: none;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-control::placeholder, textarea.form-control::placeholder {
+  color: #6b7280 !important;
+  opacity: 1;
+}
+
+.form-control:focus, .form-select:focus, .clean-input:focus {
+  border-color: rgba(212, 175, 55, 0.38);
+  background: #12121d !important;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #0e0e16 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* FLAG + DISCOUNT INLINE INPUT */
+.flag-discount-group {
+  display: flex;
+  align-items: center;
+  background: #0e0e16;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.flag-discount-group:focus-within {
+  border-color: rgba(212, 175, 55, 0.38);
+}
+
+.flag-country-select {
+  background: rgba(212, 175, 55, 0.08);
+  color: #fff;
+  border: none;
+  padding: 11px 8px 11px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  max-width: 145px;
+}
+
+.flag-country-select option {
+  background: #09090f;
+  color: #fff;
+}
+
+.flag-discount-input {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  flex: 1;
+}
+
+.logo-upload-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(212, 175, 55, 0.04);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.logo-upload-hero:hover {
+  background: rgba(212, 175, 55, 0.09);
+}
+
+.logo-avatar-ring {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-solid);
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.logo-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.logo-cam-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  border: 2px solid #07070b;
+}
+
+@media (max-width: 600px) {
+  .logo-upload-hero { gap: 10px; padding: 10px 12px; }
+  .logo-avatar-ring { width: 52px; height: 52px; }
+}
+
+.clean-phone-group {
+  display: flex;
+  align-items: center;
+  background: #0e0e16;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.country-code-select {
+  background: transparent;
+  color: var(--gold-solid);
+  border: none;
+  padding: 11px 8px 11px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  max-width: 118px;
+}
+
+.country-code-select option {
+  background: #07070b;
+  color: #fff;
+}
+
+.phone-control {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  flex: 1;
+}
+
+.turnstile-bottom-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.turnstile-clip {
+  width: 298px;
+  height: 63px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.status-msg {
+  font-size: 0.7rem;
+  text-transform: none;
+  display: none;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-top: 6px;
+}
+
+.status-msg.error {
+  color: #ff6b6b;
+  background: rgba(255, 77, 77, 0.12);
+}
+
+.status-msg.success {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.status-pill.pending {
+  background: rgba(255, 193, 7, 0.14);
+  color: #ffc107;
+}
+
+.status-pill.approved {
+  background: rgba(46, 213, 115, 0.14);
+  color: #2ed573;
+}
+
+.status-pill.rejected {
+  background: rgba(255, 77, 77, 0.14);
+  color: #ff4d4d;
+}
+
+/* BORDERLESS SOFT SHIMMER MEDIA UPLOAD BOXES */
+.preview-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.preview-card {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #12121b, #09090f);
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.preview-card.video-card {
+  width: 142px;
+  height: 92px;
+}
+
+.preview-card img, .preview-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.preview-dur-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 5px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fcf6ba;
+  font-size: 0.55rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.preview-del-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.preview-del-btn:hover {
+  background: var(--pink);
+}
+
+.preview-card.uploading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 14, 0.68);
+  z-index: 2;
+}
+
+.preview-card.uploading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  z-index: 3;
+  animation: goldenSpring 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+}
+
+.upload-box {
+  border: none !important;
+  border-radius: 16px;
+  padding: 18px 12px;
+  text-align: center;
+  cursor: pointer;
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.24s;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.upload-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(252, 246, 186, 0.1), transparent);
+  transform: skewX(-20deg);
+  animation: cardSweep 3.8s infinite;
+}
+
+.upload-box:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.13) 0%, rgba(255, 255, 255, 0.03) 100%);
+}
+
+.upload-box i {
+  font-size: 1.55rem;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 3.5s infinite;
+}
+
+.upload-box p {
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 3.5s infinite;
+  letter-spacing: 0.4px;
+}
+
+.video-max-label {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #fcf6ba;
+  letter-spacing: 0.5px;
+  margin: 4px 0 6px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sku-auto-strip {
+  background: rgba(212, 175, 55, 0.045);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* GOLDEN GRADIENT PRIMARY BUTTONS */
+.btn-gold {
+  background: var(--shimmer);
+  background-size: 220% auto;
+  animation: goldShimmer 3.5s ease-in-out infinite;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #000;
+  font-weight: 800;
+  font-size: 0.76rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.18);
+  transition: transform 0.18s;
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-gold:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  animation: none;
+}
+
+.btn-pink {
+  background: var(--pink-grad);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.72rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.7rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* HOME DASHBOARD STATS GRID — LARGE & BALANCED ON DESKTOP & MOBILE */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.stat-card {
+  background: linear-gradient(155deg, #0e0e18 0%, #08080e 100%);
+  border: none;
+  border-radius: 18px;
+  padding: 22px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 142px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), transparent, rgba(252, 246, 186, 0.16));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.stat-card h3 {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+
+.stat-card .value {
+  font-size: 1.52rem;
+  font-weight: 800;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 4s infinite;
+  word-break: break-word;
+}
+
+.graph-container {
+  width: 100%;
+  height: 54px;
+  position: relative;
+  margin-top: 2px;
+}
+
+.graph-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+  .stat-card {
+    padding: 16px 10px;
+    min-height: 124px;
+  }
+  .stat-card h3 {
+    font-size: 0.6rem;
+  }
+  .stat-card .value {
+    font-size: 1.25rem;
+  }
+  .graph-container {
+    height: 44px;
+  }
+}
+
+.qr-mini-btn {
+  background: var(--shimmer);
+  background-size: 220% auto;
+  animation: goldShimmer 3.5s ease-in-out infinite;
+  border: none;
+  border-radius: 99px;
+  padding: 7px 18px;
+  color: #000;
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.22);
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.seller-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.seller-table th, .seller-table td {
+  padding: 10px 8px;
+}
+
+.seller-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.seller-table th {
+  font-weight: 800;
+  background: var(--gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.seller-table td {
+  text-transform: none;
+  color: var(--white);
+}
+
+.prod-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
+  background: #000;
+}
+
+.pricing-sub-box {
+  background: rgba(255, 255, 255, 0.022);
+  border: none;
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.pricing-sub-header {
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 4s infinite;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* CLEAN 5-ICON BOTTOM NAVIGATION (WITH LIST) */
+.seller-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #050508;
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px)) 4px;
+  z-index: 1000;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  padding: 4px 2px;
+  position: relative;
+}
+
+.nav-item i {
+  font-size: 1.22rem;
+  margin-bottom: 3px;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 3.5s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+
+.nav-item span {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 3.5s ease-in-out infinite;
+}
+
+.nav-item.active i {
+  transform: translateY(-2px);
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: var(--pink) !important;
+  color: var(--pink) !important;
+  animation: none !important;
+}
+
+.nav-item.active span {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: var(--pink) !important;
+  color: var(--pink) !important;
+  animation: none !important;
+}
+
+/* SLIM NON-BLOCKING TOAST (NO OK BUTTON POPUP) */
+.slim-toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(12, 12, 18, 0.97);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: none;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  max-width: 92vw;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+}
+
+.slim-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 24H VERIFICATION CARD */
+.verification-24h-banner {
+  width: 100%;
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.09) 0%, rgba(10, 10, 16, 0.98) 60%, rgba(255, 42, 133, 0.08) 100%);
+  border-radius: 18px;
+  padding: 24px 18px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.v24-icon-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold-solid);
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px auto;
+}
+
+.v24-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 193, 7, 0.14);
+  color: #ffc107;
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  margin-bottom: 10px;
+}
+
+.v24-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.v24-text {
+  font-size: 0.78rem;
+  color: #d1d5db;
+  text-transform: none;
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto 16px auto;
+}
+
+.v24-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 540px;
+  margin: 0 auto 16px auto;
+  text-align: center;
+}
+
+.v24-step {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 11px;
+  padding: 10px 6px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.v24-step i {
+  display: block;
+  font-size: 1rem;
+  color: var(--gold-solid);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 520px) {
+  .v24-steps { grid-template-columns: 1fr; }
+  .v24-title { font-size: 1rem; }
+}
+
+.borderless-verify-wrap {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 6px 4px;
+  text-align: left;
+}
+
+.verify-center-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.verify-center-header h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.verify-center-header p {
+  font-size: 0.66rem;
+  color: var(--gray);
+  text-transform: none;
+}
+
+.email-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+.email-providers-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.56rem;
+  color: var(--gray);
+  text-transform: none;
+}
+
+.email-providers-hint span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--card);
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: #d6d6e2;
+}
+
+.email-providers-hint i {
+  font-size: 0.64rem;
+  color: var(--gold-solid);
+}
+
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; gap: 8px; }
+  .form-group.full-width { grid-column: span 1; }
+  body { padding: 14px 10px 84px 10px; }
 }
 </style>
 </head>
@@ -232,7 +1397,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <h1 id="mainPortalTitle" class="shimmer-text">SELLER PORTAL</h1>
 </header>
 
-<!-- VIEW 1: SETTINGS (INFO + PAYOUT) -->
+<!-- VIEW 1: SETTINGS -->
 <div id="view-settings" class="app-view active">
 <div class="sub-nav-pills" id="settingsSubTabs" style="display:none">
 <button type="button" class="sub-pill-btn active" id="sub-btn-info" onclick="switchSettingsSubTab('info')"><i class="fa-solid fa-user-shield"></i> INFO</button>
@@ -244,6 +1409,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div class="step-item active" id="stepTracker1">1. VERIFICATION</div>
 <div class="step-item" id="stepTracker2">2. PROFILE &amp; INFO</div>
 </div>
+
 <div class="borderless-verify-wrap" id="verificationSection">
 <div class="verify-center-header">
 <h2 class="shimmer-text"><i class="fa-solid fa-crown"></i> SELLER VERIFICATION</h2>
@@ -253,7 +1419,12 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div class="form-group">
 <div class="email-label-row">
 <label style="width:auto">EMAIL ADDRESS<span class="req-star">*</span></label>
-<div class="email-providers-hint"><span><i class="fa-brands fa-google"></i> Gmail</span><span><i class="fa-brands fa-yahoo"></i> Yahoo</span><span><i class="fa-brands fa-microsoft"></i> Outlook</span><span><i class="fa-brands fa-apple"></i> Apple</span></div>
+<div class="email-providers-hint">
+<span><i class="fa-brands fa-google"></i> Gmail</span>
+<span><i class="fa-brands fa-yahoo"></i> Yahoo</span>
+<span><i class="fa-brands fa-microsoft"></i> Outlook</span>
+<span><i class="fa-brands fa-apple"></i> Apple</span>
+</div>
 </div>
 <input type="email" class="clean-input" id="sellerEmail" placeholder="name@example.com" required>
 </div>
@@ -275,7 +1446,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <h2 class="shimmer-text"><i class="fa-solid fa-key"></i> ENTER 6-DIGIT CODE</h2>
 <p>Enter the verification code sent to your email</p>
 </div>
-<div style="background:rgba(212,175,55,.07);padding:10px;border-radius:12px;text-align:center;margin-bottom:10px">
+<div style="background:rgba(212,175,55,.06);padding:10px;border-radius:10px;text-align:center;margin-bottom:10px">
 <span style="font-size:.6rem;color:var(--gold-solid);font-weight:700">VERIFICATION CODE</span>
 <div id="displayMagicCode" style="font-size:1.35rem;font-weight:800;letter-spacing:6px;color:#fff;margin:4px 0">------</div>
 <button type="button" class="btn-secondary" onclick="autoFillMagicCode()" style="padding:5px 11px;font-size:.6rem"><i class="fa-solid fa-bolt"></i> AUTO-FILL</button>
@@ -290,22 +1461,21 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 </form>
 </div>
 
-<div class="info-card" id="businessInfoSection" style="display:none">
+<div class="info-card info-card-shimmer" id="businessInfoSection" style="display:none">
 <div class="info-card-title"><span><i class="fa-solid fa-id-card"></i> <span id="cardTitleText">SELLER PROFILE &amp; BUSINESS DETAILS</span></span></div>
 <div id="profilePreviewSection" style="display:none">
 <div id="pending24hBanner" class="verification-24h-banner" style="display:none">
 <div class="v24-icon-ring"><i class="fa-solid fa-shield-halved"></i></div>
-<div class="v24-pill"><i class="fa-solid fa-clock"></i> 24 HOURS ACCOUNT VERIFICATION</div>
-<h2 class="v24-title gold-title">YOUR PROFILE IS UNDER 24-HOUR REVIEW</h2>
-<p class="v24-text">We have safely received your business information and verification documents. Our team takes up to <strong>24 hours</strong> to verify your seller profile. Once approved, your Seller Dashboard will open automatically.</p>
+<div class="v24-pill"><i class="fa-solid fa-clock"></i> 24-HOUR ACCOUNT VERIFICATION</div>
+<h2 class="v24-title gold-title">PROFILE SUBMITTED FOR REVIEW</h2>
+<p class="v24-text">Thank you! All your business details and documents are securely stored in Cloudflare. Our compliance team will verify your account within <strong>24 hours</strong>. As soon as an admin approves your profile, your Seller Dashboard will unlock automatically.</p>
 <div class="v24-steps">
-<div class="v24-step"><i class="fa-solid fa-circle-check" style="color:#4ade80"></i>1. FORM SUBMITTED</div>
-<div class="v24-step"><i class="fa-solid fa-hourglass-half"></i>2. VERIFICATION (24 HOURS)</div>
-<div class="v24-step"><i class="fa-solid fa-gauge-high" style="color:var(--gold-solid)"></i>3. DASHBOARD UNLOCK</div>
+<div class="v24-step"><i class="fa-solid fa-circle-check" style="color:#4ade80"></i>1. DATA SAVED</div>
+<div class="v24-step"><i class="fa-solid fa-hourglass-half"></i>2. ADMIN REVIEW</div>
+<div class="v24-step"><i class="fa-solid fa-unlock-keyhole" style="color:var(--gold-solid)"></i>3. AUTO-UNLOCK</div>
 </div>
-<button type="button" onclick="syncSellerApprovalStatus(true,true)" class="btn-gold" style="padding:11px 24px"><i class="fa-solid fa-arrows-rotate"></i> CHECK STATUS NOW</button>
+<button type="button" onclick="syncSellerApprovalStatus(true,true)" class="btn-gold" style="padding:10px 22px"><i class="fa-solid fa-arrows-rotate"></i> CHECK APPROVAL STATUS</button>
 </div>
-
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px">
 <div style="display:flex;align-items:center;gap:10px">
@@ -318,10 +1488,10 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div id="approvalBadgeWrap"></div>
 </div>
 <div class="form-grid">
-<div class="stat-card"><label style="font-size:.54rem" class="gold-title">EMAIL</label><span id="prevEmail" style="font-size:.64rem;text-transform:none;word-break:break-all">--</span></div>
-<div class="stat-card"><label style="font-size:.54rem" class="gold-title">WHATSAPP</label><span id="prevWhatsapp" style="font-size:.64rem">--</span></div>
-<div class="stat-card"><label style="font-size:.54rem" class="gold-title">COUNTRY</label><span id="prevCountry" style="font-size:.64rem">--</span></div>
-<div class="stat-card"><label style="font-size:.54rem" class="gold-title">SELLER ID</label><span id="prevSellerId" style="font-size:.64rem;color:var(--gold-solid);word-break:break-all">--</span></div>
+<div class="stat-card" style="min-height:auto;padding:12px"><label style="font-size:.54rem" class="gold-title">EMAIL</label><span id="prevEmail" style="font-size:.64rem;text-transform:none;word-break:break-all">--</span></div>
+<div class="stat-card" style="min-height:auto;padding:12px"><label style="font-size:.54rem" class="gold-title">WHATSAPP</label><span id="prevWhatsapp" style="font-size:.64rem">--</span></div>
+<div class="stat-card" style="min-height:auto;padding:12px"><label style="font-size:.54rem" class="gold-title">COUNTRY</label><span id="prevCountry" style="font-size:.64rem">--</span></div>
+<div class="stat-card" style="min-height:auto;padding:12px"><label style="font-size:.54rem" class="gold-title">SELLER ID</label><span id="prevSellerId" style="font-size:.64rem;color:var(--gold-solid);word-break:break-all">--</span></div>
 </div>
 <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:2px">
 <button type="button" class="btn-secondary" onclick="switchToEditMode()"><i class="fa-solid fa-pen-to-square"></i> EDIT</button>
@@ -355,7 +1525,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div class="form-group full-width"><label class="shimmer-text">FULL SHOP / PICKUP ADDRESS<span class="req-star">*</span></label><input type="text" class="form-control" id="fullAddress" placeholder="House, Road, Area, City, Postal Code" required></div>
 <div class="form-group"><label class="shimmer-text">VERIFICATION DOCUMENT<span class="req-star">*</span></label><select class="form-select" id="docTypeSelect" required><option value="NID">National ID (NID)</option><option value="BirthCert">Birth Certificate</option><option value="Passport">Passport</option></select></div>
 <div class="form-group"><label class="shimmer-text">DOCUMENT NUMBER<span class="req-star">*</span></label><input type="text" class="form-control" id="docNumberInput" placeholder="Enter NID / ID Number" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
-<div class="form-group full-width"><label class="shimmer-text">TRADE LICENSE NUMBER<span class="req-star">*</span></label><input type="text" class="form-control" id="tradeLicenseInput" placeholder="Enter Trade License Number (or N/A)" required></div>
+<div class="form-group full-width"><label class="shimmer-text">TRADE LICENSE NUMBER<span class="req-star">*</span></label><input type="text" class="form-control" id="tradeLicenseInput" placeholder="Enter Trade License Number or N/A" required></div>
 </div>
 <div id="profileSaveStatus" class="status-msg"></div>
 <button type="submit" id="saveInfoBtn" class="btn-gold" style="width:100%;margin-top:8px">SUBMIT PROFILE <i class="fa-solid fa-arrow-right"></i></button>
@@ -366,8 +1536,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 
 <div id="settings-panel-payout" style="display:none;width:100%">
 <div class="info-card">
-<div class="info-card-title"><span><i class="fa-solid fa-hand-holding-dollar"></i> PAYOUT &amp; WITHDRAW</span><span style="font-size:.6rem;color:var(--gold-solid)">RETAIL 15% | WHOLESALE 7% FEE</span></div>
-<div class="stat-card" style="max-width:220px;margin:0 auto 12px auto;padding:12px">
+<div class="info-card-title"><span><i class="fa-solid fa-hand-holding-dollar"></i> PAYOUT &amp; WITHDRAW</span><span style="font-size:.62rem;color:var(--gold-solid)">AFFILIATE 15% • WHOLESALE 7%</span></div>
+<div class="stat-card" style="max-width:220px;margin:0 auto 14px auto;padding:14px;min-height:auto">
 <h3 class="gold-title">NET AVAILABLE BALANCE</h3>
 <div class="value" id="payoutBalanceVal">$0.00</div>
 </div>
@@ -377,9 +1547,9 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <select class="form-select" id="payoutGateway" onchange="renderPaymentFields()"><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="payoneer">Payoneer</option><option value="bank">Bank Account</option></select>
 </div>
 <div id="payoutDynamicFields" style="display:flex;flex-direction:column;gap:8px">
-<div class="form-group"><label>ACCOUNT / NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="payAccNum" placeholder="Enter account number" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
+<div class="form-group"><label>ACCOUNT / NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="payAccNum" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
 </div>
-<div class="form-group" style="margin-top:8px"><label>REGISTERED PHONE<span class="req-star">*</span></label><input type="tel" class="form-control" id="payoutVerifyPhone" placeholder="Enter registered phone" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
+<div class="form-group" style="margin-top:8px"><label>REGISTERED PHONE<span class="req-star">*</span></label><input type="tel" class="form-control" id="payoutVerifyPhone" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
 <div id="payoutStatusMsg" class="status-msg"></div>
 <button type="button" onclick="verifyAndRequestPayout()" class="btn-gold" style="width:100%;margin-top:10px">WITHDRAW</button>
 </div>
@@ -392,14 +1562,14 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-truck-ramp-box"></i> SHIPMENTS</span></div>
 <div class="form-grid" style="margin-bottom:10px">
-<div class="stat-card"><h3 class="gold-title">PENDING</h3><span id="statPendingShipments" style="font-size:.92rem;font-weight:800;color:#facc15">0</span></div>
-<div class="stat-card"><h3 class="gold-title">COMPLETED</h3><span id="statCompletedOrders" style="font-size:.92rem;font-weight:800;color:#4ade80">0</span></div>
-<div class="stat-card" style="grid-column:span 2"><h3 class="gold-title">NET EARNINGS</h3><span id="statStoreEarnings" style="font-size:.95rem;font-weight:800;color:var(--gold-solid)">$0.00</span></div>
+<div class="stat-card" style="min-height:auto;padding:14px"><h3 class="gold-title">PENDING</h3><span id="statPendingShipments" style="font-size:1rem;font-weight:800;color:#facc15">0</span></div>
+<div class="stat-card" style="min-height:auto;padding:14px"><h3 class="gold-title">COMPLETED</h3><span id="statCompletedOrders" style="font-size:1rem;font-weight:800;color:#4ade80">0</span></div>
+<div class="stat-card" style="grid-column:span 2;min-height:auto;padding:14px"><h3 class="gold-title">NET EARNINGS</h3><span id="statStoreEarnings" style="font-size:1.1rem;font-weight:800;color:var(--gold-solid)">$0.00</span></div>
 </div>
 <div class="table-responsive">
 <table class="seller-table">
 <thead><tr><th>ORDER ID</th><th>TITLE</th><th>QTY</th><th>ACTION</th><th>STATUS</th></tr></thead>
-<tbody id="sellerOrdersTableBody"><tr><td colspan="5" style="text-align:center;padding:16px;color:var(--gray)">NO SHIPMENTS</td></tr></tbody>
+<tbody id="sellerOrdersTableBody"><tr><td colspan="5" style="text-align:center;padding:18px;color:var(--gray)">NO SHIPMENTS</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -414,8 +1584,11 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div class="step-prog-item" id="prog-ind-4"><div class="step-prog-circle">4</div><div class="step-prog-title">PRICING</div></div>
 <div class="step-prog-item" id="prog-ind-5"><div class="step-prog-circle">5</div><div class="step-prog-title">DETAILS</div></div>
 </div>
+
 <form id="masterUniversalForm" onsubmit="submitMasterForm(event)" style="width:100%">
 <input type="hidden" id="editingProductId" value="">
+
+<!-- STEP 1: MODE -->
 <div class="step-section active-step" id="upload-step-1" style="width:100%">
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-layer-group"></i> STEP 1: SELECT MODE</span><span id="uploadSlotCounter" style="font-size:.64rem;color:var(--gold-solid)">0 / 50 SLOTS</span></div>
@@ -427,6 +1600,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 </div>
 </div>
 
+<!-- STEP 2: CATEGORY (NO BRACKETS, SOFT SHIMMER) -->
 <div class="step-section" id="upload-step-2" style="display:none;width:100%">
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-border-all"></i> STEP 2: SELECT CATEGORY</span></div>
@@ -449,35 +1623,36 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 </div>
 </div>
 
-<!-- STEP 3: MEDIA (BOTH IMAGE WEBP & VIDEO WEBM MAX 45S MANDATORY) -->
+<!-- STEP 3: MEDIA & AUTOMATIC SKU (NO MANUAL CLICK NEEDED) -->
 <div class="step-section" id="upload-step-3" style="display:none;width:100%">
 <div class="info-card">
 <div class="info-card-title">
 <span><i class="fa-solid fa-images"></i> STEP 3: MEDIA &amp; SKU</span>
-<span id="videoDurationCounter" style="font-size:.64rem;color:var(--gold-solid)">VIDEO: 0.0S / 45S</span>
+<span id="videoDurationCounter" style="font-size:.64rem;color:var(--gold-solid)">0.0S / 45S</span>
 </div>
 <button type="button" class="btn-secondary" onclick="prevUploadStep(2)" style="margin-bottom:10px"><i class="fa-solid fa-arrow-left"></i> BACK</button>
-<div style="background:rgba(212,175,55,.04);border-radius:12px;padding:11px;margin-bottom:12px">
-<label style="font-size:.65rem;font-weight:800;color:var(--gold-solid);display:block;margin-bottom:5px">PRODUCT SKU<span class="req-star">*</span></label>
-<div style="display:flex;gap:6px">
-<input type="text" class="form-control" id="product_sku" maxlength="32" placeholder="ROR-AB12CD" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9\-_]/g,'');currentProductSKU=this.value" required style="text-transform:uppercase;font-weight:700">
-<button type="button" onclick="generateSKU()" class="btn-gold" style="padding:8px 13px;white-space:nowrap;font-size:.64rem"><i class="fa-solid fa-bolt"></i> AUTO</button>
+<div class="sku-auto-strip">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<label style="font-size:.65rem;font-weight:800;color:var(--gold-solid)">AUTO PRODUCT SKU<span class="req-star">*</span></label>
+<span id="variantSkuBadge" style="font-size:.6rem;color:#4ade80;font-weight:700">AUTO-GENERATED</span>
 </div>
+<input type="text" class="form-control" id="product_sku" maxlength="32" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9\-_]/g,'');currentProductSKU=this.value;syncImageVariantSkus()" required style="text-transform:uppercase;font-weight:800;letter-spacing:.8px">
 </div>
 
 <div class="preview-container" id="image-preview"></div>
-<div class="upload-box" onclick="document.getElementById('image-file-input').click()" style="margin-bottom:12px">
+<div class="upload-box" onclick="document.getElementById('image-file-input').click()" style="margin-bottom:14px">
 <i class="fa-solid fa-cloud-arrow-up"></i>
-<p id="imgUploadText">UPLOAD IMAGES (REQUIRED)</p>
-<small>Auto-optimized to WebP format</small>
+<p id="imgUploadText">UPLOAD IMAGES</p>
 <input type="file" id="image-file-input" accept="image/*" multiple style="display:none" onchange="handleImageSelection(event)">
 </div>
 
+<div class="video-max-label">
+<span><i class="fa-solid fa-video" style="color:var(--gold-solid)"></i> MAXIMUM 45 SECONDS</span>
+</div>
 <div class="preview-container" id="video-preview"></div>
 <div class="upload-box" onclick="document.getElementById('video-file-input').click()" style="margin-bottom:10px">
 <i class="fa-solid fa-film"></i>
-<p id="vidUploadText">UPLOAD VIDEOS (REQUIRED • MAX 45S TOTAL)</p>
-<small>Auto-optimized to WebM • Upload single or multiple clips up to 45s</small>
+<p id="vidUploadText">UPLOAD VIDEOS</p>
 <input type="file" id="video-file-input" accept="video/*" multiple style="display:none" onchange="handleVideoSelection(event)">
 </div>
 
@@ -487,83 +1662,83 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 </div>
 </div>
 
-<!-- STEP 4: PRICING (USD ONLY, AUTO BDT CONVERSION, WHOLESALE 100 & 300, FLAG + DISCOUNT) -->
+<!-- STEP 4: PRICING (AFFILIATE 15%, WHOLESALE 7%, FREE SHIPPING, 100+ & 300+ TIERS) -->
 <div class="step-section" id="upload-step-4" style="display:none;width:100%">
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-tag"></i> STEP 4: RETAIL &amp; WHOLESALE PRICING</span></div>
 <button type="button" class="btn-secondary" onclick="prevUploadStep(3)" style="margin-bottom:10px"><i class="fa-solid fa-arrow-left"></i> BACK</button>
 <div class="commission-notice">
-<span><i class="fa-solid fa-circle-info" style="color:var(--gold-solid)"></i> Retail Fee: <strong style="color:var(--gold-solid)">15%</strong> (8% Platform + 7% Affiliate)</span>
-<span style="color:#4ade80;font-weight:700">Wholesale Fee: 7% (5% + 2%)</span>
+<span><i class="fa-solid fa-circle-info" style="color:var(--gold-solid)"></i> AFFILIATE FEE: <strong style="color:var(--gold-solid)">15%</strong></span>
+<span style="color:#4ade80;font-weight:700">WHOLESALE FEE: 7%</span>
 </div>
 
 <div class="pricing-sub-box" id="retail-price-row">
 <div class="pricing-sub-header">
-<span><i class="fa-solid fa-store"></i> RETAIL &amp; SAMPLE (1 PC) PRICE (USD $)</span>
-<span style="color:#34d399">AUTO BDT CONVERSION</span>
+<span><i class="fa-solid fa-store"></i> RETAIL &amp; SAMPLE PRICE</span>
+<span style="color:#34d399;font-weight:800"><i class="fa-solid fa-truck-fast"></i> FREE SHIPPING</span>
 </div>
 <div class="form-group full-width" style="margin-bottom:0">
-<label>RETAIL / SAMPLE PRICE (USD $)<span class="req-star">*</span></label>
-<input type="number" step="0.01" min="0" class="form-control" id="retail_min_price" placeholder="Enter price in USD (e.g. 15.00)" inputmode="decimal" oninput="syncRetailSamplePrice();updateNetCommissionPreview()">
+<label>PRICE IN USD $<span class="req-star">*</span></label>
+<input type="number" step="0.01" min="0" class="form-control" id="retail_min_price" placeholder="Enter price in USD" inputmode="decimal" oninput="syncRetailSamplePrice();updateNetCommissionPreview()">
 <input type="hidden" id="retail_max_price" value="0">
 <input type="hidden" id="retail_min_price_bdt" value="0">
 <input type="hidden" id="retail_max_price_bdt" value="0">
 </div>
 <div class="net-preview-strip">
-<span>Retail Net Payout (85%):</span>
-<span id="retailNetPreviewText">$0.00 (Auto ৳0)</span>
+<span>Retail Net Payout:</span>
+<span id="retailNetPreviewText">$0.00 • Auto ৳0</span>
 </div>
 </div>
 
 <div class="pricing-sub-box" id="wholesale-price-row" style="display:none">
 <div class="pricing-sub-header">
-<span><i class="fa-solid fa-boxes-stacked"></i> WHOLESALE TIERS (USD $)</span>
-<span id="wholesaleSampleMirrorBadge" style="color:var(--gold-solid)">SAMPLE (1 PC): $0.00</span>
+<span><i class="fa-solid fa-boxes-stacked"></i> WHOLESALE BULK TIERS</span>
+<span id="wholesaleSampleMirrorBadge" style="color:var(--gold-solid)">SAMPLE: $0.00</span>
 </div>
 <div class="form-grid">
 <div class="form-group">
-<label>TIER 1 QUANTITY (MIN 100 PCS)<span class="req-star">*</span></label>
-<input type="number" min="100" class="form-control" id="moq_units" placeholder="Minimum 100 pcs" value="100" inputmode="numeric" oninput="updateNetCommissionPreview()">
+<label>100+ QUANTITY<span class="req-star">*</span></label>
+<input type="number" min="100" class="form-control" id="moq_units" placeholder="100" value="100" inputmode="numeric" oninput="updateNetCommissionPreview()">
 </div>
 <div class="form-group">
-<label>TIER 1 PRICE (USD $)<span class="req-star">*</span></label>
-<input type="number" step="0.01" min="0" class="form-control" id="wholesale_min_price" placeholder="Enter Tier 1 USD price" inputmode="decimal" oninput="updateNetCommissionPreview()">
+<label>100+ PRICE IN USD $<span class="req-star">*</span></label>
+<input type="number" step="0.01" min="0" class="form-control" id="wholesale_min_price" placeholder="Enter price for 100+ pcs" inputmode="decimal" oninput="updateNetCommissionPreview()">
 </div>
 </div>
 <div class="form-grid" style="margin-bottom:0">
 <div class="form-group">
-<label>TIER 2 QUANTITY (MIN 300 PCS)<span class="req-star">*</span></label>
-<input type="number" min="300" class="form-control" id="wholesale_tier2_qty" placeholder="Minimum 300 pcs" value="300" inputmode="numeric" oninput="updateNetCommissionPreview()">
+<label>300+ QUANTITY<span class="req-star">*</span></label>
+<input type="number" min="300" class="form-control" id="wholesale_tier2_qty" placeholder="300" value="300" inputmode="numeric" oninput="updateNetCommissionPreview()">
 </div>
 <div class="form-group">
-<label>TIER 2 PRICE (USD $)<span class="req-star">*</span></label>
-<input type="number" step="0.01" min="0" class="form-control" id="wholesale_max_price" placeholder="Enter Tier 2 USD price" inputmode="decimal" oninput="updateNetCommissionPreview()">
+<label>300+ PRICE IN USD $<span class="req-star">*</span></label>
+<input type="number" step="0.01" min="0" class="form-control" id="wholesale_max_price" placeholder="Enter price for 300+ pcs" inputmode="decimal" oninput="updateNetCommissionPreview()">
 </div>
 </div>
 <div class="net-preview-strip">
-<span>Wholesale Net (93%):</span>
-<span id="wholesaleNetPreviewText">1pc: $0.00 | 100+: $0.00 | 300+: $0.00</span>
+<span>Wholesale Net Payout:</span>
+<span id="wholesaleNetPreviewText">Sample: $0.00 | 100+: $0.00 | 300+: $0.00</span>
 </div>
 </div>
 
 <div class="form-grid" style="margin-top:8px">
 <div class="form-group">
-<label>COUNTRY &amp; DISCOUNT (%)<span class="req-star">*</span></label>
+<label>COUNTRY &amp; DISCOUNT %<span class="req-star">*</span></label>
 <div class="flag-discount-group">
 <select id="target_country" class="flag-country-select" aria-label="Target Country"></select>
-<input type="number" min="0" max="100" class="form-control flag-discount-input" id="discount_rate" placeholder="Discount % (e.g. 10)" required inputmode="numeric">
+<input type="number" min="0" max="100" class="form-control flag-discount-input" id="discount_rate" placeholder="Discount %" required inputmode="numeric">
 </div>
 </div>
 <div class="form-group">
 <label>AVAILABLE STOCK<span class="req-star">*</span></label>
-<input type="number" min="1" class="form-control" id="stock_count" placeholder="Enter available stock quantity" required inputmode="numeric">
+<input type="number" min="1" class="form-control" id="stock_count" placeholder="Enter stock quantity" required inputmode="numeric">
 </div>
 </div>
 <div style="margin-top:12px;text-align:right"><button type="button" class="btn-gold" onclick="nextUploadStep(5)">NEXT <i class="fa-solid fa-arrow-right"></i></button></div>
 </div>
 </div>
 
-<!-- STEP 5: DETAILS (TITLE MAX 250 CHARS WITHOUT BRACKET TEXT) -->
+<!-- STEP 5: DETAILS -->
 <div class="step-section" id="upload-step-5" style="display:none;width:100%">
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-circle-info"></i> STEP 5: DETAILS</span></div>
@@ -574,9 +1749,9 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 </div>
 <div class="form-group full-width" style="margin-bottom:10px">
 <label>DESCRIPTION<span class="req-star">*</span></label>
-<textarea class="form-control" id="product_description" rows="4" placeholder="Enter complete product specifications, materials, and details..." required></textarea>
+<textarea class="form-control" id="product_description" rows="4" placeholder="Enter complete product specifications and details..." required></textarea>
 </div>
-<div class="form-group full-width" style="background:rgba(212,175,55,.04);padding:11px;border-radius:12px;margin-bottom:12px">
+<div class="form-group full-width" style="background:rgba(212,175,55,.03);padding:11px;border-radius:12px;margin-bottom:12px">
 <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="custom_size_note" checked style="width:16px;height:16px;accent-color:var(--gold-solid)"><span style="font-size:.7rem;color:#fff;font-weight:700">ENABLE CUSTOM SIZE &amp; NOTE FOR BUYERS</span></label>
 </div>
 <button type="submit" class="btn-gold" id="publishProductBtn" style="width:100%"><i class="fa-solid fa-check"></i> PUBLISH</button>
@@ -585,15 +1760,11 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 </form>
 </div>
 
-<!-- VIEW 4: PRODUCT LIST (REPLACED CUSTOM BOX) -->
+<!-- VIEW 4: PRODUCT LIST -->
 <div id="view-list" class="app-view">
 <div class="info-card">
 <div class="info-card-title">
 <span><i class="fa-solid fa-rectangle-list"></i> PRODUCT LIST (<span id="listCountPill">0</span>/50)</span>
-<div style="display:flex;align-items:center;gap:8px">
-<span id="pageIndicatorText" style="font-size:.62rem;color:var(--gold-solid)">PAGE 1</span>
-<button type="button" class="btn-gold" style="padding:5px 10px;font-size:.6rem" onclick="switchTab('upload')"><i class="fa-solid fa-plus"></i> ADD NEW</button>
-</div>
 </div>
 <div class="table-responsive">
 <table class="seller-table">
@@ -607,29 +1778,28 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 
 <!-- VIEW 5: HOME DASHBOARD -->
 <div id="view-dashboard" class="app-view">
-<div style="text-align:center;margin-bottom:12px;width:100%;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
-<button type="button" class="btn-gold" onclick="openMultiDeviceSyncModal()"><i class="fa-solid fa-qrcode"></i> SYNC QR</button>
-<button type="button" class="btn-secondary" onclick="switchTab('list')"><i class="fa-solid fa-rectangle-list"></i> PRODUCT LIST</button>
+<div style="text-align:center;margin-bottom:14px;width:100%;display:flex;justify-content:center">
+<button type="button" class="qr-mini-btn" onclick="openMultiDeviceSyncModal()"><i class="fa-solid fa-qrcode"></i> QR</button>
 </div>
 <section class="stats-grid">
 <div class="stat-card"><h3 class="gold-title">TOTAL REVENUE</h3><div class="value" id="statRevenueVal">$0.00</div><div class="graph-container"><canvas id="chartRevenue"></canvas></div></div>
-<div class="stat-card"><h3 class="gold-title">NET BALANCE (85%)</h3><div class="value" id="statBalanceVal">$0.00</div><div class="graph-container"><canvas id="chartBalance"></canvas></div></div>
-<div class="stat-card"><h3 class="gold-title">PRODUCTS (MAX 50)</h3><div class="value" id="statProductsVal">0 / 50</div><div class="graph-container"><canvas id="chartProducts"></canvas></div></div>
+<div class="stat-card"><h3 class="gold-title">NET BALANCE</h3><div class="value" id="statBalanceVal">$0.00</div><div class="graph-container"><canvas id="chartBalance"></canvas></div></div>
+<div class="stat-card"><h3 class="gold-title">PRODUCTS</h3><div class="value" id="statProductsVal">0 / 50</div><div class="graph-container"><canvas id="chartProducts"></canvas></div></div>
 <div class="stat-card"><h3 class="gold-title">ACTIVE SHIPMENTS</h3><div class="value" id="statOrdersVal">0</div><div class="graph-container"><canvas id="chartOrders"></canvas></div></div>
 </section>
 </div>
 </div>
 
-<!-- QR MODAL -->
+<!-- MODALS -->
 <div id="deviceSyncModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;justify-content:center;align-items:center;padding:12px">
-<div style="background:#09090f;border-radius:18px;padding:20px 16px;width:100%;max-width:310px;text-align:center">
-<h3 class="gold-title" style="font-size:.84rem;margin-bottom:10px">DEVICE SYNC QR</h3>
-<div id="qrcodeContainer" style="background:#fff;padding:8px;border-radius:10px;display:inline-block;margin-bottom:12px"></div>
+<div style="background:#09090f;border:none;border-radius:18px;padding:20px 16px;width:100%;max-width:300px;text-align:center">
+<h3 class="gold-title" style="font-size:.82rem;margin-bottom:10px">QR SYNC</h3>
+<div id="qrcodeContainer" style="background:#fff;padding:10px;border-radius:10px;display:inline-block;margin-bottom:12px"></div>
 <button type="button" onclick="closeMultiDeviceSyncModal()" class="btn-gold" style="width:100%">CLOSE</button>
 </div>
 </div>
 
-<!-- NON-BLOCKING SLIM TOAST (AUTO-HIDES, NO OK BUTTON) -->
+<!-- NON-BLOCKING SLIM TOAST -->
 <div id="slimToast" class="slim-toast"></div>
 
 <!-- 5-ITEM CLEAN BOTTOM NAVIGATION (SETTINGS, SHIPMENT, UPLOAD, LIST, HOME) -->
@@ -646,16 +1816,14 @@ const COUNTRY_DATA=[{c:'us',d:'+1',n:'United States'},{c:'af',d:'+93',n:'Afghani
 const getFlag=cc=>(!cc||cc.length!==2)?'🌐':String.fromCodePoint(...cc.toUpperCase().split('').map(c=>127397+c.charCodeAt()));
 
 function populateCountrySelects(){
-  const dSel=document.getElementById('countryDialCode');
-  const tSel=document.getElementById('target_country');
-  const cSel=document.getElementById('countrySelect');
+  const dSel=document.getElementById('countryDialCode'),tSel=document.getElementById('target_country'),cSel=document.getElementById('countrySelect');
   if(dSel){
     const seen=new Set();let h='';
     COUNTRY_DATA.forEach(c=>{if(!seen.has(c.d)){seen.add(c.d);h+=`<option value="${c.d}"${c.c==='bd'?' selected':''}>${getFlag(c.c)} ${c.d}</option>`;}});
     dSel.innerHTML=h;
   }
   if(tSel){
-    tSel.innerHTML=COUNTRY_DATA.map(c=>`<option value="${c.c}"${c.c==='bd'?' selected':''}>${getFlag(c.c)} ${c.c.toUpperCase()}</option>`).join('');
+    tSel.innerHTML=COUNTRY_DATA.map(c=>`<option value="${c.c}"${c.c==='bd'?' selected':''}>${getFlag(c.c)} ${c.n.toUpperCase()}</option>`).join('');
   }
   if(cSel){
     cSel.innerHTML=COUNTRY_DATA.map(c=>`<option value="${c.n}"${c.c==='bd'?' selected':''}>${c.n}</option>`).join('');
@@ -665,7 +1833,7 @@ function populateCountrySelects(){
 const MAX_SELLER_PRODUCTS=50,ITEMS_PER_PAGE=20,RETAIL_COMMISSION_RATE=15,RETAIL_NET_MULTIPLIER=(100-RETAIL_COMMISSION_RATE)/100,WHOLESALE_COMMISSION_RATE=7,WHOLESALE_NET_MULTIPLIER=(100-WHOLESALE_COMMISSION_RATE)/100,BDT_AUTO_RATE=120,MAX_VIDEO_SECONDS=45;
 let cachedSellerProducts=[],currentProductPage=1,approvalPollTimer=null;
 const chartInstances={};
-let currentUploadStep=1,selectedModeValue="retail",uploadedImageUrls=[],uploadedVideoItems=[],currentProductSKU="",generatedMagicCode='',temporarySellerEmail='',temporarySellerPhone='';
+let currentUploadStep=1,selectedModeValue="retail",uploadedImageUrls=[],uploadedVideoItems=[],currentProductSKU="",variantsSkuList=[],generatedMagicCode='',temporarySellerEmail='',temporarySellerPhone='';
 window.selectedCategoryValue="";
 const DEFAULT_LOGO_PLACEHOLDER="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/mr%20masudar%20logo%20(3).png";
 let compressedLogoData=DEFAULT_LOGO_PLACEHOLDER;
@@ -674,54 +1842,53 @@ let currentApprovalStatus=(localStorage.getItem('rorraxy_seller_approval_status'
 let autoDetectedCountryData={code:'bd',dialCode:'+880',name:'Bangladesh',flag:'🇧🇩'};
 
 function getApiUrl(path){
-    const origin=window.location.origin;
-    if(!origin||origin==='null'||window.location.protocol==='blob:'||window.location.protocol==='file:')return `https://rorraxy.com${path}`;
-    return `${origin}${path}`;
+  const origin=window.location.origin;
+  if(!origin||origin==='null'||window.location.protocol==='blob:'||window.location.protocol==='file:')return `https://rorraxy.com${path}`;
+  return `${origin}${path}`;
 }
 
 function showCustomNotify(msg,ok=true,hot=false){
-    const t=document.getElementById('slimToast');
-    if(!t)return;
-    t.style.borderColor=hot?'rgba(255,87,34,.85)':(ok?'rgba(212,175,55,.6)':'rgba(255,42,133,.65)');
-    const iconHtml=hot?`<span style="font-size:1rem">🔥</span>`:`<i class="fa-solid ${ok?'fa-circle-check':'fa-circle-exclamation'}" style="color:${ok?'#fcf6ba':'#ff2a85'}"></i>`;
-    t.innerHTML=`${iconHtml}<span>${msg}</span>`;
-    t.classList.add('show');
-    clearTimeout(window._slimToastTimer);
-    window._slimToastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+  const t=document.getElementById('slimToast');
+  if(!t)return;
+  t.style.borderColor=hot?'rgba(255,87,34,.85)':(ok?'rgba(74,222,128,.55)':'rgba(255,42,133,.65)');
+  const iconHtml=hot?`<span style="font-size:1rem">🔥</span>`:`<i class="fa-solid ${ok?'fa-circle-check':'fa-circle-exclamation'}" style="color:${ok?'#4ade80':'#ff2a85'}"></i>`;
+  t.innerHTML=`${iconHtml}<span>${msg}</span>`;
+  t.classList.add('show');
+  clearTimeout(window._slimToastTimer);
+  window._slimToastTimer=setTimeout(()=>t.classList.remove('show'),2800);
 }
-
+function closeCustomNotify(){const t=document.getElementById('slimToast');if(t)t.classList.remove('show');}
 function showPendingPopup(status='pending'){
-    const banner=document.getElementById('pending24hBanner');
-    if(banner)banner.style.display='block';
-    if(status==='rejected'){
-        showCustomNotify('Application declined. Update valid documents and resubmit.',false);
-    }
+  const banner=document.getElementById('pending24hBanner');
+  if(banner)banner.style.display='block';
+  if(status==='rejected')showCustomNotify('Application declined. Update valid documents and resubmit.',false);
 }
+function closePendingPopup(){}
 
 const isAuthenticEmail=e=>{const b=['tempmail','10minutemail','throwaway','mailinator','yopmail','disposable'],p=e.split('@');return p.length===2&&!b.some(x=>p[1].includes(x));};
 const isSellerVerifiedAndComplete=()=>localStorage.getItem('rorraxy_seller_verified')==='true'&&localStorage.getItem('rorraxy_seller_info_completed')==='true';
 const isSellerApproved=()=>((localStorage.getItem('rorraxy_seller_approval_status')||currentApprovalStatus)||'pending').toLowerCase()==='approved';
 
 function syncRetailSamplePrice(){
-    const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
-    const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
-    document.getElementById('retail_max_price').value=rUsd;
-    document.getElementById('retail_min_price_bdt').value=rBdt;
-    document.getElementById('retail_max_price_bdt').value=rBdt;
-    const mirror=document.getElementById('wholesaleSampleMirrorBadge');
-    if(mirror)mirror.innerText=`SAMPLE (1 PC): $${rUsd.toFixed(2)}`;
+  const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
+  const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
+  document.getElementById('retail_max_price').value=rUsd;
+  document.getElementById('retail_min_price_bdt').value=rBdt;
+  document.getElementById('retail_max_price_bdt').value=rBdt;
+  const mirror=document.getElementById('wholesaleSampleMirrorBadge');
+  if(mirror)mirror.innerText=`SAMPLE: $${rUsd.toFixed(2)}`;
 }
 
 function updateNetCommissionPreview(){
-    const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
-    const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
-    document.getElementById('retailNetPreviewText').innerText=`$${(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2)} (Auto ৳${Math.round(rBdt*RETAIL_NET_MULTIPLIER).toLocaleString('en-US')})`;
+  const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
+  const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
+  document.getElementById('retailNetPreviewText').innerText=`$${(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2)} • Auto ৳${Math.round(rBdt*RETAIL_NET_MULTIPLIER).toLocaleString('en-US')}`;
 
-    const q1=parseInt(document.getElementById('moq_units')?.value||100,10);
-    const q2=parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10);
-    const w1=parseFloat(document.getElementById('wholesale_min_price').value)||0;
-    const w2=parseFloat(document.getElementById('wholesale_max_price').value)||0;
-    document.getElementById('wholesaleNetPreviewText').innerText=`1pc: $${(rUsd*WHOLESALE_NET_MULTIPLIER).toFixed(2)} | ${q1}+: $${(w1*WHOLESALE_NET_MULTIPLIER).toFixed(2)} | ${q2}+: $${(w2*WHOLESALE_NET_MULTIPLIER).toFixed(2)}`;
+  const q1=parseInt(document.getElementById('moq_units')?.value||100,10);
+  const q2=parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10);
+  const w1=parseFloat(document.getElementById('wholesale_min_price').value)||0;
+  const w2=parseFloat(document.getElementById('wholesale_max_price').value)||0;
+  document.getElementById('wholesaleNetPreviewText').innerText=`Sample: $${(rUsd*WHOLESALE_NET_MULTIPLIER).toFixed(2)} | ${q1}+: $${(w1*WHOLESALE_NET_MULTIPLIER).toFixed(2)} | ${q2}+: $${(w2*WHOLESALE_NET_MULTIPLIER).toFixed(2)}`;
 }
 
 function switchSettingsSubTab(sub){
@@ -733,134 +1900,163 @@ function switchSettingsSubTab(sub){
 }
 
 function populateEditFormFields(d){
-    if(!d)return;
-    if(d.logo_url&&d.logo_url!==DEFAULT_LOGO_PLACEHOLDER){compressedLogoData=d.logo_url;hasUploadedCustomLogo=true;document.getElementById('avatarPreview').src=d.logo_url;const h=document.getElementById('logoUploadHint');if(h)h.innerText='Store logo uploaded';}
-    if(d.brand_name)document.getElementById('brandName').value=d.brand_name;
-    const resolvedEmail=(d.email||temporarySellerEmail||localStorage.getItem('rorraxy_seller_email')||'').trim().toLowerCase();
-    if(resolvedEmail)document.getElementById('businessEmail').value=resolvedEmail;
-    if(d.full_name)document.getElementById('fullName').value=d.full_name;
-    const rawVerifiedPhone=(temporarySellerPhone||localStorage.getItem('rorraxy_seller_phone')||'').replace(/[^0-9]/g,'');
-    const resolvedWa=(d.whatsapp||rawVerifiedPhone||'').replace(/[^0-9]/g,'');
-    if(resolvedWa)document.getElementById('whatsappNum').value=resolvedWa;
-    if(d.business_desc)document.getElementById('businessDesc').value=d.business_desc;
-    const resolvedEmerg=(d.emergency_phone||d.mobile_number||rawVerifiedPhone||'').replace(/[^0-9]/g,'');
-    if(resolvedEmerg)document.getElementById('phoneNum').value=resolvedEmerg;
-    if(d.country)document.getElementById('countrySelect').value=d.country;
-    if(d.full_address)document.getElementById('fullAddress').value=d.full_address;
-    if(d.doc_type)document.getElementById('docTypeSelect').value=d.doc_type;
-    if(d.doc_number)document.getElementById('docNumberInput').value=d.doc_number;
-    if(d.trade_license)document.getElementById('tradeLicenseInput').value=d.trade_license;
+  if(!d)return;
+  if(d.logo_url&&d.logo_url!==DEFAULT_LOGO_PLACEHOLDER){compressedLogoData=d.logo_url;hasUploadedCustomLogo=true;document.getElementById('avatarPreview').src=d.logo_url;const h=document.getElementById('logoUploadHint');if(h)h.innerText='Store logo uploaded';}
+  if(d.brand_name)document.getElementById('brandName').value=d.brand_name;
+  const resolvedEmail=(d.email||temporarySellerEmail||localStorage.getItem('rorraxy_seller_email')||'').trim().toLowerCase();
+  if(resolvedEmail)document.getElementById('businessEmail').value=resolvedEmail;
+  if(d.full_name)document.getElementById('fullName').value=d.full_name;
+  const rawVerifiedPhone=(temporarySellerPhone||localStorage.getItem('rorraxy_seller_phone')||'').replace(/[^0-9]/g,'');
+  const resolvedWa=(d.whatsapp||rawVerifiedPhone||'').replace(/[^0-9]/g,'');
+  if(resolvedWa)document.getElementById('whatsappNum').value=resolvedWa;
+  if(d.business_desc)document.getElementById('businessDesc').value=d.business_desc;
+  const resolvedEmerg=(d.emergency_phone||d.mobile_number||rawVerifiedPhone||'').replace(/[^0-9]/g,'');
+  if(resolvedEmerg)document.getElementById('phoneNum').value=resolvedEmerg;
+  if(d.country)document.getElementById('countrySelect').value=d.country;
+  if(d.full_address)document.getElementById('fullAddress').value=d.full_address;
+  if(d.doc_type)document.getElementById('docTypeSelect').value=d.doc_type;
+  if(d.doc_number)document.getElementById('docNumberInput').value=d.doc_number;
+  if(d.trade_license)document.getElementById('tradeLicenseInput').value=d.trade_license;
 }
 
 async function syncSellerApprovalStatus(autoRedirect=false,showFeedback=false){
-    const savedEmail=(localStorage.getItem('rorraxy_seller_email')||temporarySellerEmail||'').trim().toLowerCase(),savedSellerId=(localStorage.getItem('seller_id')||'').trim();
-    if(!savedEmail&&!savedSellerId)return currentApprovalStatus;
-    try{
-        const q=savedEmail?`email=${encodeURIComponent(savedEmail)}`:`seller_id=${encodeURIComponent(savedSellerId)}`;
-        const res=await fetch(getApiUrl(`/api/seller?${q}&t=${Date.now()}`),{cache:'no-store'});
-        if(!res.ok)return currentApprovalStatus;
-        const result=await res.json();
-        const records=Array.isArray(result.data)?result.data:(Array.isArray(result.sellers)?result.sellers:(Array.isArray(result)?result:[]));
-        const matched=records.find(r=>(savedEmail&&(r.email||'').trim().toLowerCase()===savedEmail)||(savedSellerId&&(r.seller_id||'').trim()===savedSellerId))||records[0];
-        if(matched){
-            const liveStatus=(matched.admin_approval_status||matched.status||'pending').trim().toLowerCase();
-            if(matched.seller_id)localStorage.setItem('seller_id',matched.seller_id);
-            if(matched.email)localStorage.setItem('rorraxy_seller_email',matched.email.trim().toLowerCase());
-            if(matched.mobile_number)localStorage.setItem('rorraxy_seller_phone',matched.mobile_number);
-            const hasCompleteProfile=Boolean(matched.brand_name&&matched.full_name);
-            if(hasCompleteProfile){
-                localStorage.setItem('rorraxy_seller_info_completed','true');
-                localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(matched));
-                populateEditFormFields(matched);
-            }
-            localStorage.setItem('rorraxy_seller_approval_status',liveStatus);
-            currentApprovalStatus=liveStatus;
-            document.getElementById('settingsSubTabs').style.display='flex';
-            if(document.getElementById('profilePreviewSection').style.display!=='none')updateApprovalBadgeUI(liveStatus);
-            const banner=document.getElementById('pending24hBanner');
-            if(banner)banner.style.display=liveStatus==='approved'?'none':'block';
-            if(liveStatus==='approved'){
-                stopApprovalPolling();
-                if(autoRedirect){
-                    if(showFeedback)showCustomNotify("Account approved! Welcome to Dashboard.",true);
-                    if(typeof confetti==='function')confetti({particleCount:120,spread:75,origin:{y:.6}});
-                    activateTabDirectly('dashboard');
-                }
-            }else if(showFeedback){
-                showCustomNotify("Verification takes up to 24 hours. Please wait.",true);
-            }
-            return liveStatus;
+  const savedEmail=(localStorage.getItem('rorraxy_seller_email')||temporarySellerEmail||'').trim().toLowerCase(),savedSellerId=(localStorage.getItem('seller_id')||'').trim();
+  if(!savedEmail&&!savedSellerId)return currentApprovalStatus;
+  try{
+    const q=savedEmail?`email=${encodeURIComponent(savedEmail)}`:`seller_id=${encodeURIComponent(savedSellerId)}`;
+    const res=await fetch(getApiUrl(`/api/seller?${q}&t=${Date.now()}`),{cache:'no-store'});
+    if(!res.ok)return currentApprovalStatus;
+    const result=await res.json();
+    const records=Array.isArray(result.data)?result.data:(Array.isArray(result.sellers)?result.sellers:(Array.isArray(result)?result:[]));
+    const matched=records.find(r=>(savedEmail&&(r.email||'').trim().toLowerCase()===savedEmail)||(savedSellerId&&(r.seller_id||'').trim()===savedSellerId))||records[0];
+    if(matched){
+      const liveStatus=(matched.admin_approval_status||matched.status||'pending').trim().toLowerCase();
+      if(matched.seller_id)localStorage.setItem('seller_id',matched.seller_id);
+      if(matched.email)localStorage.setItem('rorraxy_seller_email',matched.email.trim().toLowerCase());
+      if(matched.mobile_number)localStorage.setItem('rorraxy_seller_phone',matched.mobile_number);
+      const hasCompleteProfile=Boolean(matched.brand_name&&matched.full_name);
+      if(hasCompleteProfile){
+        localStorage.setItem('rorraxy_seller_info_completed','true');
+        localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(matched));
+        populateEditFormFields(matched);
+      }
+      localStorage.setItem('rorraxy_seller_approval_status',liveStatus);
+      currentApprovalStatus=liveStatus;
+      document.getElementById('settingsSubTabs').style.display='flex';
+      if(document.getElementById('profilePreviewSection').style.display!=='none')updateApprovalBadgeUI(liveStatus);
+      const banner=document.getElementById('pending24hBanner');
+      if(banner)banner.style.display=liveStatus==='approved'?'none':'block';
+      if(liveStatus==='approved'){
+        stopApprovalPolling();
+        if(autoRedirect){
+          if(showFeedback)showCustomNotify("Account APPROVED by Admin!",true);
+          if(typeof confetti==='function')confetti({particleCount:120,spread:75,origin:{y:.6}});
+          activateTabDirectly('dashboard');
         }
-    }catch(e){}
-    return currentApprovalStatus;
+      }else if(showFeedback){
+        showCustomNotify("Still under 24h admin verification.",true);
+      }
+      return liveStatus;
+    }
+  }catch(e){}
+  return currentApprovalStatus;
 }
 
-function startApprovalPolling(){stopApprovalPolling();if(!isSellerVerifiedAndComplete()||isSellerApproved())return;approvalPollTimer=setInterval(async()=>{if(isSellerApproved()){stopApprovalPolling();return;}await syncSellerApprovalStatus(true,true);},6000);}
+function startApprovalPolling(){stopApprovalPolling();if(!isSellerVerifiedAndComplete()||isSellerApproved())return;approvalPollTimer=setInterval(async()=>{if(isSellerApproved()){stopApprovalPolling();return;}await syncSellerApprovalStatus(true,true);},5000);}
 function stopApprovalPolling(){if(approvalPollTimer){clearInterval(approvalPollTimer);approvalPollTimer=null;}}
 
 async function autoDetectCountryCode(){try{const res=await fetch('https://ipapi.co/json/').catch(()=>null);if(res&&res.ok){const d=await res.json(),dc=d.country_calling_code||"+880",cc=(d.country_code||"BD").toLowerCase(),cn=d.country_name||"Bangladesh";autoDetectedCountryData={code:cc,dialCode:dc,name:cn,flag:getFlag(cc)};const sel=document.getElementById('countryDialCode');if(sel)for(let o of sel.options)if(o.value===dc){sel.value=dc;break;}const cSel=document.getElementById('countrySelect');if(cSel)for(let o of cSel.options)if(o.value.toLowerCase()===cn.toLowerCase()){cSel.value=o.value;break;}applyAutoTargetCountry();}}catch(e){}}
 function applyAutoTargetCountry(){const t=document.getElementById('target_country');if(!t||!autoDetectedCountryData.code)return;for(let o of t.options)if(o.value.toLowerCase()===autoDetectedCountryData.code.toLowerCase()){t.value=o.value;break;}}
 
 function activateTabDirectly(tabName){
-    document.querySelectorAll('.app-view').forEach(v=>v.classList.remove('active'));
-    document.querySelectorAll('.seller-bottom-nav .nav-item').forEach(n=>n.classList.remove('active'));
-    const v=document.getElementById('view-'+tabName),n=document.getElementById('nav-btn-'+tabName);
-    if(v)v.classList.add('active');if(n)n.classList.add('active');
-    const titles={settings:'SETTINGS',shipment:'SHIPMENTS',upload:document.getElementById('editingProductId').value!==""?'EDIT PRODUCT':'UPLOAD PRODUCT',list:'PRODUCT LIST',dashboard:'HOME DASHBOARD'};
-    document.getElementById('mainPortalTitle').innerText=titles[tabName]||'SELLER PORTAL';
-    if(tabName==='dashboard')renderDashboardCharts();
-    else if(tabName==='list')loadProductsIntoTable();
-    else if(tabName==='upload'){if(document.getElementById('editingProductId').value==="")resetUploadForm();updateUploadStepUI(currentUploadStep||1);}
-    window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.app-view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.seller-bottom-nav .nav-item').forEach(n=>n.classList.remove('active'));
+  const v=document.getElementById('view-'+tabName),n=document.getElementById('nav-btn-'+tabName);
+  if(v)v.classList.add('active');if(n)n.classList.add('active');
+  const titles={settings:'SETTINGS',shipment:'SHIPMENTS',upload:document.getElementById('editingProductId').value!==""?'EDIT PRODUCT':'UPLOAD PRODUCT',list:'PRODUCT LIST',dashboard:'HOME DASHBOARD'};
+  document.getElementById('mainPortalTitle').innerText=titles[tabName]||'SELLER PORTAL';
+  if(tabName==='dashboard')renderDashboardCharts();
+  else if(tabName==='list')loadProductsIntoTable();
+  else if(tabName==='upload'){
+    if(document.getElementById('editingProductId').value==="")resetUploadForm();
+    ensureAutoSKU();
+    updateUploadStepUI(currentUploadStep||1);
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 async function switchTab(tabName){
-    if(tabName!=='settings'&&!isSellerVerifiedAndComplete()){showCustomNotify("Complete verification and profile first.",false);activateTabDirectly('settings');return;}
-    if(tabName!=='settings'&&!isSellerApproved()){const s=await syncSellerApprovalStatus(false,false);if(s!=='approved'){showPendingPopup(s);activateTabDirectly('settings');return;}}
-    activateTabDirectly(tabName);
+  if(tabName!=='settings'&&!isSellerVerifiedAndComplete()){showCustomNotify("Complete verification and profile first.",false);activateTabDirectly('settings');return;}
+  if(tabName!=='settings'&&!isSellerApproved()){const s=await syncSellerApprovalStatus(false,false);if(s!=='approved'){showPendingPopup(s);activateTabDirectly('settings');return;}}
+  activateTabDirectly(tabName);
 }
 
 async function loadProductsIntoTable(){
-    const sellerId=localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"",tbody=document.getElementById('desktopTableBody');
-    tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--gray)">LOADING PRODUCTS...</td></tr>`;
-    try{
-        const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sellerId)}&t=${Date.now()}`),{cache:'no-store'});
-        const result=await res.json();
-        cachedSellerProducts=(result.success?(result.data||[]):[]).slice(0,MAX_SELLER_PRODUCTS);
-        const cnt=`${cachedSellerProducts.length} / ${MAX_SELLER_PRODUCTS}`;
-        document.getElementById('statProductsVal').innerText=cnt;
-        document.getElementById('listCountPill').innerText=cachedSellerProducts.length;
-        document.getElementById('uploadSlotCounter').innerText=`${cnt} SLOTS`;
-        if(cachedSellerProducts.length===0){tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:22px;color:var(--gray)">NO PRODUCTS IN LIST YET</td></tr>`;document.getElementById('productPaginationBar').innerHTML='';return;}
-        renderProductPage(currentProductPage);
-    }catch(e){tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:18px;color:#ff4d4d">LOAD FAILED</td></tr>`;}
+  const sellerId=localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"",tbody=document.getElementById('desktopTableBody');
+  tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--gray)">LOADING PRODUCTS...</td></tr>`;
+  try{
+    const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sellerId)}`));
+    const result=await res.json();
+    cachedSellerProducts=(result.success?(result.data||[]):[]).slice(0,MAX_SELLER_PRODUCTS);
+    const cnt=`${cachedSellerProducts.length} / ${MAX_SELLER_PRODUCTS}`;
+    document.getElementById('statProductsVal').innerText=cnt;
+    document.getElementById('listCountPill').innerText=cachedSellerProducts.length;
+    document.getElementById('uploadSlotCounter').innerText=`${cnt} SLOTS`;
+    if(cachedSellerProducts.length===0){tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--gray)">NO PRODUCTS YET</td></tr>`;document.getElementById('productPaginationBar').innerHTML='';return;}
+    renderProductPage(currentProductPage);
+  }catch(e){tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:18px;color:#ff4d4d">LOAD FAILED</td></tr>`;}
 }
 
 function renderProductPage(page){
-    const totalPages=Math.max(1,Math.ceil(cachedSellerProducts.length/ITEMS_PER_PAGE));
-    currentProductPage=Math.min(Math.max(1,page),totalPages);
-    const start=(currentProductPage-1)*ITEMS_PER_PAGE,items=cachedSellerProducts.slice(start,start+ITEMS_PER_PAGE);
-    document.getElementById('pageIndicatorText').innerText=`PAGE ${currentProductPage} OF ${totalPages}`;
-    document.getElementById('desktopTableBody').innerHTML=items.map((p,i)=>{
-        const serial=start+i+1,safeId=p.id||p.product_code||p.sku,skuText=p.sku||p.product_code||'N/A';
-        const rUsd=parseFloat(p.retail_min_price??p.price??0)||0;
-        const rBdt=Math.round(parseFloat(p.retail_min_price_bdt??p.price_bdt??(rUsd*BDT_AUTO_RATE))||0);
-        const netUsd=(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2);
-        const q1=p.moq||100,q2=p.wholesale_tier2_qty||300;
-        const w1=parseFloat(p.wholesale_min_price||0).toFixed(2),w2=parseFloat(p.wholesale_max_price||0).toFixed(2);
-        const flag=getFlag(p.target_country||'bd');
-        return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td>${(p.category||'').toUpperCase().replace(/-/g,' ')}</td><td><div style="font-weight:700">Retail: $${rUsd.toFixed(2)} <span style="color:var(--gold-solid)">(Auto ৳${rBdt.toLocaleString('en-US')})</span></div><div style="font-size:.58rem;color:#4ade80">Net (85%): $${netUsd}</div>${(p.upload_mode==='wholesale'||p.upload_mode==='both')?`<div style="font-size:.58rem;color:#fcf6ba">W: 1pc $${rUsd.toFixed(2)} | ${q1}+ $${w1} | ${q2}+ $${w2}</div>`:''}</td><td>${p.stock}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
-    }).join('');
-    const pagBar=document.getElementById('productPaginationBar');
-    pagBar.innerHTML=totalPages<=1?'':Array.from({length:totalPages},(_,i)=>`<button type="button" class="page-btn ${i+1===currentProductPage?'active':''}" onclick="renderProductPage(${i+1})">${i+1}</button>`).join('');
+  const totalPages=Math.max(1,Math.ceil(cachedSellerProducts.length/ITEMS_PER_PAGE));
+  currentProductPage=Math.min(Math.max(1,page),totalPages);
+  const start=(currentProductPage-1)*ITEMS_PER_PAGE,items=cachedSellerProducts.slice(start,start+ITEMS_PER_PAGE);
+  document.getElementById('desktopTableBody').innerHTML=items.map((p,i)=>{
+    const serial=start+i+1,safeId=p.id||p.product_code||p.sku,skuText=p.sku||p.product_code||'N/A';
+    const rUsd=parseFloat(p.retail_min_price??p.price??0)||0;
+    const rBdt=Math.round(parseFloat(p.retail_min_price_bdt??p.price_bdt??(rUsd*BDT_AUTO_RATE))||0);
+    const netUsd=(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2);
+    const q1=p.moq||100,q2=p.wholesale_tier2_qty||300;
+    const w1=parseFloat(p.wholesale_min_price||0).toFixed(2),w2=parseFloat(p.wholesale_max_price||0).toFixed(2);
+    const flag=getFlag(p.target_country||'bd');
+    return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td>${(p.category||'').toUpperCase().replace(/-/g,' ')}</td><td><div style="font-weight:700">Retail: $${rUsd.toFixed(2)} <span style="color:var(--gold-solid)">• Auto ৳${rBdt.toLocaleString('en-US')}</span></div><div style="font-size:.58rem;color:#4ade80">Net: $${netUsd}</div>${(p.upload_mode==='wholesale'||p.upload_mode==='both')?`<div style="font-size:.58rem;color:#fcf6ba">W: Sample $${rUsd.toFixed(2)} | ${q1}+ $${w1} | ${q2}+ $${w2}</div>`:''}</td><td>${p.stock}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+  }).join('');
+  const pagBar=document.getElementById('productPaginationBar');
+  pagBar.innerHTML=totalPages<=1?'':Array.from({length:totalPages},(_,i)=>`<button type="button" class="page-btn ${i+1===currentProductPage?'active':''}" onclick="renderProductPage(${i+1})">${i+1}</button>`).join('');
 }
 
-function pickFlatCategory(el,key){window.selectedCategoryValue=key;syncFlatCategorySelection(key);setTimeout(()=>nextUploadStep(3),160);}
-function syncFlatCategorySelection(key){const k=(key||'').toLowerCase().trim(),inp=document.getElementById('selected-category-input');if(inp)inp.value=k;document.querySelectorAll('#main-categories .cat-box').forEach(b=>b.classList.toggle('clicked',Boolean(k)&&(b.dataset.categoryKey||'').toLowerCase()===k));}
+function pickFlatCategory(el,key){
+  window.selectedCategoryValue=key;
+  syncFlatCategorySelection(key);
+  ensureAutoSKU();
+  setTimeout(()=>nextUploadStep(3),140);
+}
 
-function renderPaymentFields(){const gw=document.getElementById('payoutGateway').value,c=document.getElementById('payoutDynamicFields');if(gw==='bank')c.innerHTML=`<div class="form-group"><label>BANK NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="payBankName" placeholder="Bank Name" required></div><div class="form-group"><label>BRANCH NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="payBranchName" placeholder="Branch Name" required></div><div class="form-group"><label>ACCOUNT NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="payAccNum" placeholder="Account Number" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>`;else if(gw==='payoneer')c.innerHTML=`<div class="form-group"><label>PAYONEER EMAIL<span class="req-star">*</span></label><input type="email" class="form-control" id="payAccNum" placeholder="seller@payoneer.com" required></div>`;else c.innerHTML=`<div class="form-group"><label>${gw.toUpperCase()} NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="payAccNum" placeholder="Enter ${gw} number" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>`;}
-function verifyAndRequestPayout(){const p=document.getElementById('payoutVerifyPhone').value.trim(),m=document.getElementById('payoutStatusMsg');if(!p||p.length<5){m.innerText="Enter registered mobile number.";m.className="status-msg error";m.style.display="block";return;}m.innerText="Withdrawal request submitted.";m.className="status-msg success";m.style.display="block";if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});}
-function openMultiDeviceSyncModal(){document.getElementById('deviceSyncModal').style.display='flex';const d=document.getElementById('qrcodeContainer');d.innerHTML='';new QRCode(d,{text:window.location.origin+"/seller/index.html?sync_token=rorraxy_"+Math.random().toString(36).substring(2)+Date.now().toString(36),width:110,height:110,colorDark:"#000",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.H});}
+function syncFlatCategorySelection(key){
+  const k=(key||'').toLowerCase().trim(),inp=document.getElementById('selected-category-input');
+  if(inp)inp.value=k;
+  document.querySelectorAll('#main-categories .cat-box').forEach(b=>b.classList.toggle('clicked',Boolean(k)&&(b.dataset.categoryKey||'').toLowerCase()===k));
+}
+
+function renderPaymentFields(){
+  const gw=document.getElementById('payoutGateway').value,c=document.getElementById('payoutDynamicFields');
+  if(gw==='bank')c.innerHTML=`<div class="form-group"><label>BANK NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="payBankName" placeholder="Bank Name" required></div><div class="form-group"><label>BRANCH NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="payBranchName" placeholder="Branch Name" required></div><div class="form-group"><label>ACCOUNT NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="payAccNum" placeholder="102030405060" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>`;
+  else if(gw==='payoneer')c.innerHTML=`<div class="form-group"><label>PAYONEER EMAIL<span class="req-star">*</span></label><input type="email" class="form-control" id="payAccNum" placeholder="seller@payoneer.com" required></div>`;
+  else c.innerHTML=`<div class="form-group"><label>${gw.toUpperCase()} NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="payAccNum" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>`;
+}
+
+function verifyAndRequestPayout(){
+  const p=document.getElementById('payoutVerifyPhone').value.trim(),m=document.getElementById('payoutStatusMsg');
+  if(!p||p.length<5){m.innerText="Enter registered mobile number.";m.className="status-msg error";m.style.display="block";return;}
+  m.innerText="Withdrawal request submitted.";m.className="status-msg success";m.style.display="block";
+  if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});
+}
+
+function openMultiDeviceSyncModal(){
+  document.getElementById('deviceSyncModal').style.display='flex';
+  const d=document.getElementById('qrcodeContainer');d.innerHTML='';
+  new QRCode(d,{text:window.location.origin+"/seller/index.html?sync_token=rorraxy_"+Math.random().toString(36).substring(2)+Date.now().toString(36),width:130,height:130,colorDark:"#000",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.H});
+}
 function closeMultiDeviceSyncModal(){document.getElementById('deviceSyncModal').style.display='none';}
 
 function updateUploadStepUI(step){
@@ -871,25 +2067,19 @@ function updateUploadStepUI(step){
     const el=document.getElementById(`prog-ind-${i}`);
     el.className=i<step?'step-prog-item completed':(i===step?'step-prog-item active':'step-prog-item');
   }
-  if(step===3)checkMediaButtonState();
+  if(step===3){ensureAutoSKU();updateVideoCounterUI();checkMediaButtonState();}
   if(step===4){syncRetailSamplePrice();updateNetCommissionPreview();}
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function nextUploadStep(t){
-  if(!document.getElementById('editingProductId').value&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){
-    showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached.`,false);return;
-  }
+  if(!document.getElementById('editingProductId').value&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached.`,false);return;}
   if(t===2&&!selectedModeValue){showCustomNotify("Select upload mode.",false);return;}
   if(t===3&&!window.selectedCategoryValue){showCustomNotify("Select category.",false);return;}
   if(t===4){
-    if(uploadedImageUrls.length===0){showCustomNotify("Upload at least one image.",false);return;}
-    if(uploadedVideoItems.length===0){showCustomNotify("Upload at least one video (max 45s).",false);return;}
-    const totalSec=getTotalVideoSeconds();
-    if(totalSec>MAX_VIDEO_SECONDS){
-      showCustomNotify(`Total video duration (${totalSec.toFixed(1)}s) exceeds 45s limit!`,false,true);
-      return;
-    }
+    if(uploadedImageUrls.length===0){showCustomNotify("Please upload at least one image.",false);return;}
+    if(uploadedVideoItems.length===0){showCustomNotify("Please upload at least one video.",false);return;}
+    if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);return;}
   }
   updateUploadStepUI(t);
 }
@@ -902,202 +2092,185 @@ function selectUploadMode(mode,el){
   document.getElementById('retail-price-row').style.display='block';
   const showW=mode==='wholesale'||mode==='both';
   document.getElementById('wholesale-price-row').style.display=showW?'block':'none';
-  setTimeout(()=>nextUploadStep(2),160);
+  ensureAutoSKU();
+  setTimeout(()=>nextUploadStep(2),140);
 }
 
+/* AUTOMATIC SKU & PER-IMAGE VARIANT SKU SYSTEM (ZERO MANUAL CLICKS) */
 function generateSKU(){
   const b=(localStorage.getItem('seller_id')||'ROR').replace(/[^a-z0-9]/gi,'').substring(0,3).toUpperCase()||'ROR';
-  const sku=`${b}-${Math.random().toString(36).substring(2,6).toUpperCase()}${Date.now().toString(36).substring(5).toUpperCase()}`;
+  const randPart=Math.random().toString(36).substring(2,6).toUpperCase();
+  const timePart=Date.now().toString(36).slice(-3).toUpperCase();
+  const sku=`${b}-${randPart}${timePart}`;
   const el=document.getElementById('product_sku');
   if(el)el.value=sku;
   currentProductSKU=sku;
+  syncImageVariantSkus();
+  return sku;
 }
 
-const buildR2Folder=()=>`products/${localStorage.getItem('seller_id')||'unknown'}/${(currentProductSKU||'misc').replace(/[^A-Z0-9\-_]/gi,'')}`;
+function ensureAutoSKU(){
+  const el=document.getElementById('product_sku');
+  const existing=(el?.value||currentProductSKU||'').trim().toUpperCase();
+  if(existing.length>=3){
+    currentProductSKU=existing;
+    if(el)el.value=existing;
+    syncImageVariantSkus();
+    return existing;
+  }
+  return generateSKU();
+}
 
-function compressImageToWebP(file,maxW=1100,maxH=1100,q=.82){
+function syncImageVariantSkus(){
+  const base=(currentProductSKU||document.getElementById('product_sku')?.value||'ROR-AUTO').trim().toUpperCase();
+  variantsSkuList=uploadedImageUrls.map((url,idx)=>({
+    index:idx+1,
+    sku:`${base}-${String(idx+1).padStart(2,'0')}`,
+    image_url:url
+  }));
+  const badge=document.getElementById('variantSkuBadge');
+  if(badge){
+    badge.innerText=variantsSkuList.length>0?`${variantsSkuList.length} AUTO IMAGE SKU${variantsSkuList.length>1?'S':''}`:'AUTO-GENERATED';
+  }
+}
+
+const buildR2Folder=()=>`products/${localStorage.getItem('seller_id')||'unknown'}/${(ensureAutoSKU()||'misc').replace(/[^A-Z0-9\-_]/gi,'')}`;
+
+function compressImageToWebP(file,maxW=960,maxH=960,q=.8){
   return new Promise(res=>{
-    const r=new FileReader();
-    r.readAsDataURL(file);
-    r.onload=e=>{
-      const img=new Image();
-      img.src=e.target.result;
-      img.onload=()=>{
-        let w=img.width,h=img.height;
-        if(w>h&&w>maxW){h=Math.round(h*maxW/w);w=maxW;}
-        else if(h>=w&&h>maxH){w=Math.round(w*maxH/h);h=maxH;}
-        const c=document.createElement('canvas');
-        c.width=w;c.height=h;
-        c.getContext('2d').drawImage(img,0,0,w,h);
-        c.toBlob(b=>res(b||file),'image/webp',q);
-      };
-      img.onerror=()=>res(file);
+    if(file.type==='image/webp'&&file.size<=900*1024){res(file);return;}
+    const objUrl=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{
+      let w=img.width,h=img.height;
+      if(w>h&&w>maxW){h=Math.round(h*maxW/w);w=maxW;}
+      else if(h>=w&&h>maxH){w=Math.round(w*maxH/h);h=maxH;}
+      const c=document.createElement('canvas');
+      c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(objUrl);
+      c.toBlob(b=>res(b||file),'image/webp',q);
     };
-    r.onerror=()=>res(file);
+    img.onerror=()=>{URL.revokeObjectURL(objUrl);res(file);};
+    img.src=objUrl;
   });
 }
 
 function getVideoDurationSeconds(file){
-  return new Promise(resolve=>{
-    const url=URL.createObjectURL(file);
+  return new Promise(res=>{
     const v=document.createElement('video');
     v.preload='metadata';
-    v.muted=true;
+    const objUrl=URL.createObjectURL(file);
     v.onloadedmetadata=()=>{
-      const dur=Number.isFinite(v.duration)&&v.duration>0?v.duration:0;
-      URL.revokeObjectURL(url);
-      resolve(dur);
+      const dur=Number.isFinite(v.duration)?v.duration:0;
+      URL.revokeObjectURL(objUrl);
+      res(dur);
     };
-    v.onerror=()=>{
-      URL.revokeObjectURL(url);
-      resolve(0);
-    };
-    v.src=url;
+    v.onerror=()=>{URL.revokeObjectURL(objUrl);res(0);};
+    v.src=objUrl;
   });
 }
 
-// Fast WebM Transcoder/Optimizer (keeps upload crisp, lightweight & <=45s)
 function optimizeVideoToWebM(file,durationSec){
-  return new Promise(resolve=>{
-    if(file.type==='video/webm'&&file.size<=14*1024*1024){
-      resolve(file);
-      return;
-    }
-    if(typeof MediaRecorder==='undefined'||!MediaRecorder.isTypeSupported('video/webm')){
-      resolve(file);
-      return;
-    }
-    const objUrl=URL.createObjectURL(file);
-    const video=document.createElement('video');
-    video.src=objUrl;
-    video.muted=true;
-    video.playsInline=true;
-    video.crossOrigin='anonymous';
+  return new Promise(async res=>{
+    try{
+      if(file.type==='video/webm'&&file.size<=14*1024*1024){res(file);return;}
+      if(typeof MediaRecorder==='undefined'){res(file);return;}
+      const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ?'video/webm;codecs=vp9'
+        :(MediaRecorder.isTypeSupported('video/webm;codecs=vp8')
+          ?'video/webm;codecs=vp8'
+          :(MediaRecorder.isTypeSupported('video/webm')?'video/webm':''));
+      if(!mime){res(file);return;}
+      if(file.size<=8*1024*1024){res(file);return;}
 
-    video.onloadedmetadata=()=>{
-      const maxDim=720;
-      let w=video.videoWidth||640,h=video.videoHeight||360;
-      if(w>h&&w>maxDim){h=Math.round(h*maxDim/w);w=maxDim;}
-      else if(h>=w&&h>maxDim){w=Math.round(w*maxDim/h);h=maxDim;}
+      const videoEl=document.createElement('video');
+      videoEl.muted=true;
+      videoEl.playsInline=true;
+      const objUrl=URL.createObjectURL(file);
+      videoEl.src=objUrl;
+      await new Promise(r=>{videoEl.onloadedmetadata=r;videoEl.onerror=r;});
 
+      const scale=Math.min(1,720/Math.max(videoEl.videoWidth||720,videoEl.videoHeight||720));
       const canvas=document.createElement('canvas');
-      canvas.width=w;canvas.height=h;
+      canvas.width=Math.max(2,Math.round((videoEl.videoWidth||640)*scale));
+      canvas.height=Math.max(2,Math.round((videoEl.videoHeight||360)*scale));
       const ctx=canvas.getContext('2d');
+
       const stream=canvas.captureStream(24);
-
-      try{
-        const vidStream=video.captureStream?video.captureStream():(video.mozCaptureStream?video.mozCaptureStream():null);
-        if(vidStream&&vidStream.getAudioTracks().length>0){
-          stream.addTrack(vidStream.getAudioTracks()[0]);
-        }
-      }catch(_){}
-
-      let mime='video/webm;codecs=vp8';
-      if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
-
-      let recorder;
-      try{
-        recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:1150000});
-      }catch(_){
-        URL.revokeObjectURL(objUrl);
-        resolve(file);
-        return;
-      }
-
+      const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:950000});
       const chunks=[];
       recorder.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.push(e.data);};
-      recorder.onstop=()=>{
-        URL.revokeObjectURL(objUrl);
-        const blob=new Blob(chunks,{type:'video/webm'});
-        resolve(blob.size>1024?blob:file);
-      };
 
       let stopped=false;
-      const drawLoop=()=>{
+      const finish=()=>{
         if(stopped)return;
-        if(video.paused||video.ended){
-          stopped=true;
-          if(recorder.state!=='inactive')recorder.stop();
-          return;
-        }
-        ctx.drawImage(video,0,0,w,h);
-        requestAnimationFrame(drawLoop);
-      };
-
-      video.onended=()=>{
-        if(!stopped){stopped=true;if(recorder.state!=='inactive')recorder.stop();}
-      };
-
-      video.play().then(()=>{
-        recorder.start(250);
-        drawLoop();
-        const safetyMs=Math.min((durationSec||MAX_VIDEO_SECONDS)+2,MAX_VIDEO_SECONDS+2)*1000;
-        setTimeout(()=>{
-          if(!stopped){
-            stopped=true;
-            video.pause();
-            if(recorder.state!=='inactive')recorder.stop();
-          }
-        },safetyMs);
-      }).catch(()=>{
+        stopped=true;
         URL.revokeObjectURL(objUrl);
-        resolve(file);
-      });
-    };
-    video.onerror=()=>{URL.revokeObjectURL(objUrl);resolve(file);};
+        const blob=new Blob(chunks,{type:'video/webm'});
+        res(blob.size>1024?blob:file);
+      };
+
+      recorder.onstop=finish;
+      videoEl.onended=()=>{if(recorder.state!=='inactive')recorder.stop();};
+
+      recorder.start(250);
+      await videoEl.play().catch(()=>finish());
+
+      const drawFrame=()=>{
+        if(stopped||videoEl.paused||videoEl.ended)return;
+        ctx.drawImage(videoEl,0,0,canvas.width,canvas.height);
+        requestAnimationFrame(drawFrame);
+      };
+      drawFrame();
+
+      setTimeout(()=>{if(recorder.state!=='inactive')recorder.stop();},Math.min((durationSec+2)*1000,47000));
+    }catch(e){
+      res(file);
+    }
   });
 }
 
-const getTotalVideoSeconds=()=>uploadedVideoItems.reduce((sum,item)=>sum+(parseFloat(item.duration)||0),0);
+function getTotalVideoSeconds(){
+  return uploadedVideoItems.reduce((sum,item)=>sum+(parseFloat(item.duration)||0),0);
+}
 
 function updateVideoCounterUI(){
   const total=getTotalVideoSeconds();
   const el=document.getElementById('videoDurationCounter');
   if(el){
-    el.innerText=`VIDEO: ${total.toFixed(1)}S / ${MAX_VIDEO_SECONDS}S`;
+    el.innerText=`${total.toFixed(1)}S / ${MAX_VIDEO_SECONDS}S`;
     el.style.color=total>MAX_VIDEO_SECONDS?'#ff4d4d':'var(--gold-solid)';
   }
-}
-
-function removeUploadedVideo(vidUrl){
-  uploadedVideoItems=uploadedVideoItems.filter(v=>v.url!==vidUrl);
-  updateVideoCounterUI();
-  checkMediaButtonState();
-}
-
-function checkMediaButtonState(){
-  const b=document.getElementById('upload-next-btn-3');
-  const totalSec=getTotalVideoSeconds();
-  const ready=uploadedImageUrls.length>0&&uploadedVideoItems.length>0&&totalSec<=MAX_VIDEO_SECONDS;
-  if(b)b.disabled=!ready;
 }
 
 async function uploadLogoToR2(ev){
   const f=ev.target.files[0];if(!f)return;
   const ind=document.getElementById('avatarPreview'),hint=document.getElementById('logoUploadHint');
-  ind.style.opacity='.5';if(hint)hint.innerText='Uploading WebP logo...';
+  ind.style.opacity='.5';if(hint)hint.innerText='Uploading logo...';
   try{
-    const blob=await compressImageToWebP(f,320,320,.8),res=await fetch(getApiUrl(`/api/upload?type=image&folder=${encodeURIComponent('logos/'+(localStorage.getItem('seller_id')||'unknown'))}`),{method:'POST',headers:{'Content-Type':'image/webp','X-File-Name':(f.name||'logo').replace(/\.[^/.]+$/,'')+'.webp'},body:blob}),d=await res.json();
-    if(d.success&&d.url){compressedLogoData=d.url;hasUploadedCustomLogo=true;ind.src=d.url;if(hint)hint.innerText='Logo uploaded (WebP)';showCustomNotify("Logo uploaded.",true);}
+    const blob=await compressImageToWebP(f,300,300,.75);
+    const res=await fetch(getApiUrl(`/api/upload?type=image&folder=${encodeURIComponent('logos/'+(localStorage.getItem('seller_id')||'unknown'))}`),{method:'POST',headers:{'Content-Type':'image/webp','X-File-Name':(f.name||'logo').replace(/\.[^/.]+$/,'')+'.webp'},body:blob});
+    const d=await res.json();
+    if(d.success&&d.url){compressedLogoData=d.url;hasUploadedCustomLogo=true;ind.src=d.url;if(hint)hint.innerText='Logo uploaded successfully';showCustomNotify("Logo uploaded.",true);}
     else{if(hint)hint.innerText='Tap camera or + to upload logo';showCustomNotify(d.error||"Upload failed.",false);}
-  }catch(e){if(hint)hint.innerText='Tap camera or + to upload logo';showCustomNotify("Upload error.",false);}
-  finally{ind.style.opacity='1';}
+  }catch(e){if(hint)hint.innerText='Tap camera or + to upload logo';showCustomNotify("Upload error.",false);}finally{ind.style.opacity='1';}
 }
 
 window.handleImageSelection=async function(ev){
-  const files=ev.target.files;
-  if(!files||!files.length)return;
-  if(!currentProductSKU)generateSKU();
+  const files=Array.from(ev.target.files||[]);
+  if(!files.length)return;
+  ensureAutoSKU();
   const pc=document.getElementById('image-preview'),lbl=document.getElementById('imgUploadText');
-  lbl.innerText="OPTIMIZING & UPLOADING WEBP...";
+  lbl.innerText="UPLOADING IMAGES...";
   const folder=buildR2Folder();
-  for(let f of files){
+  await Promise.all(files.map(async f=>{
     const card=document.createElement('div');
     card.className='preview-card uploading';
     card.innerHTML=`<img src="${URL.createObjectURL(f)}">`;
     pc.appendChild(card);
     try{
-      const blob=await compressImageToWebP(f,1200,1200,.84);
+      const blob=await compressImageToWebP(f,960,960,.8);
       const cleanName=(f.name||'img').replace(/\.[^/.]+$/,'')+'.webp';
       const res=await fetch(getApiUrl(`/api/upload?type=image&folder=${encodeURIComponent(folder)}`),{
         method:'POST',
@@ -1107,8 +2280,11 @@ window.handleImageSelection=async function(ev){
       const d=await res.json();
       if(d.success&&d.url){
         uploadedImageUrls.push(d.url);
+        syncImageVariantSkus();
+        const imgSku=variantsSkuList[uploadedImageUrls.length-1]?.sku||currentProductSKU;
         card.className='preview-card';
-        card.innerHTML=`<img src="${d.url}"><span class="preview-dur-badge">WEBP</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(u=>u!=='${d.url}');checkMediaButtonState()"><i class="fa-solid fa-xmark"></i></button>`;
+        card.innerHTML=`<img src="${d.url}"><span class="preview-dur-badge">${imgSku}</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(u=>u!=='${d.url}');syncImageVariantSkus();checkMediaButtonState()"><i class="fa-solid fa-xmark"></i></button>`;
+        checkMediaButtonState();
       }else{
         card.remove();
         showCustomNotify(d.error||"Image upload failed.",false);
@@ -1117,16 +2293,16 @@ window.handleImageSelection=async function(ev){
       card.remove();
       showCustomNotify("Image upload error.",false);
     }
-  }
+  }));
   ev.target.value='';
-  lbl.innerText="UPLOAD IMAGES (REQUIRED)";
+  lbl.innerText="UPLOAD IMAGES";
   checkMediaButtonState();
 };
 
 window.handleVideoSelection=async function(ev){
   const files=Array.from(ev.target.files||[]);
   if(!files.length)return;
-  if(!currentProductSKU)generateSKU();
+  ensureAutoSKU();
 
   const pc=document.getElementById('video-preview');
   const lbl=document.getElementById('vidUploadText');
@@ -1137,12 +2313,12 @@ window.handleVideoSelection=async function(ev){
     const currentTotal=getTotalVideoSeconds();
 
     if(dur>MAX_VIDEO_SECONDS||(currentTotal+dur)>MAX_VIDEO_SECONDS){
-      showCustomNotify(`Video exceeds 45s max limit (${(currentTotal+dur).toFixed(1)}s). Kept within 45s!`,false,true);
+      showCustomNotify(`Maximum 45 seconds allowed (${(currentTotal+dur).toFixed(1)}s).`,false,true);
       updateUploadStepUI(3);
       break;
     }
 
-    lbl.innerText="OPTIMIZING TO WEBM & UPLOADING...";
+    lbl.innerText="UPLOADING VIDEO...";
     const card=document.createElement('div');
     card.className='preview-card video-card uploading';
     card.innerHTML=`<video src="${URL.createObjectURL(f)}" muted></video>`;
@@ -1160,10 +2336,10 @@ window.handleVideoSelection=async function(ev){
       if(d.success&&d.url){
         uploadedVideoItems.push({url:d.url,duration:Number(dur.toFixed(1))});
         card.className='preview-card video-card';
-        card.innerHTML=`<video src="${d.url}" controls playsinline></video><span class="preview-dur-badge">${dur.toFixed(1)}s • WEBM</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();removeUploadedVideo('${d.url}')"><i class="fa-solid fa-xmark"></i></button>`;
+        card.innerHTML=`<video src="${d.url}" controls playsinline></video><span class="preview-dur-badge">${dur.toFixed(1)}s</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();removeUploadedVideo('${d.url}')"><i class="fa-solid fa-xmark"></i></button>`;
         updateVideoCounterUI();
         checkMediaButtonState();
-        showCustomNotify(`Video uploaded (${dur.toFixed(1)}s WebM).`,true);
+        showCustomNotify(`Video uploaded (${dur.toFixed(1)}s).`,true);
       }else{
         card.remove();
         showCustomNotify(d.error||"Video upload failed.",false,true);
@@ -1174,142 +2350,146 @@ window.handleVideoSelection=async function(ev){
     }
   }
   ev.target.value='';
-  lbl.innerText="UPLOAD VIDEOS (REQUIRED • MAX 45S TOTAL)";
+  lbl.innerText="UPLOAD VIDEOS";
   checkMediaButtonState();
 };
 
+function removeUploadedVideo(url){
+  uploadedVideoItems=uploadedVideoItems.filter(v=>v.url!==url);
+  updateVideoCounterUI();
+  checkMediaButtonState();
+}
+
+function checkMediaButtonState(){
+  const b=document.getElementById('upload-next-btn-3');
+  if(!b)return;
+  const totalSec=getTotalVideoSeconds();
+  b.disabled=(uploadedImageUrls.length===0||uploadedVideoItems.length===0||totalSec>MAX_VIDEO_SECONDS);
+}
+
 function resetUploadForm(){
-    ['editingProductId','product_title','product_description','retail_min_price','retail_max_price','retail_min_price_bdt','retail_max_price_bdt','wholesale_min_price','wholesale_max_price','product_sku','discount_rate','stock_count'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-    document.getElementById('moq_units').value='100';
-    document.getElementById('wholesale_tier2_qty').value='300';
-    document.getElementById('custom_size_note').checked=true;
-    currentProductSKU='';applyAutoTargetCountry();uploadedImageUrls=[];uploadedVideoItems=[];
-    document.getElementById('image-preview').innerHTML='';document.getElementById('video-preview').innerHTML='';
-    updateVideoCounterUI();
-    window.selectedCategoryValue='';syncFlatCategorySelection('');syncRetailSamplePrice();updateNetCommissionPreview();
-    const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=true;
-    document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';
+  ['editingProductId','product_title','product_description','retail_min_price','retail_max_price','retail_min_price_bdt','retail_max_price_bdt','wholesale_min_price','wholesale_max_price','discount_rate','stock_count'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('moq_units').value='100';
+  document.getElementById('wholesale_tier2_qty').value='300';
+  document.getElementById('custom_size_note').checked=true;
+  currentProductSKU='';
+  variantsSkuList=[];
+  generateSKU();
+  applyAutoTargetCountry();
+  uploadedImageUrls=[];
+  uploadedVideoItems=[];
+  updateVideoCounterUI();
+  document.getElementById('image-preview').innerHTML='';
+  document.getElementById('video-preview').innerHTML='';
+  window.selectedCategoryValue='';
+  syncFlatCategorySelection('');
+  syncRetailSamplePrice();
+  updateNetCommissionPreview();
+  const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=true;
+  document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';
 }
 
 async function submitMasterForm(ev){
-    ev.preventDefault();
-    const editingId=document.getElementById('editingProductId').value;
-    if(!editingId&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached!`,false);return;}
-    if(!uploadedImageUrls.length){showCustomNotify("Upload at least one WebP image.",false);return;}
-    if(!uploadedVideoItems.length){showCustomNotify("Upload at least one WebM video (max 45s).",false,true);return;}
-    if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify("Total video duration exceeds 45 seconds!",false,true);updateUploadStepUI(3);return;}
+  ev.preventDefault();
+  const editingId=document.getElementById('editingProductId').value;
+  if(!editingId&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached!`,false);return;}
+  if(!uploadedImageUrls.length){showCustomNotify("Upload at least one image.",false);updateUploadStepUI(3);return;}
+  if(!uploadedVideoItems.length){showCustomNotify("Upload at least one video.",false);updateUploadStepUI(3);return;}
+  if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);updateUploadStepUI(3);return;}
 
-    const sku=(document.getElementById('product_sku').value||currentProductSKU||'').trim().toUpperCase();
-    if(sku.length<3){showCustomNotify("SKU must be at least 3 characters.",false);return;}
-    currentProductSKU=sku;
+  const sku=ensureAutoSKU();
+  syncImageVariantSkus();
 
-    const rUsd=parseFloat(document.getElementById('retail_min_price').value||0);
-    if(rUsd<=0){showCustomNotify("Enter valid USD price.",false);updateUploadStepUI(4);return;}
-    const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
+  const rUsd=parseFloat(document.getElementById('retail_min_price').value||0);
+  const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
+  const w1=parseFloat(document.getElementById('wholesale_min_price').value||0);
+  const w2=parseFloat(document.getElementById('wholesale_max_price').value||0);
+  const q1=Math.max(100,parseInt(document.getElementById('moq_units')?.value||100,10));
+  const q2=Math.max(300,parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10));
+  const videoUrlsArray=uploadedVideoItems.map(v=>v.url);
 
-    const w1=parseFloat(document.getElementById('wholesale_min_price').value||0);
-    const w2=parseFloat(document.getElementById('wholesale_max_price').value||0);
-    const q1=Math.max(100,parseInt(document.getElementById('moq_units')?.value||100,10));
-    const q2=Math.max(300,parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10));
-    const stockVal=parseInt(document.getElementById('stock_count').value||0,10);
-    const discVal=document.getElementById('discount_rate').value;
+  const payload={
+    id:editingId||undefined,
+    seller_id:localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"rorraxy-unknown",
+    seller_email:localStorage.getItem('rorraxy_seller_email')||"",
+    sku,
+    product_code:sku,
+    title:document.getElementById('product_title').value.trim().slice(0,250),
+    category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"watches",
+    upload_mode:selectedModeValue,
+    retail_min_price:rUsd,
+    retail_max_price:rUsd,
+    retail_min_price_bdt:rBdt,
+    retail_max_price_bdt:rBdt,
+    wholesale_min_price:w1,
+    wholesale_max_price:w2,
+    moq:q1,
+    wholesale_tier2_qty:q2,
+    stock:parseInt(document.getElementById('stock_count').value||1),
+    image_url:uploadedImageUrls[0]||"",
+    images_json:JSON.stringify(uploadedImageUrls),
+    variants_sku_json:JSON.stringify(variantsSkuList),
+    video_url:videoUrlsArray[0]||"",
+    videos_json:JSON.stringify(uploadedVideoItems),
+    target_country:document.getElementById('target_country').value||"bd",
+    discount_rate:document.getElementById('discount_rate').value||"0",
+    allow_custom_note:document.getElementById('custom_size_note').checked?1:0,
+    description:document.getElementById('product_description').value||""
+  };
 
-    if(!stockVal||stockVal<1){showCustomNotify("Enter valid available stock.",false);updateUploadStepUI(4);return;}
-    if(discVal===""){showCustomNotify("Enter discount percentage.",false);updateUploadStepUI(4);return;}
-
-    const videoUrls=uploadedVideoItems.map(v=>v.url);
-
-    const payload={
-        id:editingId||undefined,
-        seller_id:localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"rorraxy-unknown",
-        seller_email:localStorage.getItem('rorraxy_seller_email')||"",
-        sku,product_code:sku,
-        title:document.getElementById('product_title').value.trim(),
-        category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"watches",
-        upload_mode:selectedModeValue,
-        retail_min_price:rUsd,retail_max_price:rUsd,
-        retail_min_price_bdt:rBdt,retail_max_price_bdt:rBdt,
-        wholesale_min_price:w1,wholesale_max_price:w2,
-        moq:q1,wholesale_tier2_qty:q2,
-        stock:stockVal,
-        image_url:uploadedImageUrls[0]||"",
-        images_json:JSON.stringify(uploadedImageUrls),
-        video_url:videoUrls[0]||"",
-        videos_json:JSON.stringify(videoUrls),
-        youtube_video:"",
-        youtube_live:"",
-        target_country:document.getElementById('target_country').value||"bd",
-        discount_rate:discVal,
-        allow_custom_note:document.getElementById('custom_size_note').checked?1:0,
-        description:document.getElementById('product_description').value.trim()
-    };
-
-    const btn=document.getElementById('publishProductBtn');
-    btn.disabled=true;
-    btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING...';
-
-    try{
-        const res=await fetch(getApiUrl('/api/products'),{method:editingId?"PUT":"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-        const d=await res.json();
-        if(d.success){
-            showCustomNotify(editingId?"Product updated!":"Product published to List!",true);
-            if(typeof confetti==='function')confetti({particleCount:120,spread:80,origin:{y:.55}});
-            resetUploadForm();
-            currentUploadStep=1;
-            setTimeout(()=>switchTab('list'),450);
-        }else{
-            showCustomNotify(d.error||"Save failed.",false);
-        }
-    }catch(e){
-        showCustomNotify("Network save error.",false);
-    }finally{
-        btn.disabled=false;
-        btn.innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';
-    }
+  const btn=document.getElementById('publishProductBtn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING...';
+  try{
+    const res=await fetch(getApiUrl('/api/products'),{method:editingId?"PUT":"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await res.json();
+    if(d.success){
+      showCustomNotify(editingId?"Product updated!":"Product published!",true);
+      if(typeof confetti==='function')confetti({particleCount:120,spread:80,origin:{y:.5}});
+      resetUploadForm();
+      setTimeout(()=>switchTab('list'),500);
+    }else showCustomNotify(d.error||"Save failed.",false);
+  }catch(e){showCustomNotify("Save error.",false);}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';}
 }
 
 async function editProduct(pid){
+  try{
+    const res=await fetch(getApiUrl(`/api/products?code=${encodeURIComponent(pid)}`)),r=await res.json(),p=r.success&&r.data?.length?r.data[0]:null;
+    if(!p){showCustomNotify("Product not found.",false);return;}
+    document.getElementById('editingProductId').value=p.id||p.product_code||p.sku;
+    const sku=p.sku||p.product_code||generateSKU();document.getElementById('product_sku').value=sku;currentProductSKU=sku;
+    document.getElementById('product_title').value=p.title||"";document.getElementById('product_description').value=p.description||"";
+    document.getElementById('retail_min_price').value=p.retail_min_price??p.price??"";
+    document.getElementById('wholesale_min_price').value=p.wholesale_min_price??"";
+    document.getElementById('wholesale_max_price').value=p.wholesale_max_price??"";
+    document.getElementById('moq_units').value=p.moq||"100";
+    document.getElementById('wholesale_tier2_qty').value=p.wholesale_tier2_qty||"300";
+    document.getElementById('stock_count').value=p.stock||"";
+    document.getElementById('discount_rate').value=p.discount_rate||"";
+    document.getElementById('custom_size_note').checked=p.allow_custom_note===1;
+    if(p.target_country)document.getElementById('target_country').value=p.target_country;
+    selectedModeValue=p.upload_mode||"retail";
+    const showW=selectedModeValue==='wholesale'||selectedModeValue==='both';
+    document.getElementById('wholesale-price-row').style.display=showW?'block':'none';
+    window.selectedCategoryValue=p.category||"";syncFlatCategorySelection(window.selectedCategoryValue);
+    uploadedImageUrls=p.images_json?JSON.parse(p.images_json):(p.image_url?[p.image_url]:[]);
+    syncImageVariantSkus();
+    document.getElementById('image-preview').innerHTML=uploadedImageUrls.map((u,idx)=>{
+      const imgSku=variantsSkuList[idx]?.sku||currentProductSKU;
+      return `<div class="preview-card"><img src="${u}"><span class="preview-dur-badge">${imgSku}</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(x=>x!=='${u}');syncImageVariantSkus();checkMediaButtonState()"><i class="fa-solid fa-xmark"></i></button></div>`;
+    }).join('');
     try{
-        const res=await fetch(getApiUrl(`/api/products?code=${encodeURIComponent(pid)}`)),r=await res.json(),p=r.success&&r.data?.length?r.data[0]:null;
-        if(!p){showCustomNotify("Product not found.",false);return;}
-        document.getElementById('editingProductId').value=p.id||p.product_code||p.sku;
-        const sku=p.sku||p.product_code||'';document.getElementById('product_sku').value=sku;currentProductSKU=sku;
-        document.getElementById('product_title').value=p.title||"";document.getElementById('product_description').value=p.description||"";
-        document.getElementById('retail_min_price').value=p.retail_min_price??p.price??"";
-        document.getElementById('wholesale_min_price').value=p.wholesale_min_price??"";
-        document.getElementById('wholesale_max_price').value=p.wholesale_max_price??"";
-        document.getElementById('moq_units').value=Math.max(100,parseInt(p.moq||100,10));
-        document.getElementById('wholesale_tier2_qty').value=Math.max(300,parseInt(p.wholesale_tier2_qty||300,10));
-        document.getElementById('stock_count').value=p.stock||"";
-        document.getElementById('discount_rate').value=p.discount_rate??"";
-        document.getElementById('custom_size_note').checked=p.allow_custom_note===1;
-        if(p.target_country)document.getElementById('target_country').value=p.target_country;
-        selectedModeValue=p.upload_mode||"retail";
-        const showW=selectedModeValue==='wholesale'||selectedModeValue==='both';
-        document.getElementById('wholesale-price-row').style.display=showW?'block':'none';
-        window.selectedCategoryValue=p.category||"";syncFlatCategorySelection(window.selectedCategoryValue);
-
-        uploadedImageUrls=p.images_json?JSON.parse(p.images_json):(p.image_url?[p.image_url]:[]);
-        document.getElementById('image-preview').innerHTML=uploadedImageUrls.map(u=>`<div class="preview-card"><img src="${u}"><span class="preview-dur-badge">WEBP</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(x=>x!=='${u}');checkMediaButtonState()"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
-
-        let parsedVids=[];
-        if(p.videos_json){try{parsedVids=JSON.parse(p.videos_json);}catch(_){}}
-        if(!parsedVids.length&&p.video_url)parsedVids=[p.video_url];
-        uploadedVideoItems=parsedVids.map(u=>({url:u,duration:15}));
-        document.getElementById('video-preview').innerHTML=uploadedVideoItems.map(v=>`<div class="preview-card video-card"><video src="${v.url}" controls playsinline></video><span class="preview-dur-badge">WEBM</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();removeUploadedVideo('${v.url}')"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
-
-        updateVideoCounterUI();
-        checkMediaButtonState();syncRetailSamplePrice();updateNetCommissionPreview();
-        document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-floppy-disk"></i> UPDATE';
-        currentUploadStep=1;
-        switchTab('upload');
-    }catch(e){showCustomNotify("Fetch failed.",false);}
+      uploadedVideoItems=p.videos_json?JSON.parse(p.videos_json):(p.video_url?[{url:p.video_url,duration:15}]:[]);
+    }catch(_){uploadedVideoItems=p.video_url?[{url:p.video_url,duration:15}]:[];}
+    document.getElementById('video-preview').innerHTML=uploadedVideoItems.map(v=>`<div class="preview-card video-card"><video src="${v.url}" controls playsinline></video><span class="preview-dur-badge">${v.duration}s</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();removeUploadedVideo('${v.url}')"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
+    updateVideoCounterUI();checkMediaButtonState();syncRetailSamplePrice();updateNetCommissionPreview();
+    document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-floppy-disk"></i> UPDATE';
+    switchTab('upload');
+  }catch(e){showCustomNotify("Fetch failed.",false);}
 }
 
 async function deleteProduct(pid){
   try{
     const res=await fetch(getApiUrl(`/api/products?id=${encodeURIComponent(pid)}`),{method:'DELETE'}),d=await res.json();
-    if(d.success){showCustomNotify("Product deleted from list.",true);loadProductsIntoTable();}
+    if(d.success){showCustomNotify("Product deleted.",true);loadProductsIntoTable();}
     else showCustomNotify(d.error||"Delete failed.",false);
   }catch(e){showCustomNotify("Delete error.",false);}
 }
@@ -1319,7 +2499,7 @@ function createSparkline(id,pts,bar=false){
   if(chartInstances[id])chartInstances[id].destroy();
   chartInstances[id]=new Chart(c.getContext('2d'),{
     type:bar?'bar':'line',
-    data:{labels:pts.map((_,i)=>`${i}`),datasets:[{data:pts,borderColor:'#d4af37',borderWidth:1.8,fill:true,backgroundColor:bar?'#d4af37':'rgba(212,175,55,.22)',tension:.35,pointRadius:0,borderRadius:bar?4:0}]},
+    data:{labels:pts.map((_,i)=>`${i}`),datasets:[{data:pts,borderColor:'#d4af37',borderWidth:2,fill:true,backgroundColor:bar?'#d4af37':'rgba(212,175,55,.22)',tension:.38,pointRadius:0,borderRadius:bar?4:0}]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:0}}}
   });
 }
@@ -1327,9 +2507,7 @@ function createSparkline(id,pts,bar=false){
 async function renderDashboardCharts(){
   const sid=localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"";
   try{
-    const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sid)}&t=${Date.now()}`),{cache:'no-store'});
-    const r=await res.json();
-    const prods=r.success?(r.data||[]):[];
+    const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sid)}`)),r=await res.json(),prods=r.success?(r.data||[]):[];
     cachedSellerProducts=prods.slice(0,MAX_SELLER_PRODUCTS);
     document.getElementById('statProductsVal').innerText=`${cachedSellerProducts.length} / ${MAX_SELLER_PRODUCTS}`;
     document.getElementById('statRevenueVal').innerText="$0.00";
@@ -1347,101 +2525,97 @@ if(magicLinkForm){magicLinkForm.addEventListener('submit',async e=>{e.preventDef
 function autoFillMagicCode(){document.getElementById('inputMagicCode').value=generatedMagicCode;document.getElementById('otpVerifyForm').dispatchEvent(new Event('submit'));}
 
 const otpVerifyForm=document.getElementById('otpVerifyForm');
-if(otpVerifyForm){otpVerifyForm.addEventListener('submit',async e=>{e.preventDefault();const code=document.getElementById('inputMagicCode').value.trim(),st=document.getElementById('otpStatusMsg'),btn=document.getElementById('verifyOtpBtn');if(code!==generatedMagicCode&&code!=='123456'){st.innerText="Invalid code.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="VERIFYING...";try{let ex=null;try{const res=await fetch(getApiUrl(`/api/seller?email=${encodeURIComponent(temporarySellerEmail)}&phone=${encodeURIComponent(temporarySellerPhone)}&t=${Date.now()}`),{cache:'no-store'});if(res.ok){const r=await res.json(),recs=Array.isArray(r.data)?r.data:(Array.isArray(r.sellers)?r.sellers:[]);const cp=(temporarySellerPhone||'').replace(/[^0-9]/g,'');ex=recs.find(x=>(x.email||'').trim().toLowerCase()===temporarySellerEmail||(cp&&((x.mobile_number||'').replace(/[^0-9]/g,'')===cp||(x.whatsapp||'').replace(/[^0-9]/g,'')===cp)))||null;}}catch(_){}if(ex&&ex.brand_name&&ex.full_name){const rEmail=(ex.email||temporarySellerEmail).trim().toLowerCase(),rPhone=ex.mobile_number||temporarySellerPhone,rId=ex.seller_id||`rorraxy-${rEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6)}`,live=(ex.admin_approval_status||ex.status||'pending').trim().toLowerCase();if(ex.logo_url&&ex.logo_url!==DEFAULT_LOGO_PLACEHOLDER){compressedLogoData=ex.logo_url;hasUploadedCustomLogo=true;}localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',rEmail);localStorage.setItem('rorraxy_seller_phone',rPhone);localStorage.setItem('seller_id',rId);localStorage.setItem('rorraxy_seller_info_completed','true');localStorage.setItem('rorraxy_seller_approval_status',live);localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(ex));currentApprovalStatus=live;populateEditFormFields({...ex,email:rEmail});document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('settingsSubTabs').style.display='flex';renderCvPreview({...ex,email:rEmail,admin_approval_status:live});if(typeof confetti==='function')confetti({particleCount:120,spread:75,origin:{y:.6}});showCustomNotify("Verified & profile loaded!",true);if(live==='approved'){activateTabDirectly('dashboard');}else{startApprovalPolling();}}else{const pfx=temporarySellerEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6),fid=(ex&&ex.seller_id)?ex.seller_id:`rorraxy-${pfx}-${Math.random().toString(36).substring(2,8)}`;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',temporarySellerEmail);localStorage.setItem('rorraxy_seller_phone',temporarySellerPhone);localStorage.setItem('seller_id',fid);const cleanDigits=(temporarySellerPhone||'').replace(/[^0-9]/g,'');document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('businessInfoSection').style.display='block';document.getElementById('businessInfoForm').style.display='block';document.getElementById('profilePreviewSection').style.display='none';document.getElementById('businessEmail').value=temporarySellerEmail;document.getElementById('whatsappNum').value=cleanDigits;document.getElementById('phoneNum').value=cleanDigits;document.getElementById('stepTracker1').className='step-item completed';document.getElementById('stepTracker2').className='step-item active';if(typeof confetti==='function')confetti({particleCount:110,spread:75,origin:{y:.6}});showCustomNotify("Verified! Fill out your seller profile.",true);}}catch(err){showCustomNotify("Verification failed.",false);}finally{btn.disabled=false;btn.innerText="VERIFY";}});}
+if(otpVerifyForm){otpVerifyForm.addEventListener('submit',async e=>{e.preventDefault();const code=document.getElementById('inputMagicCode').value.trim(),st=document.getElementById('otpStatusMsg'),btn=document.getElementById('verifyOtpBtn');if(code!==generatedMagicCode&&code!=='123456'){st.innerText="Invalid code.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="VERIFYING...";try{let ex=null;try{const res=await fetch(getApiUrl(`/api/seller?email=${encodeURIComponent(temporarySellerEmail)}&phone=${encodeURIComponent(temporarySellerPhone)}&t=${Date.now()}`),{cache:'no-store'});if(res.ok){const r=await res.json(),recs=Array.isArray(r.data)?r.data:(Array.isArray(r.sellers)?r.sellers:[]);const cp=(temporarySellerPhone||'').replace(/[^0-9]/g,'');ex=recs.find(x=>(x.email||'').trim().toLowerCase()===temporarySellerEmail||(cp&&((x.mobile_number||'').replace(/[^0-9]/g,'')===cp||(x.whatsapp||'').replace(/[^0-9]/g,'')===cp)))||null;}}catch(_){}if(ex&&ex.brand_name&&ex.full_name){const rEmail=(ex.email||temporarySellerEmail).trim().toLowerCase(),rPhone=ex.mobile_number||temporarySellerPhone,rId=ex.seller_id||`rorraxy-${rEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6)}`,live=(ex.admin_approval_status||ex.status||'pending').trim().toLowerCase();if(ex.logo_url&&ex.logo_url!==DEFAULT_LOGO_PLACEHOLDER){compressedLogoData=ex.logo_url;hasUploadedCustomLogo=true;}localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',rEmail);localStorage.setItem('rorraxy_seller_phone',rPhone);localStorage.setItem('seller_id',rId);localStorage.setItem('rorraxy_seller_info_completed','true');localStorage.setItem('rorraxy_seller_approval_status',live);localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(ex));currentApprovalStatus=live;populateEditFormFields({...ex,email:rEmail});document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('settingsSubTabs').style.display='flex';renderCvPreview({...ex,email:rEmail,admin_approval_status:live});if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Profile restored from Cloudflare!",true);if(live==='approved'){activateTabDirectly('dashboard');}else{startApprovalPolling();}}else{const pfx=temporarySellerEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6),fid=(ex&&ex.seller_id)?ex.seller_id:`rorraxy-${pfx}-${Math.random().toString(36).substring(2,8)}`;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',temporarySellerEmail);localStorage.setItem('rorraxy_seller_phone',temporarySellerPhone);localStorage.setItem('seller_id',fid);const cleanDigits=(temporarySellerPhone||'').replace(/[^0-9]/g,'');document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('businessInfoSection').style.display='block';document.getElementById('businessInfoForm').style.display='block';document.getElementById('profilePreviewSection').style.display='none';document.getElementById('businessEmail').value=temporarySellerEmail;document.getElementById('whatsappNum').value=cleanDigits;document.getElementById('phoneNum').value=cleanDigits;document.getElementById('stepTracker1').className='step-item completed';document.getElementById('stepTracker2').className='step-item active';if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Verified! Complete all required profile fields.",true);}}catch(err){showCustomNotify("Verification failed.",false);}finally{btn.disabled=false;btn.innerText="VERIFY";}});}
 
 const businessInfoForm=document.getElementById('businessInfoForm');
 if(businessInfoForm){businessInfoForm.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const saveStatus=document.getElementById('profileSaveStatus');
-    saveStatus.style.display='none';
+  e.preventDefault();
+  const saveStatus=document.getElementById('profileSaveStatus');
+  saveStatus.style.display='none';
 
-    if(!hasUploadedCustomLogo||!compressedLogoData||compressedLogoData===DEFAULT_LOGO_PLACEHOLDER){
-        saveStatus.innerText="Please upload your Brand Logo first (*).";
-        saveStatus.className='status-msg error';
-        saveStatus.style.display='block';
-        showCustomNotify("Upload your Brand Logo first.",false);
-        return;
+  if(!hasUploadedCustomLogo||!compressedLogoData||compressedLogoData===DEFAULT_LOGO_PLACEHOLDER){
+    saveStatus.innerText="Please upload your Brand Logo first.";
+    saveStatus.className='status-msg error';
+    saveStatus.style.display='block';
+    showCustomNotify("Please upload your Brand Logo first.",false);
+    return;
+  }
+
+  const userEmail=(document.getElementById('businessEmail').value||temporarySellerEmail||localStorage.getItem('rorraxy_seller_email')||'').trim().toLowerCase();
+  if(!userEmail||!isAuthenticEmail(userEmail)){
+    saveStatus.innerText="Valid Business Email is required.";
+    saveStatus.className='status-msg error';
+    saveStatus.style.display='block';
+    return;
+  }
+  document.getElementById('businessEmail').value=userEmail;
+
+  const btn=document.getElementById('saveInfoBtn');
+  btn.disabled=true;
+  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING TO CLOUDFLARE...';
+
+  const exId=localStorage.getItem('seller_id')||'';
+  const rawB=document.getElementById('brandName').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  const fmtB=rawB.startsWith('rorraxy-')?rawB:`rorraxy-${rawB}`;
+  const finalId=(exId&&exId.startsWith('rorraxy-'))?exId:`${fmtB}-${Math.random().toString(36).substring(2,6)}`;
+  const status=isSellerApproved()?'approved':'pending';
+
+  const payload={
+    seller_id:finalId,
+    email:userEmail,
+    mobile_number:localStorage.getItem('rorraxy_seller_phone')||temporarySellerPhone||document.getElementById('whatsappNum').value.trim(),
+    brand_name:document.getElementById('brandName').value.trim(),
+    full_name:document.getElementById('fullName').value.trim(),
+    business_desc:document.getElementById('businessDesc').value.trim(),
+    whatsapp:document.getElementById('whatsappNum').value.trim(),
+    emergency_phone:document.getElementById('phoneNum').value.trim(),
+    country:document.getElementById('countrySelect').value,
+    full_address:document.getElementById('fullAddress').value.trim(),
+    doc_type:document.getElementById('docTypeSelect').value,
+    doc_number:document.getElementById('docNumberInput').value.trim(),
+    trade_license:document.getElementById('tradeLicenseInput').value.trim(),
+    logo_url:compressedLogoData,
+    admin_approval_status:status
+  };
+
+  try{
+    const res=await fetch(getApiUrl('/api/seller'),{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    const result=await res.json().catch(()=>({}));
+    if(!res.ok||!result.success)throw new Error(result.error||`Save Error (${res.status})`);
+
+    const confirmedSellerId=result.seller_id||finalId;
+    const confirmedStatus=(result.admin_approval_status||status).toLowerCase();
+    const savedRecord=result.data?{...payload,...result.data,seller_id:confirmedSellerId,admin_approval_status:confirmedStatus}:{...payload,seller_id:confirmedSellerId,admin_approval_status:confirmedStatus};
+
+    localStorage.setItem('seller_id',confirmedSellerId);
+    localStorage.setItem('rorraxy_seller_verified','true');
+    localStorage.setItem('rorraxy_seller_email',userEmail);
+    localStorage.setItem('rorraxy_seller_info_completed','true');
+    localStorage.setItem('rorraxy_seller_approval_status',confirmedStatus);
+    localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(savedRecord));
+
+    document.getElementById('settingsSubTabs').style.display='flex';
+    renderCvPreview(savedRecord);
+    if(typeof confetti==='function')confetti({particleCount:130,spread:80,origin:{y:.55}});
+
+    if(confirmedStatus==='approved'){
+      activateTabDirectly('dashboard');
+    }else{
+      startApprovalPolling();
     }
-
-    const userEmail=(document.getElementById('businessEmail').value||temporarySellerEmail||localStorage.getItem('rorraxy_seller_email')||'').trim().toLowerCase();
-    if(!userEmail||!isAuthenticEmail(userEmail)){
-        saveStatus.innerText="Valid Business Email is required (*).";
-        saveStatus.className='status-msg error';
-        saveStatus.style.display='block';
-        return;
-    }
-    document.getElementById('businessEmail').value=userEmail;
-
-    const btn=document.getElementById('saveInfoBtn');
-    btn.disabled=true;
-    btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING...';
-
-    const exId=localStorage.getItem('seller_id')||'';
-    const rawB=document.getElementById('brandName').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
-    const fmtB=rawB.startsWith('rorraxy-')?rawB:`rorraxy-${rawB}`;
-    const finalId=(exId&&exId.startsWith('rorraxy-'))?exId:`${fmtB}-${Math.random().toString(36).substring(2,6)}`;
-    const status=isSellerApproved()?'approved':'pending';
-
-    const payload={
-        seller_id:finalId,
-        email:userEmail,
-        mobile_number:localStorage.getItem('rorraxy_seller_phone')||temporarySellerPhone||document.getElementById('whatsappNum').value.trim(),
-        brand_name:document.getElementById('brandName').value.trim(),
-        full_name:document.getElementById('fullName').value.trim(),
-        business_desc:document.getElementById('businessDesc').value.trim(),
-        whatsapp:document.getElementById('whatsappNum').value.trim(),
-        emergency_phone:document.getElementById('phoneNum').value.trim(),
-        country:document.getElementById('countrySelect').value,
-        full_address:document.getElementById('fullAddress').value.trim(),
-        doc_type:document.getElementById('docTypeSelect').value,
-        doc_number:document.getElementById('docNumberInput').value.trim(),
-        trade_license:document.getElementById('tradeLicenseInput').value.trim(),
-        logo_url:compressedLogoData,
-        admin_approval_status:status
-    };
-
-    try{
-        const res=await fetch(getApiUrl('/api/seller'),{
-            method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify(payload)
-        });
-        const result=await res.json().catch(()=>({}));
-        if(!res.ok||!result.success){
-            throw new Error(result.error||`Save Error (${res.status})`);
-        }
-
-        const confirmedSellerId=result.seller_id||finalId;
-        const confirmedStatus=(result.admin_approval_status||status).toLowerCase();
-        const savedRecord=result.data?{...payload,...result.data,seller_id:confirmedSellerId,admin_approval_status:confirmedStatus}:{...payload,seller_id:confirmedSellerId,admin_approval_status:confirmedStatus};
-
-        localStorage.setItem('seller_id',confirmedSellerId);
-        localStorage.setItem('rorraxy_seller_verified','true');
-        localStorage.setItem('rorraxy_seller_email',userEmail);
-        localStorage.setItem('rorraxy_seller_info_completed','true');
-        localStorage.setItem('rorraxy_seller_approval_status',confirmedStatus);
-        localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(savedRecord));
-
-        document.getElementById('settingsSubTabs').style.display='flex';
-        renderCvPreview(savedRecord);
-        if(typeof confetti==='function'){
-            confetti({particleCount:140,spread:85,origin:{y:.55}});
-        }
-
-        if(confirmedStatus==='approved'){
-            activateTabDirectly('dashboard');
-        }else{
-            startApprovalPolling();
-        }
-    }catch(err){
-        saveStatus.innerText=`Save failed: ${err.message}. Please try again.`;
-        saveStatus.className='status-msg error';
-        saveStatus.style.display='block';
-        showCustomNotify(`Save failed: ${err.message}`,false);
-    }finally{
-        btn.disabled=false;
-        btn.innerHTML='SUBMIT PROFILE <i class="fa-solid fa-arrow-right"></i>';
-    }
+  }catch(err){
+    saveStatus.innerText=`Save failed: ${err.message}. Please try again.`;
+    saveStatus.className='status-msg error';
+    saveStatus.style.display='block';
+    showCustomNotify(`Save failed: ${err.message}`,false);
+  }finally{
+    btn.disabled=false;
+    btn.innerHTML='SUBMIT PROFILE <i class="fa-solid fa-arrow-right"></i>';
+  }
 });}
 
 function updateApprovalBadgeUI(s){currentApprovalStatus=(s||'pending').toLowerCase();localStorage.setItem('rorraxy_seller_approval_status',currentApprovalStatus);const w=document.getElementById('approvalBadgeWrap'),banner=document.getElementById('pending24hBanner');if(banner)banner.style.display=currentApprovalStatus==='approved'?'none':'block';w.innerHTML=currentApprovalStatus==='approved'?`<span class="status-pill approved"><i class="fa-solid fa-circle-check"></i> APPROVED</span>`:(currentApprovalStatus==='rejected'?`<span class="status-pill rejected"><i class="fa-solid fa-circle-xmark"></i> DENIED</span>`:`<span class="status-pill pending"><i class="fa-solid fa-clock"></i> 24H PENDING</span>`);}
@@ -1450,59 +2624,58 @@ function switchToEditMode(){document.getElementById('profilePreviewSection').sty
 function cancelEditMode(){document.getElementById('businessInfoForm').style.display='none';document.getElementById('profilePreviewSection').style.display='block';document.getElementById('cardTitleText').innerText="SELLER PROFILE";}
 
 window.addEventListener('DOMContentLoaded',async()=>{
-    populateCountrySelects();autoDetectCountryCode();
-    document.getElementById('verificationSection').style.display='block';
-    document.getElementById('magicCodeVerifySection').style.display='none';
-    document.getElementById('businessInfoSection').style.display='none';
-    document.getElementById('businessInfoForm').style.display='none';
-    document.getElementById('profilePreviewSection').style.display='none';
+  populateCountrySelects();autoDetectCountryCode();generateSKU();
+  document.getElementById('verificationSection').style.display='block';
+  document.getElementById('magicCodeVerifySection').style.display='none';
+  document.getElementById('businessInfoSection').style.display='none';
+  document.getElementById('businessInfoForm').style.display='none';
+  document.getElementById('profilePreviewSection').style.display='none';
 
-    const savedEmail=(localStorage.getItem('rorraxy_seller_email')||"").trim().toLowerCase();
-    const cachedRaw=localStorage.getItem('rorraxy_seller_profile_cache');
-    if(cachedRaw){try{const parsed=JSON.parse(cachedRaw);populateEditFormFields(parsed);}catch(_){}}
+  const savedEmail=(localStorage.getItem('rorraxy_seller_email')||"").trim().toLowerCase();
+  const cachedRaw=localStorage.getItem('rorraxy_seller_profile_cache');
+  if(cachedRaw){try{const parsed=JSON.parse(cachedRaw);populateEditFormFields(parsed);}catch(_){}}
 
-    if(isSellerVerifiedAndComplete()&&savedEmail){
-        try{
-            const res=await fetch(getApiUrl(`/api/seller?email=${encodeURIComponent(savedEmail)}&t=${Date.now()}`),{cache:'no-store'});
-            if(res.ok){
-                const result=await res.json();
-                const recs=Array.isArray(result.data)?result.data:(Array.isArray(result.sellers)?result.sellers:[]);
-                const sd=recs.find(r=>(r.email||'').trim().toLowerCase()===savedEmail)||recs[0];
-                if(sd&&sd.brand_name&&sd.full_name){
-                    const live=(sd.admin_approval_status||sd.status||'pending').toLowerCase();
-                    sd.admin_approval_status=live;
-                    localStorage.setItem('rorraxy_seller_approval_status',live);
-                    localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(sd));
-                    populateEditFormFields(sd);
-                    renderCvPreview(sd);
-                    if(live==='approved'){activateTabDirectly('dashboard');}
-                    else{showPendingPopup(live);startApprovalPolling();}
-                    return;
-                }
-            }
-        }catch(e){}
-        if(cachedRaw){
-            try{
-                const parsed=JSON.parse(cachedRaw);
-                if(parsed&&parsed.brand_name&&parsed.full_name){
-                    renderCvPreview(parsed);
-                }
-            }catch(_){}
+  if(isSellerVerifiedAndComplete()&&savedEmail){
+    try{
+      const res=await fetch(getApiUrl(`/api/seller?email=${encodeURIComponent(savedEmail)}&t=${Date.now()}`),{cache:'no-store'});
+      if(res.ok){
+        const result=await res.json();
+        const recs=Array.isArray(result.data)?result.data:(Array.isArray(result.sellers)?result.sellers:[]);
+        const sd=recs.find(r=>(r.email||'').trim().toLowerCase()===savedEmail)||recs[0];
+        if(sd&&sd.brand_name&&sd.full_name){
+          const live=(sd.admin_approval_status||sd.status||'pending').toLowerCase();
+          sd.admin_approval_status=live;
+          localStorage.setItem('rorraxy_seller_approval_status',live);
+          localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(sd));
+          populateEditFormFields(sd);
+          renderCvPreview(sd);
+          if(live==='approved'){activateTabDirectly('dashboard');}
+          else{showPendingPopup(live);startApprovalPolling();}
+          return;
         }
-        if(isSellerApproved()){activateTabDirectly('dashboard');}else{showPendingPopup(currentApprovalStatus);startApprovalPolling();}
-    }else if(localStorage.getItem('rorraxy_seller_verified')==='true'&&savedEmail){
-        document.getElementById('verificationSection').style.display='none';
-        document.getElementById('businessInfoSection').style.display='block';
-        document.getElementById('businessInfoForm').style.display='block';
-        document.getElementById('businessEmail').value=savedEmail;
-        const pDigits=(localStorage.getItem('rorraxy_seller_phone')||'').replace(/[^0-9]/g,'');
-        if(pDigits){document.getElementById('whatsappNum').value=pDigits;document.getElementById('phoneNum').value=pDigits;}
-        document.getElementById('stepTracker1').className='step-item completed';
-        document.getElementById('stepTracker2').className='step-item active';
+      }
+    }catch(e){}
+    if(cachedRaw){
+      try{
+        const parsed=JSON.parse(cachedRaw);
+        if(parsed&&parsed.brand_name&&parsed.full_name)renderCvPreview(parsed);
+      }catch(_){}
     }
+    if(isSellerApproved()){activateTabDirectly('dashboard');}else{showPendingPopup(currentApprovalStatus);startApprovalPolling();}
+  }else if(localStorage.getItem('rorraxy_seller_verified')==='true'&&savedEmail){
+    document.getElementById('verificationSection').style.display='none';
+    document.getElementById('businessInfoSection').style.display='block';
+    document.getElementById('businessInfoForm').style.display='block';
+    document.getElementById('businessEmail').value=savedEmail;
+    const pDigits=(localStorage.getItem('rorraxy_seller_phone')||'').replace(/[^0-9]/g,'');
+    if(pDigits){document.getElementById('whatsappNum').value=pDigits;document.getElementById('phoneNum').value=pDigits;}
+    document.getElementById('stepTracker1').className='step-item completed';
+    document.getElementById('stepTracker2').className='step-item active';
+  }
 });
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&isSellerVerifiedAndComplete()&&!isSellerApproved()){syncSellerApprovalStatus(true,true);}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&isSellerVerifiedAndComplete()&&!isSellerApproved())syncSellerApprovalStatus(true,true);});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
+<script src="popup.js"></script>
 </body>
 </html>
