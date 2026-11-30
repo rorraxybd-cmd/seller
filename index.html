@@ -33,9 +33,9 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .dashboard-header h1{font-size:1.18rem;letter-spacing:1.2px}
 .sub-nav-pills{display:flex;gap:8px;width:100%;background:var(--card);padding:6px;border-radius:14px;border:1px solid var(--border);margin-bottom:12px}
 .sub-pill-btn{flex:1;padding:9px 10px;border-radius:10px;background:transparent;border:none;color:var(--gray);font-family:var(--font);font-size:.7rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
-.sub-pill-btn.active{background:var(--pink-grad);color:#fff}
-.pill-badge{background:#000;color:#fff;font-size:.58rem;font-weight:800;padding:2px 6px;border-radius:99px}
-.info-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px 14px;margin-bottom:12px;width:100%;text-align:left}
+.info-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px 14px;margin-bottom:12px;width:100%;text-align:left;position:relative}
+.info-card-shimmer{border:1px solid rgba(212,175,55,.28);box-shadow:0 0 24px rgba(212,175,55,.06)}
+.info-card-shimmer::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;background:var(--shimmer);background-size:220% auto;animation:goldShimmer 4s ease-in-out infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .info-card-title{font-size:.8rem;font-weight:800;background:var(--shimmer);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 4s infinite;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)}
 .mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
 .mode-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:all .2s;text-align:center}
@@ -75,11 +75,19 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
 .form-group{display:flex;flex-direction:column;gap:5px}
 .form-group.full-width{grid-column:span 2}
-.form-group label{font-size:.65rem;font-weight:700;background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:4px}
-.req-star{color:var(--pink);font-weight:900}
-.form-control,.form-select,textarea.form-control,.clean-input{width:100%;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:11px 12px;color:var(--white);font-size:.8rem;outline:none;font-family:var(--font);text-transform:none;transition:border-color .2s,background .2s}
-.form-control:focus,.form-select:focus,.clean-input:focus{border-color:var(--gold-solid);background:#0c0c12}
+.form-group label{font-size:.66rem;font-weight:700;color:#e5e7eb;display:flex;align-items:center;gap:4px;letter-spacing:.3px}
+.req-star{color:#ff2a85;font-weight:900;font-size:.82rem;line-height:1}
+.form-control,.form-select,textarea.form-control,.clean-input{width:100%;background:#0c0c13!important;border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:11px 13px;color:#ffffff!important;font-size:.82rem;outline:none;font-family:var(--font);text-transform:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.form-control:focus,.form-select:focus,.clean-input:focus{border-color:rgba(212,175,55,.55);box-shadow:0 0 0 2px rgba(212,175,55,.12);background:#101019!important}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #0c0c13 inset!important;-webkit-text-fill-color:#ffffff!important;caret-color:#ffffff!important;transition:background-color 5000s ease-in-out 0s}
 .form-select option{background:#07070b;color:#fff}
+.logo-upload-hero{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.025);border:1px dashed rgba(212,175,55,.35);border-radius:14px;padding:12px 14px;margin-bottom:14px;cursor:pointer;transition:all .2s}
+.logo-upload-hero:hover{border-color:var(--pink);background:rgba(255,42,133,.06)}
+.logo-avatar-ring{position:relative;width:62px;height:62px;border-radius:50%;border:2px solid var(--gold-solid);flex-shrink:0;overflow:visible}
+.logo-avatar-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.logo-cam-badge{position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;border-radius:50%;background:var(--pink-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;border:2px solid #07070b}
 .clean-phone-group{display:flex;align-items:center;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:11px;overflow:hidden;transition:border-color .2s}
 .clean-phone-group:focus-within{border-color:var(--gold-solid)}
 .country-code-select{background:transparent;color:var(--gold-solid);border:none;padding:11px 8px 11px 11px;font-size:.8rem;font-weight:700;outline:none;cursor:pointer;max-width:118px}
@@ -130,12 +138,20 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .nav-item.active span{background:none!important;-webkit-background-clip:initial!important;-webkit-text-fill-color:var(--pink)!important;color:var(--pink)!important;animation:none!important}
 .nav-notif-dot{position:absolute;top:0;right:24%;min-width:15px;height:15px;padding:0 4px;border-radius:99px;background:var(--pink);color:#fff;font-size:.52rem;font-weight:800;display:none;align-items:center;justify-content:center;animation:pulseDot 1.8s infinite}
 
-#customNotifyModal,#pendingPopupModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99999;justify-content:center;align-items:center;padding:14px}
-.notify-card,.pending-popup-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 16px;width:100%;max-width:360px;text-align:center}
-.pending-popup-icon{width:54px;height:54px;border-radius:50%;background:rgba(255,193,7,.12);color:#ffc107;font-size:1.6rem;display:flex;align-items:center;justify-content:center;margin:0 auto 10px auto}
-.pending-popup-title{font-size:1rem;font-weight:800;margin-bottom:5px}
-.pending-popup-badge{display:inline-block;background:rgba(255,193,7,.14);color:#ffc107;padding:4px 11px;border-radius:20px;font-size:.62rem;font-weight:800;margin-bottom:8px}
-.pending-popup-desc{font-size:.74rem;color:var(--gray);text-transform:none;line-height:1.45;margin-bottom:14px}
+/* SLIM NON-BLOCKING TOAST (NO OK BUTTON POPUP) */
+.slim-toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(12,12,18,.96);border:1px solid rgba(212,175,55,.45);color:#fff;padding:10px 18px;border-radius:99px;font-size:.74rem;font-weight:700;text-transform:none;z-index:99999;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:all .25s ease;max-width:92vw;box-shadow:0 10px 28px rgba(0,0,0,.85)}
+.slim-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* PROFESSIONAL FULL-WIDTH 24H VERIFICATION CARD */
+.verification-24h-banner{width:100%;background:linear-gradient(145deg,rgba(212,175,55,.09) 0%,rgba(10,10,16,.98) 60%,rgba(255,42,133,.08) 100%);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:24px 18px;margin-bottom:14px;text-align:center}
+.v24-icon-ring{width:68px;height:68px;border-radius:50%;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);color:var(--gold-solid);font-size:1.8rem;display:flex;align-items:center;justify-content:center;margin:0 auto 12px auto}
+.v24-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,193,7,.14);border:1px solid rgba(255,193,7,.35);color:#ffc107;padding:5px 14px;border-radius:99px;font-size:.66rem;font-weight:800;letter-spacing:.6px;margin-bottom:10px}
+.v24-title{font-size:1.15rem;font-weight:800;margin-bottom:8px;letter-spacing:.5px}
+.v24-text{font-size:.78rem;color:#d1d5db;text-transform:none;line-height:1.6;max-width:540px;margin:0 auto 16px auto}
+.v24-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:540px;margin:0 auto 16px auto;text-align:center}
+.v24-step{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:10px 6px;font-size:.62rem;font-weight:700;color:#e5e7eb}
+.v24-step i{display:block;font-size:1rem;color:var(--gold-solid);margin-bottom:4px}
+@media(max-width:520px){.v24-steps{grid-template-columns:1fr}.v24-title{font-size:1rem}}
 .borderless-verify-wrap{width:100%;max-width:430px;margin:0 auto;padding:6px 4px;text-align:left}
 .verify-center-header{text-align:center;margin-bottom:16px}
 .verify-center-header h2{font-size:1rem;font-weight:800;margin-bottom:4px}
@@ -213,9 +229,21 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 </form>
 </div>
 
-<div class="info-card" id="businessInfoSection" style="display:none">
-<div class="info-card-title"><span><i class="fa-solid fa-id-card"></i> <span id="cardTitleText">SELLER PROFILE</span></span></div>
+<div class="info-card info-card-shimmer" id="businessInfoSection" style="display:none">
+<div class="info-card-title"><span><i class="fa-solid fa-id-card"></i> <span id="cardTitleText">SELLER PROFILE &amp; BUSINESS DETAILS</span></span></div>
 <div id="profilePreviewSection" style="display:none">
+<div id="pending24hBanner" class="verification-24h-banner" style="display:none">
+<div class="v24-icon-ring"><i class="fa-solid fa-shield-halved"></i></div>
+<div class="v24-pill"><i class="fa-solid fa-clock"></i> 24-HOUR ACCOUNT VERIFICATION</div>
+<h2 class="v24-title gold-title">PROFILE SUBMITTED FOR REVIEW</h2>
+<p class="v24-text">Thank you! All your business details and documents are securely stored in Cloudflare. Our compliance team will verify your account within <strong>24 hours</strong>. As soon as an admin approves your profile, your Seller Dashboard will unlock automatically.</p>
+<div class="v24-steps">
+<div class="v24-step"><i class="fa-solid fa-circle-check" style="color:#4ade80"></i>1. DATA SAVED</div>
+<div class="v24-step"><i class="fa-solid fa-hourglass-half"></i>2. ADMIN REVIEW (UP TO 24H)</div>
+<div class="v24-step"><i class="fa-solid fa-unlock-keyhole" style="color:var(--pink)"></i>3. AUTO-UNLOCK</div>
+</div>
+<button type="button" onclick="syncSellerApprovalStatus(true,true)" class="btn-gold" style="padding:10px 22px"><i class="fa-solid fa-arrows-rotate"></i> CHECK APPROVAL STATUS</button>
+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px">
 <div style="display:flex;align-items:center;gap:10px">
@@ -241,25 +269,44 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 </div>
 </div>
 <form id="businessInfoForm">
-<div style="display:flex;align-items:center;gap:10px;padding-bottom:8px;margin-bottom:10px">
-<img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/mr%20masudar%20logo%20(3).png" alt="Logo" id="avatarPreview" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
-<div>
-<label for="profilePhotoInput" class="btn-gold" style="padding:6px 12px;font-size:.62rem;cursor:pointer"><i class="fa-solid fa-upload"></i> UPLOAD LOGO</label>
+<label for="profilePhotoInput" class="logo-upload-hero">
+<div class="logo-avatar-ring">
+<img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/mr%20masudar%20logo%20(3).png" alt="Logo" id="avatarPreview">
+<span class="logo-cam-badge"><i class="fa-solid fa-camera"></i></span>
+</div>
+<div style="flex:1">
+<div style="font-size:.74rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:4px">UPLOAD BRAND LOGO <span class="req-star">*</span></div>
+<div style="font-size:.64rem;color:var(--gray);text-transform:none;margin-top:2px" id="logoUploadHint">Tap camera or + to upload your store logo (Required)</div>
+</div>
+<div class="btn-gold" style="padding:7px 12px;font-size:.64rem"><i class="fa-solid fa-plus"></i> UPLOAD</div>
 <input type="file" id="profilePhotoInput" style="display:none" accept="image/*" onchange="uploadLogoToR2(event)">
-</div>
-</div>
+</label>
 <div class="form-grid">
-<div class="form-group"><label>BRAND NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="brandName" placeholder="storename" required></div>
-<div class="form-group"><label>BUSINESS EMAIL<span class="req-star">*</span></label><input type="email" class="form-control" id="businessEmail" readonly style="color:var(--gold-solid)"></div>
-<div class="form-group"><label>FULL NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="fullName" placeholder="Owner Name" required></div>
-<div class="form-group"><label>WHATSAPP<span class="req-star">*</span></label><input type="tel" class="form-control" id="whatsappNum" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
-<div class="form-group full-width"><label>BUSINESS DESCRIPTION<span class="req-star">*</span></label><textarea class="form-control" id="businessDesc" rows="2" maxlength="200" placeholder="Store description..." required></textarea></div>
-<div class="form-group"><label>EMERGENCY PHONE<span class="req-star">*</span></label><input type="tel" class="form-control" id="phoneNum" placeholder="01800000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
-<div class="form-group"><label>COUNTRY<span class="req-star">*</span></label><select class="form-select" id="countrySelect" required></select></div>
-<div class="form-group full-width"><label>ADDRESS<span class="req-star">*</span></label><input type="text" class="form-control" id="fullAddress" placeholder="City, Postal Code" required></div>
-<div class="form-group"><label>VERIFICATION DOC<span class="req-star">*</span></label><select class="form-select" id="docTypeSelect" required><option value="NID">National ID (NID)</option><option value="BirthCert">Birth Certificate</option></select></div>
-<div class="form-group"><label>DOCUMENT NUMBER<span class="req-star">*</span></label><input type="text" class="form-control" id="docNumberInput" placeholder="ID Number" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
-<div class="form-group full-width"><label>TRADE LICENSE<span class="req-star">*</span></label><input type="text" class="form-control" id="tradeLicenseInput" placeholder="License Number or N/A" required></div>
+<form id="businessInfoForm" style="display:none">
+<label for="profilePhotoInput" class="logo-upload-hero">
+<div class="logo-avatar-ring">
+<img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/mr%20masudar%20logo%20(3).png" alt="Logo" id="avatarPreview">
+<span class="logo-cam-badge"><i class="fa-solid fa-camera"></i></span>
+</div>
+<div style="flex:1">
+<div class="shimmer-text" style="font-size:.76rem;font-weight:800;display:flex;align-items:center;gap:4px">STORE LOGO <span class="req-star">*</span></div>
+<div style="font-size:.64rem;color:var(--gray);text-transform:none;margin-top:2px" id="logoUploadHint">Tap camera or + to upload store logo (Required)</div>
+</div>
+<div class="btn-gold" style="padding:7px 12px;font-size:.64rem"><i class="fa-solid fa-plus"></i> UPLOAD</div>
+<input type="file" id="profilePhotoInput" style="display:none" accept="image/*" onchange="uploadLogoToR2(event)">
+</label>
+<div class="form-grid">
+<div class="form-group"><label class="shimmer-text">BRAND / STORE TITLE<span class="req-star">*</span></label><input type="text" class="form-control" id="brandName" placeholder="Your Store / Brand Title" required></div>
+<div class="form-group"><label class="shimmer-text">BUSINESS EMAIL<span class="req-star">*</span></label><input type="email" class="form-control" id="businessEmail" placeholder="verified@email.com" required style="color:var(--gold-solid)!important"></div>
+<div class="form-group"><label class="shimmer-text">FULL OWNER NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="fullName" placeholder="Full Legal Name" required></div>
+<div class="form-group"><label class="shimmer-text">WHATSAPP NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="whatsappNum" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
+<div class="form-group full-width"><label class="shimmer-text">BUSINESS DESCRIPTION<span class="req-star">*</span></label><textarea class="form-control" id="businessDesc" rows="3" maxlength="250" placeholder="Write complete details about your products, craft, and store..." required></textarea></div>
+<div class="form-group"><label class="shimmer-text">EMERGENCY PHONE<span class="req-star">*</span></label><input type="tel" class="form-control" id="phoneNum" placeholder="01800000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
+<div class="form-group"><label class="shimmer-text">COUNTRY<span class="req-star">*</span></label><select class="form-select" id="countrySelect" required></select></div>
+<div class="form-group full-width"><label class="shimmer-text">FULL SHOP / PICKUP ADDRESS<span class="req-star">*</span></label><input type="text" class="form-control" id="fullAddress" placeholder="House, Road, Area, City, Postal Code" required></div>
+<div class="form-group"><label class="shimmer-text">VERIFICATION DOCUMENT<span class="req-star">*</span></label><select class="form-select" id="docTypeSelect" required><option value="NID">National ID (NID)</option><option value="BirthCert">Birth Certificate</option><option value="Passport">Passport</option></select></div>
+<div class="form-group"><label class="shimmer-text">DOCUMENT NUMBER<span class="req-star">*</span></label><input type="text" class="form-control" id="docNumberInput" placeholder="Enter NID / ID Number" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
+<div class="form-group full-width"><label class="shimmer-text">TRADE LICENSE NUMBER<span class="req-star">*</span></label><input type="text" class="form-control" id="tradeLicenseInput" placeholder="Enter Trade License Number (or N/A)" required></div>
 </div>
 <div id="profileSaveStatus" class="status-msg"></div>
 <button type="submit" id="saveInfoBtn" class="btn-gold" style="width:100%;margin-top:8px">SUBMIT PROFILE <i class="fa-solid fa-arrow-right"></i></button>
@@ -520,26 +567,8 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 </div>
 </div>
 
-<div id="pendingPopupModal">
-<div class="pending-popup-card">
-<div class="pending-popup-icon" id="pendingModalIcon"><i class="fa-solid fa-hourglass-half"></i></div>
-<div class="pending-popup-badge" id="pendingModalBadge">24H VERIFICATION</div>
-<h2 class="pending-popup-title gold-title" id="pendingModalTitle">PENDING APPROVAL</h2>
-<p class="pending-popup-desc" id="pendingModalDesc">Your profile is saved in Cloudflare and under review. Please allow up to 24 hours for admin approval (auto-unlocks immediately once approved).</p>
-<div style="display:flex;gap:8px;width:100%">
-<button type="button" onclick="syncSellerApprovalStatus(true,true)" class="btn-secondary" style="flex:1;justify-content:center"><i class="fa-solid fa-arrows-rotate"></i> CHECK</button>
-<button type="button" onclick="closePendingPopup()" class="btn-gold" style="flex:1">OK</button>
-</div>
-</div>
-</div>
-
-<div id="customNotifyModal">
-<div class="notify-card">
-<div id="notifyModalIcon" style="font-size:1.7rem;color:var(--gold-solid);margin-bottom:6px"><i class="fa-solid fa-circle-check"></i></div>
-<div id="notifyModalText" style="font-size:.76rem;font-weight:700;color:#fff;margin-bottom:12px;text-transform:none">DONE</div>
-<button type="button" onclick="closeCustomNotify()" class="btn-gold" style="width:100%">OK</button>
-</div>
-</div>
+<!-- NON-BLOCKING SLIM TOAST (AUTO-HIDES, NO OK BUTTON) -->
+<div id="slimToast" class="slim-toast"></div>
 
 <!-- 5-ITEM CLEAN BOTTOM NAVIGATION -->
 <nav class="seller-bottom-nav">
@@ -560,7 +589,9 @@ let cachedSellerProducts=[],currentProductPage=1,customBoxPollTimer=null,lastPen
 const chartInstances={};
 let currentUploadStep=1,selectedModeValue="retail",uploadedImageUrls=[],uploadedVideoUrl="",currentProductSKU="",generatedMagicCode='',temporarySellerEmail='',temporarySellerPhone='';
 window.selectedCategoryValue="";
-let compressedLogoData="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/mr%20masudar%20logo%20(3).png";
+const DEFAULT_LOGO_PLACEHOLDER="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/mr%20masudar%20logo%20(3).png";
+let compressedLogoData=DEFAULT_LOGO_PLACEHOLDER;
+let hasUploadedCustomLogo=false;
 let currentApprovalStatus=(localStorage.getItem('rorraxy_seller_approval_status')||'pending').toLowerCase();
 let autoDetectedCountryData={code:'bd',dialCode:'+880',name:'Bangladesh',flag:'🇧🇩'};
 
@@ -570,10 +601,24 @@ function getApiUrl(path){
     return `${origin}${path}`;
 }
 
-function showCustomNotify(msg,ok=true){const m=document.getElementById('customNotifyModal');document.getElementById('notifyModalText').innerText=msg;document.getElementById('notifyModalIcon').innerHTML=ok?'<i class="fa-solid fa-circle-check"></i>':'<i class="fa-solid fa-circle-exclamation" style="color:#ff2a85"></i>';m.style.display='flex';}
-function closeCustomNotify(){document.getElementById('customNotifyModal').style.display='none';}
-function showPendingPopup(status='pending'){const m=document.getElementById('pendingPopupModal'),ic=document.getElementById('pendingModalIcon'),bg=document.getElementById('pendingModalBadge'),ti=document.getElementById('pendingModalTitle'),de=document.getElementById('pendingModalDesc');if(status==='rejected'){ic.innerHTML='<i class="fa-solid fa-circle-xmark"></i>';ic.style.color='#ff4d4d';bg.innerText='APPLICATION DENIED';bg.style.color='#ff4d4d';ti.innerText='VERIFICATION DENIED';de.innerText='Application declined. Update valid documents and resubmit.';}else{ic.innerHTML='<i class="fa-solid fa-hourglass-half"></i>';ic.style.color='#ffc107';bg.innerText='24H REVIEW';bg.style.color='#ffc107';ti.innerText='PENDING APPROVAL';de.innerText='Your profile is saved in Cloudflare and under verification. Please wait up to 24 hours for admin approval (auto-unlocks immediately once approved).';}m.style.display='flex';}
-function closePendingPopup(){document.getElementById('pendingPopupModal').style.display='none';}
+function showCustomNotify(msg,ok=true){
+    const t=document.getElementById('slimToast');
+    if(!t)return;
+    t.style.borderColor=ok?'rgba(74,222,128,.55)':'rgba(255,42,133,.65)';
+    t.innerHTML=`<i class="fa-solid ${ok?'fa-circle-check':'fa-circle-exclamation'}" style="color:${ok?'#4ade80':'#ff2a85'}"></i><span>${msg}</span>`;
+    t.classList.add('show');
+    clearTimeout(window._slimToastTimer);
+    window._slimToastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function closeCustomNotify(){const t=document.getElementById('slimToast');if(t)t.classList.remove('show');}
+function showPendingPopup(status='pending'){
+    const banner=document.getElementById('pending24hBanner');
+    if(banner)banner.style.display='block';
+    if(status==='rejected'){
+        showCustomNotify('Application declined. Update valid documents and resubmit.',false);
+    }
+}
+function closePendingPopup(){}
 const isAuthenticEmail=e=>{const b=['tempmail','10minutemail','throwaway','mailinator','yopmail','disposable'],p=e.split('@');return p.length===2&&!b.some(x=>p[1].includes(x));};
 const isSellerVerifiedAndComplete=()=>localStorage.getItem('rorraxy_seller_verified')==='true'&&localStorage.getItem('rorraxy_seller_info_completed')==='true';
 const isSellerApproved=()=>((localStorage.getItem('rorraxy_seller_approval_status')||currentApprovalStatus)||'pending').toLowerCase()==='approved';
@@ -606,13 +651,17 @@ function switchCustomBoxSubTab(sub){document.getElementById('cbox-btn-requests')
 
 function populateEditFormFields(d){
     if(!d)return;
-    if(d.logo_url){compressedLogoData=d.logo_url;document.getElementById('avatarPreview').src=d.logo_url;}
+    if(d.logo_url&&d.logo_url!==DEFAULT_LOGO_PLACEHOLDER){compressedLogoData=d.logo_url;hasUploadedCustomLogo=true;document.getElementById('avatarPreview').src=d.logo_url;const h=document.getElementById('logoUploadHint');if(h)h.innerText='Store logo uploaded';}
     if(d.brand_name)document.getElementById('brandName').value=d.brand_name;
-    if(d.email)document.getElementById('businessEmail').value=d.email;
+    const resolvedEmail=(d.email||temporarySellerEmail||localStorage.getItem('rorraxy_seller_email')||'').trim().toLowerCase();
+    if(resolvedEmail)document.getElementById('businessEmail').value=resolvedEmail;
     if(d.full_name)document.getElementById('fullName').value=d.full_name;
-    if(d.whatsapp)document.getElementById('whatsappNum').value=d.whatsapp;
+    const rawVerifiedPhone=(temporarySellerPhone||localStorage.getItem('rorraxy_seller_phone')||'').replace(/[^0-9]/g,'');
+    const resolvedWa=(d.whatsapp||rawVerifiedPhone||'').replace(/[^0-9]/g,'');
+    if(resolvedWa)document.getElementById('whatsappNum').value=resolvedWa;
     if(d.business_desc)document.getElementById('businessDesc').value=d.business_desc;
-    if(d.emergency_phone)document.getElementById('phoneNum').value=d.emergency_phone;
+    const resolvedEmerg=(d.emergency_phone||d.mobile_number||rawVerifiedPhone||'').replace(/[^0-9]/g,'');
+    if(resolvedEmerg)document.getElementById('phoneNum').value=resolvedEmerg;
     if(d.country)document.getElementById('countrySelect').value=d.country;
     if(d.full_address)document.getElementById('fullAddress').value=d.full_address;
     if(d.doc_type)document.getElementById('docTypeSelect').value=d.doc_type;
@@ -621,7 +670,7 @@ function populateEditFormFields(d){
 }
 
 async function syncSellerApprovalStatus(autoRedirect=false,showFeedback=false){
-    const savedEmail=(localStorage.getItem('rorraxy_seller_email')||'').trim().toLowerCase(),savedSellerId=(localStorage.getItem('seller_id')||'').trim();
+    const savedEmail=(localStorage.getItem('rorraxy_seller_email')||temporarySellerEmail||'').trim().toLowerCase(),savedSellerId=(localStorage.getItem('seller_id')||'').trim();
     if(!savedEmail&&!savedSellerId)return currentApprovalStatus;
     try{
         const q=savedEmail?`email=${encodeURIComponent(savedEmail)}`:`seller_id=${encodeURIComponent(savedSellerId)}`;
@@ -645,15 +694,17 @@ async function syncSellerApprovalStatus(autoRedirect=false,showFeedback=false){
             currentApprovalStatus=liveStatus;
             document.getElementById('settingsSubTabs').style.display='flex';
             if(document.getElementById('profilePreviewSection').style.display!=='none')updateApprovalBadgeUI(liveStatus);
+            const banner=document.getElementById('pending24hBanner');
+            if(banner)banner.style.display=liveStatus==='approved'?'none':'block';
             if(liveStatus==='approved'){
-                closePendingPopup();stopApprovalPolling();startCustomBoxAutoSync();
+                stopApprovalPolling();startCustomBoxAutoSync();
                 if(autoRedirect){
                     if(showFeedback)showCustomNotify("Account APPROVED by Admin!",true);
                     if(typeof confetti==='function')confetti({particleCount:120,spread:75,origin:{y:.6}});
                     activateTabDirectly('dashboard');
                 }
             }else if(showFeedback){
-                showPendingPopup(liveStatus);
+                showCustomNotify("Still under 24h admin verification.",true);
             }
             return liveStatus;
         }
@@ -778,7 +829,7 @@ function selectUploadMode(mode,el){document.querySelectorAll('.mode-box').forEac
 function generateSKU(){const b=(localStorage.getItem('seller_id')||'ROR').replace(/[^a-z0-9]/gi,'').substring(0,3).toUpperCase()||'ROR',sku=`${b}-${Math.random().toString(36).substring(2,6).toUpperCase()}${Date.now().toString(36).substring(5).toUpperCase()}`,el=document.getElementById('product_sku');if(el)el.value=sku;currentProductSKU=sku;}
 const buildR2Folder=()=>`products/${localStorage.getItem('seller_id')||'unknown'}/${(currentProductSKU||'misc').replace(/[^A-Z0-9\-_]/gi,'')}`;
 function compressImageToWebP(file,maxW=1000,maxH=1000,q=.8){return new Promise(res=>{const r=new FileReader();r.readAsDataURL(file);r.onload=e=>{const img=new Image();img.src=e.target.result;img.onload=()=>{let w=img.width,h=img.height;if(w>h&&w>maxW){h=Math.round(h*maxW/w);w=maxW;}else if(h>=w&&h>maxH){w=Math.round(w*maxH/h);h=maxH;}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>res(b||file),'image/webp',q);};img.onerror=()=>res(file);};r.onerror=()=>res(file);});}
-async function uploadLogoToR2(ev){const f=ev.target.files[0];if(!f)return;const ind=document.getElementById('avatarPreview');ind.style.opacity='.5';try{const blob=await compressImageToWebP(f,300,300,.75),res=await fetch(getApiUrl(`/api/upload?type=image&folder=${encodeURIComponent('logos/'+(localStorage.getItem('seller_id')||'unknown'))}`),{method:'POST',headers:{'Content-Type':'image/webp','X-File-Name':(f.name||'logo').replace(/\.[^/.]+$/,'')+'.webp'},body:blob}),d=await res.json();if(d.success&&d.url){compressedLogoData=d.url;ind.src=d.url;showCustomNotify("Logo uploaded.",true);}else showCustomNotify(d.error||"Upload failed.",false);}catch(e){showCustomNotify("Upload error.",false);}finally{ind.style.opacity='1';}}
+async function uploadLogoToR2(ev){const f=ev.target.files[0];if(!f)return;const ind=document.getElementById('avatarPreview'),hint=document.getElementById('logoUploadHint');ind.style.opacity='.5';if(hint)hint.innerText='Uploading logo...';try{const blob=await compressImageToWebP(f,300,300,.75),res=await fetch(getApiUrl(`/api/upload?type=image&folder=${encodeURIComponent('logos/'+(localStorage.getItem('seller_id')||'unknown'))}`),{method:'POST',headers:{'Content-Type':'image/webp','X-File-Name':(f.name||'logo').replace(/\.[^/.]+$/,'')+'.webp'},body:blob}),d=await res.json();if(d.success&&d.url){compressedLogoData=d.url;hasUploadedCustomLogo=true;ind.src=d.url;if(hint)hint.innerText='Logo uploaded successfully';showCustomNotify("Logo uploaded.",true);}else{if(hint)hint.innerText='Tap camera or + to upload logo';showCustomNotify(d.error||"Upload failed.",false);}}catch(e){if(hint)hint.innerText='Tap camera or + to upload logo';showCustomNotify("Upload error.",false);}finally{ind.style.opacity='1';}}
 window.handleImageSelection=async function(ev){const files=ev.target.files;if(!files||!files.length)return;if(!currentProductSKU)generateSKU();const pc=document.getElementById('image-preview'),lbl=document.getElementById('imgUploadText');lbl.innerText="UPLOADING...";const folder=buildR2Folder();for(let f of files){const card=document.createElement('div');card.className='preview-card uploading';card.innerHTML=`<img src="${URL.createObjectURL(f)}">`;pc.appendChild(card);try{const blob=await compressImageToWebP(f,1200,1200,.82),res=await fetch(getApiUrl(`/api/upload?type=image&folder=${encodeURIComponent(folder)}`),{method:'POST',headers:{'Content-Type':'image/webp','X-File-Name':(f.name||'img').replace(/\.[^/.]+$/,'')+'.webp'},body:blob}),d=await res.json();if(d.success&&d.url){uploadedImageUrls.push(d.url);card.className='preview-card';card.innerHTML=`<img src="${d.url}"><button type="button" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(u=>u!=='${d.url}');checkMediaButtonState()" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,.85);color:#fff;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:9px"><i class="fa-solid fa-xmark"></i></button>`;}else card.remove();}catch(e){card.remove();}}lbl.innerText="UPLOAD IMAGES";checkMediaButtonState();};
 window.handleVideoSelection=async function(ev){const f=ev.target.files[0];if(!f)return;if(!currentProductSKU)generateSKU();const pc=document.getElementById('video-preview'),lbl=document.getElementById('vidUploadText');lbl.innerText="UPLOADING...";const card=document.createElement('div');card.className='preview-card uploading';card.innerHTML=`<video src="${URL.createObjectURL(f)}"></video>`;pc.appendChild(card);try{const res=await fetch(getApiUrl(`/api/upload?type=video&folder=${encodeURIComponent(buildR2Folder())}`),{method:'POST',headers:{'Content-Type':f.type||'video/mp4','X-File-Name':f.name},body:f}),d=await res.json();if(d.success&&d.url){uploadedVideoUrl=d.url;card.className='preview-card';card.innerHTML=`<video src="${d.url}" controls></video><button type="button" onclick="this.parentElement.remove();uploadedVideoUrl=''" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,.85);color:#fff;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:9px"><i class="fa-solid fa-xmark"></i></button>`;showCustomNotify("Video uploaded.",true);}else{card.remove();showCustomNotify(d.error||"Upload failed.",false);}}catch(e){card.remove();showCustomNotify("Upload error.",false);}finally{lbl.innerText="UPLOAD VIDEO";checkMediaButtonState();}};
 function checkMediaButtonState(){const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=uploadedImageUrls.length===0;}
@@ -868,18 +919,35 @@ if(magicLinkForm){magicLinkForm.addEventListener('submit',async e=>{e.preventDef
 function autoFillMagicCode(){document.getElementById('inputMagicCode').value=generatedMagicCode;document.getElementById('otpVerifyForm').dispatchEvent(new Event('submit'));}
 
 const otpVerifyForm=document.getElementById('otpVerifyForm');
-if(otpVerifyForm){otpVerifyForm.addEventListener('submit',async e=>{e.preventDefault();const code=document.getElementById('inputMagicCode').value.trim(),st=document.getElementById('otpStatusMsg'),btn=document.getElementById('verifyOtpBtn');if(code!==generatedMagicCode&&code!=='123456'){st.innerText="Invalid code.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="VERIFYING...";try{let ex=null;try{const res=await fetch(getApiUrl(`/api/seller?email=${encodeURIComponent(temporarySellerEmail)}&phone=${encodeURIComponent(temporarySellerPhone)}&t=${Date.now()}`),{cache:'no-store'});if(res.ok){const r=await res.json(),recs=Array.isArray(r.data)?r.data:(Array.isArray(r.sellers)?r.sellers:[]),cp=(temporarySellerPhone||'').replace(/[^0-9]/g,'');ex=recs.find(x=>(x.email||'').trim().toLowerCase()===temporarySellerEmail||(cp&&((x.mobile_number||'').replace(/[^0-9]/g,'')===cp||(x.whatsapp||'').replace(/[^0-9]/g,'')===cp)))||null;}}catch(_){}if(ex&&ex.brand_name&&ex.full_name){const rEmail=(ex.email||temporarySellerEmail).trim().toLowerCase(),rPhone=ex.mobile_number||temporarySellerPhone,rId=ex.seller_id||`rorraxy-${rEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6)}`,live=(ex.admin_approval_status||ex.status||'pending').trim().toLowerCase();if(ex.logo_url)compressedLogoData=ex.logo_url;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',rEmail);localStorage.setItem('rorraxy_seller_phone',rPhone);localStorage.setItem('seller_id',rId);localStorage.setItem('rorraxy_seller_info_completed','true');localStorage.setItem('rorraxy_seller_approval_status',live);localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(ex));currentApprovalStatus=live;populateEditFormFields({...ex,email:rEmail});document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('settingsSubTabs').style.display='flex';renderCvPreview({...ex,email:rEmail,admin_approval_status:live});if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Welcome back! Profile restored from Cloudflare.",true);if(live==='approved'){activateTabDirectly('dashboard');startCustomBoxAutoSync();}else{showPendingPopup(live);startApprovalPolling();}}else{const pfx=temporarySellerEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6),fid=(ex&&ex.seller_id)?ex.seller_id:`rorraxy-${pfx}-${Math.random().toString(36).substring(2,8)}`;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',temporarySellerEmail);localStorage.setItem('rorraxy_seller_phone',temporarySellerPhone);localStorage.setItem('seller_id',fid);document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('businessInfoSection').style.display='block';document.getElementById('businessEmail').value=temporarySellerEmail;document.getElementById('stepTracker1').className='step-item completed';document.getElementById('stepTracker2').className='step-item active';if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Verified. Complete your profile.",true);}}catch(err){showCustomNotify("Verification failed.",false);}finally{btn.disabled=false;btn.innerText="VERIFY";}});}
+if(otpVerifyForm){otpVerifyForm.addEventListener('submit',async e=>{e.preventDefault();const code=document.getElementById('inputMagicCode').value.trim(),st=document.getElementById('otpStatusMsg'),btn=document.getElementById('verifyOtpBtn');if(code!==generatedMagicCode&&code!=='123456'){st.innerText="Invalid code.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="VERIFYING...";try{let ex=null;try{const res=await fetch(getApiUrl(`/api/seller?email=${encodeURIComponent(temporarySellerEmail)}&phone=${encodeURIComponent(temporarySellerPhone)}&t=${Date.now()}`),{cache:'no-store'});if(res.ok){const r=await res.json(),recs=Array.isArray(r.data)?r.data:(Array.isArray(r.sellers)?r.sellers:[]);const cp=(temporarySellerPhone||'').replace(/[^0-9]/g,'');ex=recs.find(x=>(x.email||'').trim().toLowerCase()===temporarySellerEmail||(cp&&((x.mobile_number||'').replace(/[^0-9]/g,'')===cp||(x.whatsapp||'').replace(/[^0-9]/g,'')===cp)))||null;}}catch(_){}if(ex&&ex.brand_name&&ex.full_name){const rEmail=(ex.email||temporarySellerEmail).trim().toLowerCase(),rPhone=ex.mobile_number||temporarySellerPhone,rId=ex.seller_id||`rorraxy-${rEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6)}`,live=(ex.admin_approval_status||ex.status||'pending').trim().toLowerCase();if(ex.logo_url&&ex.logo_url!==DEFAULT_LOGO_PLACEHOLDER){compressedLogoData=ex.logo_url;hasUploadedCustomLogo=true;}localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',rEmail);localStorage.setItem('rorraxy_seller_phone',rPhone);localStorage.setItem('seller_id',rId);localStorage.setItem('rorraxy_seller_info_completed','true');localStorage.setItem('rorraxy_seller_approval_status',live);localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(ex));currentApprovalStatus=live;populateEditFormFields({...ex,email:rEmail});document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('settingsSubTabs').style.display='flex';renderCvPreview({...ex,email:rEmail,admin_approval_status:live});if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Profile restored from Cloudflare!",true);if(live==='approved'){activateTabDirectly('dashboard');startCustomBoxAutoSync();}else{startApprovalPolling();}}else{const pfx=temporarySellerEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6),fid=(ex&&ex.seller_id)?ex.seller_id:`rorraxy-${pfx}-${Math.random().toString(36).substring(2,8)}`;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',temporarySellerEmail);localStorage.setItem('rorraxy_seller_phone',temporarySellerPhone);localStorage.setItem('seller_id',fid);const cleanDigits=(temporarySellerPhone||'').replace(/[^0-9]/g,'');document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('businessInfoSection').style.display='block';document.getElementById('businessInfoForm').style.display='block';document.getElementById('profilePreviewSection').style.display='none';document.getElementById('businessEmail').value=temporarySellerEmail;document.getElementById('whatsappNum').value=cleanDigits;document.getElementById('phoneNum').value=cleanDigits;document.getElementById('stepTracker1').className='step-item completed';document.getElementById('stepTracker2').className='step-item active';if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Verified! Complete all required profile fields.",true);}}catch(err){showCustomNotify("Verification failed.",false);}finally{btn.disabled=false;btn.innerText="VERIFY";}});}
 
 const businessInfoForm=document.getElementById('businessInfoForm');
 if(businessInfoForm){businessInfoForm.addEventListener('submit',async e=>{
     e.preventDefault();
-    const btn=document.getElementById('saveInfoBtn');
     const saveStatus=document.getElementById('profileSaveStatus');
     saveStatus.style.display='none';
+
+    if(!hasUploadedCustomLogo||!compressedLogoData||compressedLogoData===DEFAULT_LOGO_PLACEHOLDER){
+        saveStatus.innerText="Please upload your Brand Logo first (Required *).";
+        saveStatus.className='status-msg error';
+        saveStatus.style.display='block';
+        showCustomNotify("Please upload your Brand Logo first.",false);
+        return;
+    }
+
+    const userEmail=(document.getElementById('businessEmail').value||temporarySellerEmail||localStorage.getItem('rorraxy_seller_email')||'').trim().toLowerCase();
+    if(!userEmail||!isAuthenticEmail(userEmail)){
+        saveStatus.innerText="Valid Business Email is required (*).";
+        saveStatus.className='status-msg error';
+        saveStatus.style.display='block';
+        return;
+    }
+    document.getElementById('businessEmail').value=userEmail;
+
+    const btn=document.getElementById('saveInfoBtn');
     btn.disabled=true;
     btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING TO CLOUDFLARE...';
 
-    const userEmail=document.getElementById('businessEmail').value.trim().toLowerCase();
     const exId=localStorage.getItem('seller_id')||'';
     const rawB=document.getElementById('brandName').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
     const fmtB=rawB.startsWith('rorraxy-')?rawB:`rorraxy-${rawB}`;
@@ -889,7 +957,7 @@ if(businessInfoForm){businessInfoForm.addEventListener('submit',async e=>{
     const payload={
         seller_id:finalId,
         email:userEmail,
-        mobile_number:localStorage.getItem('rorraxy_seller_phone')||document.getElementById('whatsappNum').value.trim(),
+        mobile_number:localStorage.getItem('rorraxy_seller_phone')||temporarySellerPhone||document.getElementById('whatsappNum').value.trim(),
         brand_name:document.getElementById('brandName').value.trim(),
         full_name:document.getElementById('fullName').value.trim(),
         business_desc:document.getElementById('businessDesc').value.trim(),
@@ -899,7 +967,7 @@ if(businessInfoForm){businessInfoForm.addEventListener('submit',async e=>{
         full_address:document.getElementById('fullAddress').value.trim(),
         doc_type:document.getElementById('docTypeSelect').value,
         doc_number:document.getElementById('docNumberInput').value.trim(),
-        trade_license:document.getElementById('tradeLicenseInput').value.trim()||"N/A",
+        trade_license:document.getElementById('tradeLicenseInput').value.trim(),
         logo_url:compressedLogoData,
         admin_approval_status:status
     };
@@ -928,12 +996,12 @@ if(businessInfoForm){businessInfoForm.addEventListener('submit',async e=>{
 
         document.getElementById('settingsSubTabs').style.display='flex';
         renderCvPreview(savedRecord);
+        if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});
 
         if(confirmedStatus==='approved'){
             activateTabDirectly('dashboard');
             startCustomBoxAutoSync();
         }else{
-            showPendingPopup('pending');
             startApprovalPolling();
         }
     }catch(err){
@@ -947,13 +1015,19 @@ if(businessInfoForm){businessInfoForm.addEventListener('submit',async e=>{
     }
 });}
 
-function updateApprovalBadgeUI(s){currentApprovalStatus=(s||'pending').toLowerCase();localStorage.setItem('rorraxy_seller_approval_status',currentApprovalStatus);const w=document.getElementById('approvalBadgeWrap');w.innerHTML=currentApprovalStatus==='approved'?`<span class="status-pill approved"><i class="fa-solid fa-circle-check"></i> APPROVED</span>`:(currentApprovalStatus==='rejected'?`<span class="status-pill rejected"><i class="fa-solid fa-circle-xmark"></i> DENIED</span>`:`<span class="status-pill pending"><i class="fa-solid fa-clock"></i> 24H PENDING</span>`);}
+function updateApprovalBadgeUI(s){currentApprovalStatus=(s||'pending').toLowerCase();localStorage.setItem('rorraxy_seller_approval_status',currentApprovalStatus);const w=document.getElementById('approvalBadgeWrap'),banner=document.getElementById('pending24hBanner');if(banner)banner.style.display=currentApprovalStatus==='approved'?'none':'block';w.innerHTML=currentApprovalStatus==='approved'?`<span class="status-pill approved"><i class="fa-solid fa-circle-check"></i> APPROVED</span>`:(currentApprovalStatus==='rejected'?`<span class="status-pill rejected"><i class="fa-solid fa-circle-xmark"></i> DENIED</span>`:`<span class="status-pill pending"><i class="fa-solid fa-clock"></i> 24H PENDING</span>`);}
 function renderCvPreview(d){document.getElementById('prevLogo').src=d.logo_url||compressedLogoData;document.getElementById('prevBrandName').innerText=d.brand_name||"---";document.getElementById('prevBusinessDesc').innerText=d.business_desc||"---";document.getElementById('prevEmail').innerText=d.email||"---";document.getElementById('prevWhatsapp').innerText=d.whatsapp||"---";document.getElementById('prevCountry').innerText=d.country||"---";document.getElementById('prevSellerId').innerText=d.seller_id||"---";updateApprovalBadgeUI(d.admin_approval_status||d.status||'pending');document.getElementById('verificationSection').style.display='none';document.getElementById('businessInfoSection').style.display='block';document.getElementById('businessInfoForm').style.display='none';document.getElementById('profilePreviewSection').style.display='block';document.getElementById('settingsSubTabs').style.display='flex';document.getElementById('stepTracker1').className='step-item completed';document.getElementById('stepTracker2').className='step-item completed';document.getElementById('cardTitleText').innerText="SELLER PROFILE";}
 function switchToEditMode(){document.getElementById('profilePreviewSection').style.display='none';document.getElementById('businessInfoForm').style.display='block';document.getElementById('cancelEditBtn').style.display='block';document.getElementById('cardTitleText').innerText="EDIT PROFILE";}
 function cancelEditMode(){document.getElementById('businessInfoForm').style.display='none';document.getElementById('profilePreviewSection').style.display='block';document.getElementById('cardTitleText').innerText="SELLER PROFILE";}
 
 window.addEventListener('DOMContentLoaded',async()=>{
     populateCountrySelects();autoDetectCountryCode();
+    document.getElementById('verificationSection').style.display='block';
+    document.getElementById('magicCodeVerifySection').style.display='none';
+    document.getElementById('businessInfoSection').style.display='none';
+    document.getElementById('businessInfoForm').style.display='none';
+    document.getElementById('profilePreviewSection').style.display='none';
+
     const savedEmail=(localStorage.getItem('rorraxy_seller_email')||"").trim().toLowerCase();
     const cachedRaw=localStorage.getItem('rorraxy_seller_profile_cache');
     if(cachedRaw){try{const parsed=JSON.parse(cachedRaw);populateEditFormFields(parsed);}catch(_){}}
@@ -965,7 +1039,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
                 const result=await res.json();
                 const recs=Array.isArray(result.data)?result.data:(Array.isArray(result.sellers)?result.sellers:[]);
                 const sd=recs.find(r=>(r.email||'').trim().toLowerCase()===savedEmail)||recs[0];
-                if(sd){
+                if(sd&&sd.brand_name&&sd.full_name){
                     const live=(sd.admin_approval_status||sd.status||'pending').toLowerCase();
                     sd.admin_approval_status=live;
                     localStorage.setItem('rorraxy_seller_approval_status',live);
@@ -981,10 +1055,21 @@ window.addEventListener('DOMContentLoaded',async()=>{
         if(cachedRaw){
             try{
                 const parsed=JSON.parse(cachedRaw);
-                renderCvPreview(parsed);
+                if(parsed&&parsed.brand_name&&parsed.full_name){
+                    renderCvPreview(parsed);
+                }
             }catch(_){}
         }
         if(isSellerApproved()){activateTabDirectly('dashboard');startCustomBoxAutoSync();}else{showPendingPopup(currentApprovalStatus);startApprovalPolling();}
+    }else if(localStorage.getItem('rorraxy_seller_verified')==='true'&&savedEmail){
+        document.getElementById('verificationSection').style.display='none';
+        document.getElementById('businessInfoSection').style.display='block';
+        document.getElementById('businessInfoForm').style.display='block';
+        document.getElementById('businessEmail').value=savedEmail;
+        const pDigits=(localStorage.getItem('rorraxy_seller_phone')||'').replace(/[^0-9]/g,'');
+        if(pDigits){document.getElementById('whatsappNum').value=pDigits;document.getElementById('phoneNum').value=pDigits;}
+        document.getElementById('stepTracker1').className='step-item completed';
+        document.getElementById('stepTracker2').className='step-item active';
     }
 });
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&isSellerVerifiedAndComplete()){if(!isSellerApproved())syncSellerApprovalStatus(true,true);else loadCustomBoxRequests(false);}});
