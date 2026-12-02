@@ -135,7 +135,6 @@ body {
   letter-spacing: 1.2px;
 }
 
-/* SOFT BORDERLESS SHIMMER CARDS */
 .info-card {
   background: linear-gradient(160deg, #0b0b12 0%, #06060a 100%);
   border: none;
@@ -169,7 +168,6 @@ body {
   border-bottom: 1px solid rgba(212, 175, 55, 0.1);
 }
 
-/* MODE & CATEGORY BOXES WITH SOFT SHIMMER */
 .mode-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -321,10 +319,25 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   font-size: 0.65rem;
   color: #4ade80;
   font-weight: 700;
   text-transform: none;
+}
+
+.free-shipping-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(52, 211, 153, 0.14);
+  color: #34d399;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
 }
 
 .pagination-bar {
@@ -518,7 +531,6 @@ select:-webkit-autofill {
   transition: background-color 5000s ease-in-out 0s;
 }
 
-/* FLAG + DISCOUNT INLINE INPUT */
 .flag-discount-group {
   display: flex;
   align-items: center;
@@ -557,7 +569,6 @@ select:-webkit-autofill {
   flex: 1;
 }
 
-/* CLEAN LOGO UPLOAD WITH EMAIL INITIAL LETTER AVATAR */
 .logo-upload-hero {
   display: flex;
   align-items: center;
@@ -731,7 +742,6 @@ select:-webkit-autofill {
   color: #ff4d4d;
 }
 
-/* BORDERLESS SOFT SHIMMER MEDIA UPLOAD BOXES */
 .preview-container {
   display: flex;
   gap: 10px;
@@ -897,7 +907,6 @@ select:-webkit-autofill {
   gap: 5px;
 }
 
-/* GOLDEN GRADIENT PRIMARY BUTTONS */
 .btn-gold {
   background: var(--shimmer);
   background-size: 220% auto;
@@ -959,7 +968,6 @@ select:-webkit-autofill {
   gap: 6px;
 }
 
-/* HOME DASHBOARD STATS GRID — LARGE & BALANCED ON DESKTOP & MOBILE */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1114,7 +1122,7 @@ select:-webkit-autofill {
 
 .pricing-sub-box {
   background: rgba(255, 255, 255, 0.022);
-  border: none;
+  border: 1px solid rgba(212, 175, 55, 0.12);
   border-radius: 14px;
   padding: 13px;
   margin-bottom: 12px;
@@ -1132,9 +1140,10 @@ select:-webkit-autofill {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-/* CLEAN 5-ICON BOTTOM NAVIGATION (WITH LIST) */
 .seller-bottom-nav {
   position: fixed;
   bottom: 0;
@@ -1203,7 +1212,6 @@ select:-webkit-autofill {
   animation: none !important;
 }
 
-/* SLIM NON-BLOCKING TOAST */
 .slim-toast {
   position: fixed;
   bottom: 84px;
@@ -1233,7 +1241,6 @@ select:-webkit-autofill {
   transform: translateX(-50%) translateY(0);
 }
 
-/* CLEAN & PROFESSIONAL 24H PENDING BANNER */
 .verification-24h-banner {
   width: 100%;
   background: linear-gradient(145deg, rgba(212, 175, 55, 0.11) 0%, rgba(10, 10, 16, 0.98) 65%, rgba(255, 42, 133, 0.08) 100%);
@@ -1412,7 +1419,6 @@ select:-webkit-autofill {
 <div class="info-card info-card-shimmer" id="businessInfoSection" style="display:none">
 <div class="info-card-title"><span><i class="fa-solid fa-id-card"></i> <span id="cardTitleText">SELLER PROFILE &amp; BUSINESS DETAILS</span></span></div>
 
-<!-- SUBMITTED PROFILE PREVIEW + CLEAN 24 HOURS PENDING -->
 <div id="profilePreviewSection" style="display:none">
 <div id="pending24hBanner" class="verification-24h-banner" style="display:none">
 <div class="v24-icon-ring"><i class="fa-solid fa-clock"></i></div>
@@ -1447,7 +1453,6 @@ select:-webkit-autofill {
 </div>
 </div>
 
-<!-- PROFILE FORM WITH CAPITAL EMAIL INITIAL AVATAR & CAMERA UPLOAD -->
 <form id="businessInfoForm">
 <label for="profilePhotoInput" class="logo-upload-hero">
 <div class="logo-avatar-ring">
@@ -1518,9 +1523,9 @@ select:-webkit-autofill {
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-layer-group"></i> STEP 1: SELECT MODE</span><span id="uploadSlotCounter" style="font-size:.64rem;color:var(--gold-solid)">0 / 50 SLOTS</span></div>
 <div class="mode-grid">
-<div class="mode-box" onclick="selectUploadMode('retail',this)"><i class="fa-solid fa-store"></i><span>RETAIL</span></div>
-<div class="mode-box" onclick="selectUploadMode('wholesale',this)"><i class="fa-solid fa-boxes-stacked"></i><span>WHOLESALE</span></div>
-<div class="mode-box" onclick="selectUploadMode('both',this)"><i class="fa-solid fa-circle-nodes"></i><span>BOTH</span></div>
+<div class="mode-box" data-mode="retail" onclick="selectUploadMode('retail',this)"><i class="fa-solid fa-store"></i><span>RETAIL</span></div>
+<div class="mode-box" data-mode="wholesale" onclick="selectUploadMode('wholesale',this)"><i class="fa-solid fa-boxes-stacked"></i><span>WHOLESALE</span></div>
+<div class="mode-box" data-mode="both" onclick="selectUploadMode('both',this)"><i class="fa-solid fa-circle-nodes"></i><span>BOTH</span></div>
 </div>
 </div>
 </div>
@@ -1597,14 +1602,15 @@ select:-webkit-autofill {
 <span style="color:#4ade80;font-weight:700">WHOLESALE FEE: 7%</span>
 </div>
 
+<!-- RETAIL & SAMPLE PRICE (ALWAYS SYNCED TO WHOLESALE SAMPLE + FREE SHIPPING) -->
 <div class="pricing-sub-box" id="retail-price-row">
 <div class="pricing-sub-header">
 <span><i class="fa-solid fa-store"></i> RETAIL &amp; SAMPLE PRICE</span>
-<span style="color:#34d399;font-weight:800"><i class="fa-solid fa-truck-fast"></i> FREE SHIPPING</span>
+<span class="free-shipping-pill"><i class="fa-solid fa-truck-fast"></i> FREE SHIPPING</span>
 </div>
 <div class="form-group full-width" style="margin-bottom:0">
 <label>PRICE IN USD $<span class="req-star">*</span></label>
-<input type="number" step="0.01" min="0" class="form-control" id="retail_min_price" placeholder="Enter price in USD" inputmode="decimal" oninput="syncRetailSamplePrice();updateNetCommissionPreview()">
+<input type="number" step="0.01" min="0" class="form-control" id="retail_min_price" placeholder="Enter price in USD" inputmode="decimal" oninput="syncAllPricingLive()">
 <input type="hidden" id="retail_max_price" value="0">
 <input type="hidden" id="retail_min_price_bdt" value="0">
 <input type="hidden" id="retail_max_price_bdt" value="0">
@@ -1615,34 +1621,37 @@ select:-webkit-autofill {
 </div>
 </div>
 
+<!-- WHOLESALE BULK TIERS -->
 <div class="pricing-sub-box" id="wholesale-price-row" style="display:none">
 <div class="pricing-sub-header">
 <span><i class="fa-solid fa-boxes-stacked"></i> WHOLESALE BULK TIERS</span>
-<span id="wholesaleSampleMirrorBadge" style="color:var(--gold-solid)">SAMPLE: $0.00</span>
+<span class="free-shipping-pill" id="wholesaleSampleMirrorBadge"><i class="fa-solid fa-truck-fast"></i> SAMPLE: $0.00 • FREE SHIPPING</span>
 </div>
 <div class="form-grid">
 <div class="form-group">
 <label>100+ QUANTITY<span class="req-star">*</span></label>
-<input type="number" min="100" class="form-control" id="moq_units" placeholder="100" value="100" inputmode="numeric" oninput="updateNetCommissionPreview()">
+<input type="number" min="1" class="form-control" id="moq_units" placeholder="100" value="100" inputmode="numeric" oninput="syncAllPricingLive()">
 </div>
 <div class="form-group">
 <label>100+ PRICE IN USD $<span class="req-star">*</span></label>
-<input type="number" step="0.01" min="0" class="form-control" id="wholesale_min_price" placeholder="Enter price for 100+ pcs" inputmode="decimal" oninput="updateNetCommissionPreview()">
+<input type="number" step="0.01" min="0" class="form-control" id="wholesale_min_price" placeholder="Enter price for 100+ pcs" inputmode="decimal" oninput="syncAllPricingLive()">
+<input type="hidden" id="wholesale_min_price_bdt" value="0">
 </div>
 </div>
 <div class="form-grid" style="margin-bottom:0">
 <div class="form-group">
 <label>300+ QUANTITY<span class="req-star">*</span></label>
-<input type="number" min="300" class="form-control" id="wholesale_tier2_qty" placeholder="300" value="300" inputmode="numeric" oninput="updateNetCommissionPreview()">
+<input type="number" min="1" class="form-control" id="wholesale_tier2_qty" placeholder="300" value="300" inputmode="numeric" oninput="syncAllPricingLive()">
 </div>
 <div class="form-group">
 <label>300+ PRICE IN USD $<span class="req-star">*</span></label>
-<input type="number" step="0.01" min="0" class="form-control" id="wholesale_max_price" placeholder="Enter price for 300+ pcs" inputmode="decimal" oninput="updateNetCommissionPreview()">
+<input type="number" step="0.01" min="0" class="form-control" id="wholesale_max_price" placeholder="Enter price for 300+ pcs" inputmode="decimal" oninput="syncAllPricingLive()">
+<input type="hidden" id="wholesale_max_price_bdt" value="0">
 </div>
 </div>
 <div class="net-preview-strip">
 <span>Wholesale Net Payout:</span>
-<span id="wholesaleNetPreviewText">Sample: $0.00 | 100+: $0.00 | 300+: $0.00</span>
+<span id="wholesaleNetPreviewText">Sample: $0.00 (Free Shipping) | 100+: $0.00 | 300+: $0.00</span>
 </div>
 </div>
 
@@ -1840,26 +1849,35 @@ const isAuthenticEmail=e=>{const b=['tempmail','10minutemail','throwaway','maili
 const isSellerVerifiedAndComplete=()=>localStorage.getItem('rorraxy_seller_verified')==='true'&&localStorage.getItem('rorraxy_seller_info_completed')==='true';
 const isSellerApproved=()=>((localStorage.getItem('rorraxy_seller_approval_status')||currentApprovalStatus)||'pending').toLowerCase()==='approved';
 
-function syncRetailSamplePrice(){
-  const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
+/* REAL-TIME PRICING & BDT AUTO-CALCULATION SYNC */
+function syncAllPricingLive(){
+  const rUsd=Number(parseFloat(document.getElementById('retail_min_price').value)||0);
   const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
   document.getElementById('retail_max_price').value=rUsd;
   document.getElementById('retail_min_price_bdt').value=rBdt;
   document.getElementById('retail_max_price_bdt').value=rBdt;
-  const mirror=document.getElementById('wholesaleSampleMirrorBadge');
-  if(mirror)mirror.innerText=`SAMPLE: $${rUsd.toFixed(2)}`;
-}
 
-function updateNetCommissionPreview(){
-  const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
-  const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
+  // Retail price goes directly to Wholesale Sample Price with FREE SHIPPING badge
+  const mirror=document.getElementById('wholesaleSampleMirrorBadge');
+  if(mirror){
+    mirror.innerHTML=`<i class="fa-solid fa-truck-fast"></i> SAMPLE: $${rUsd.toFixed(2)} • FREE SHIPPING`;
+  }
+
   document.getElementById('retailNetPreviewText').innerText=`$${(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2)} • Auto ৳${Math.round(rBdt*RETAIL_NET_MULTIPLIER).toLocaleString('en-US')}`;
 
   const q1=parseInt(document.getElementById('moq_units')?.value||100,10);
   const q2=parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10);
-  const w1=parseFloat(document.getElementById('wholesale_min_price').value)||0;
-  const w2=parseFloat(document.getElementById('wholesale_max_price').value)||0;
-  document.getElementById('wholesaleNetPreviewText').innerText=`Sample: $${(rUsd*WHOLESALE_NET_MULTIPLIER).toFixed(2)} | ${q1}+: $${(w1*WHOLESALE_NET_MULTIPLIER).toFixed(2)} | ${q2}+: $${(w2*WHOLESALE_NET_MULTIPLIER).toFixed(2)}`;
+  const w1=Number(parseFloat(document.getElementById('wholesale_min_price').value)||0);
+  const w2=Number(parseFloat(document.getElementById('wholesale_max_price').value)||0);
+
+  const w1Bdt=Math.round(w1*BDT_AUTO_RATE);
+  const w2Bdt=Math.round(w2*BDT_AUTO_RATE);
+  const w1BdtEl=document.getElementById('wholesale_min_price_bdt');
+  const w2BdtEl=document.getElementById('wholesale_max_price_bdt');
+  if(w1BdtEl)w1BdtEl.value=w1Bdt;
+  if(w2BdtEl)w2BdtEl.value=w2Bdt;
+
+  document.getElementById('wholesaleNetPreviewText').innerText=`Sample: $${rUsd.toFixed(2)} (Free Shipping) | ${q1}+: $${(w1*WHOLESALE_NET_MULTIPLIER).toFixed(2)} (৳${Math.round(w1Bdt*WHOLESALE_NET_MULTIPLIER)}) | ${q2}+: $${(w2*WHOLESALE_NET_MULTIPLIER).toFixed(2)} (৳${Math.round(w2Bdt*WHOLESALE_NET_MULTIPLIER)})`;
 }
 
 function populateEditFormFields(d){
@@ -1959,7 +1977,7 @@ async function loadProductsIntoTable(){
   const sellerId=localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"",tbody=document.getElementById('desktopTableBody');
   tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--gray)">LOADING PRODUCTS...</td></tr>`;
   try{
-    const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sellerId)}`));
+    const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sellerId)}&t=${Date.now()}`),{cache:'no-store'});
     const result=await res.json();
     cachedSellerProducts=(result.success?(result.data||[]):[]).slice(0,MAX_SELLER_PRODUCTS);
     const cnt=`${cachedSellerProducts.length} / ${MAX_SELLER_PRODUCTS}`;
@@ -1977,13 +1995,14 @@ function renderProductPage(page){
   const start=(currentProductPage-1)*ITEMS_PER_PAGE,items=cachedSellerProducts.slice(start,start+ITEMS_PER_PAGE);
   document.getElementById('desktopTableBody').innerHTML=items.map((p,i)=>{
     const serial=start+i+1,safeId=p.id||p.product_code||p.sku,skuText=p.sku||p.product_code||'N/A';
-    const rUsd=parseFloat(p.retail_min_price??p.price??0)||0;
+    const rUsd=Number(parseFloat(p.retail_min_price??p.price??0)||0);
     const rBdt=Math.round(parseFloat(p.retail_min_price_bdt??p.price_bdt??(rUsd*BDT_AUTO_RATE))||0);
     const netUsd=(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2);
     const q1=p.moq||100,q2=p.wholesale_tier2_qty||300;
-    const w1=parseFloat(p.wholesale_min_price||0).toFixed(2),w2=parseFloat(p.wholesale_max_price||0).toFixed(2);
+    const w1=Number(parseFloat(p.wholesale_min_price||0)).toFixed(2),w2=Number(parseFloat(p.wholesale_max_price||0)).toFixed(2);
     const flag=getFlag(p.target_country||'bd');
-    return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td>${(p.category||'').toUpperCase().replace(/-/g,' ')}</td><td><div style="font-weight:700">Retail: $${rUsd.toFixed(2)} <span style="color:var(--gold-solid)">• Auto ৳${rBdt.toLocaleString('en-US')}</span></div><div style="font-size:.58rem;color:#4ade80">Net: $${netUsd}</div>${(p.upload_mode==='wholesale'||p.upload_mode==='both')?`<div style="font-size:.58rem;color:#fcf6ba">W: Sample $${rUsd.toFixed(2)} | ${q1}+ $${w1} | ${q2}+ $${w2}</div>`:''}</td><td>${p.stock}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+    const isWholesaleMode=(p.upload_mode==='wholesale'||p.upload_mode==='both');
+    return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td>${(p.category||'').toUpperCase().replace(/-/g,' ')}</td><td><div style="font-weight:700">Retail: $${rUsd.toFixed(2)} <span style="color:var(--gold-solid)">• Auto ৳${rBdt.toLocaleString('en-US')}</span></div><div style="font-size:.58rem;color:#4ade80">Net: $${netUsd}</div>${isWholesaleMode?`<div style="font-size:.58rem;color:#fcf6ba">W: Sample $${rUsd.toFixed(2)} (Free Shipping) | ${q1}+: $${w1} | ${q2}+: $${w2}</div>`:''}</td><td>${p.stock}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
   }).join('');
   const pagBar=document.getElementById('productPaginationBar');
   pagBar.innerHTML=totalPages<=1?'':Array.from({length:totalPages},(_,i)=>`<button type="button" class="page-btn ${i+1===currentProductPage?'active':''}" onclick="renderProductPage(${i+1})">${i+1}</button>`).join('');
@@ -2018,7 +2037,11 @@ function updateUploadStepUI(step){
     el.className=i<step?'step-prog-item completed':(i===step?'step-prog-item active':'step-prog-item');
   }
   if(step===3){ensureAutoSKU();updateVideoCounterUI();checkMediaButtonState();}
-  if(step===4){syncRetailSamplePrice();updateNetCommissionPreview();}
+  if(step===4){
+    const showW=selectedModeValue==='wholesale'||selectedModeValue==='both';
+    document.getElementById('wholesale-price-row').style.display=showW?'block':'none';
+    syncAllPricingLive();
+  }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -2031,13 +2054,22 @@ function nextUploadStep(t){
     if(uploadedVideoItems.length===0){showCustomNotify("Please upload at least one video.",false);return;}
     if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);return;}
   }
+  if(t===5){
+    const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
+    if(rUsd<=0){showCustomNotify("Enter valid Retail / Sample USD price.",false);return;}
+    if(selectedModeValue==='wholesale'||selectedModeValue==='both'){
+      const w1=parseFloat(document.getElementById('wholesale_min_price').value)||0;
+      const w2=parseFloat(document.getElementById('wholesale_max_price').value)||0;
+      if(w1<=0||w2<=0){showCustomNotify("Enter both 100+ and 300+ Wholesale prices.",false);return;}
+    }
+  }
   updateUploadStepUI(t);
 }
 function prevUploadStep(t){updateUploadStepUI(t);}
 
 function selectUploadMode(mode,el){
   document.querySelectorAll('.mode-box').forEach(b=>b.classList.remove('clicked'));
-  el.classList.add('clicked');
+  if(el)el.classList.add('clicked');
   selectedModeValue=mode;
   document.getElementById('retail-price-row').style.display='block';
   const showW=mode==='wholesale'||mode==='both';
@@ -2085,7 +2117,6 @@ function syncImageVariantSkus(){
 
 const buildR2Folder=()=>`products/${localStorage.getItem('seller_id')||'unknown'}/${(ensureAutoSKU()||'misc').replace(/[^A-Z0-9\-_]/gi,'')}`;
 
-/* ULTRA-OPTIMIZED MINIMUM KB WEBP COMPRESSOR FOR CLOUDFLARE R2 */
 function compressImageToMinimumWebP(file,maxW=280,maxH=280,targetMaxKB=28){
   return new Promise(res=>{
     const objUrl=URL.createObjectURL(file);
@@ -2364,7 +2395,7 @@ function checkMediaButtonState(){
 }
 
 function resetUploadForm(){
-  ['editingProductId','product_title','product_description','retail_min_price','retail_max_price','retail_min_price_bdt','retail_max_price_bdt','wholesale_min_price','wholesale_max_price','discount_rate','stock_count'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['editingProductId','product_title','product_description','retail_min_price','retail_max_price','retail_min_price_bdt','retail_max_price_bdt','wholesale_min_price','wholesale_max_price','wholesale_min_price_bdt','wholesale_max_price_bdt','discount_rate','stock_count'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('moq_units').value='100';
   document.getElementById('wholesale_tier2_qty').value='300';
   document.getElementById('custom_size_note').checked=true;
@@ -2379,8 +2410,7 @@ function resetUploadForm(){
   document.getElementById('video-preview').innerHTML='';
   window.selectedCategoryValue='';
   syncFlatCategorySelection('');
-  syncRetailSamplePrice();
-  updateNetCommissionPreview();
+  syncAllPricingLive();
   const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=true;
   document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';
 }
@@ -2395,13 +2425,16 @@ async function submitMasterForm(ev){
 
   const sku=ensureAutoSKU();
   syncImageVariantSkus();
+  syncAllPricingLive();
 
-  const rUsd=parseFloat(document.getElementById('retail_min_price').value||0);
+  const rUsd=Number(parseFloat(document.getElementById('retail_min_price').value)||0);
   const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
-  const w1=parseFloat(document.getElementById('wholesale_min_price').value||0);
-  const w2=parseFloat(document.getElementById('wholesale_max_price').value||0);
-  const q1=Math.max(100,parseInt(document.getElementById('moq_units')?.value||100,10));
-  const q2=Math.max(300,parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10));
+  const w1=Number(parseFloat(document.getElementById('wholesale_min_price').value)||0);
+  const w2=Number(parseFloat(document.getElementById('wholesale_max_price').value)||0);
+  const w1Bdt=Math.round(w1*BDT_AUTO_RATE);
+  const w2Bdt=Math.round(w2*BDT_AUTO_RATE);
+  const q1=Math.max(1,parseInt(document.getElementById('moq_units')?.value||100,10));
+  const q2=Math.max(1,parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10));
   const videoUrlsArray=uploadedVideoItems.map(v=>v.url);
 
   const payload={
@@ -2419,6 +2452,8 @@ async function submitMasterForm(ev){
     retail_max_price_bdt:rBdt,
     wholesale_min_price:w1,
     wholesale_max_price:w2,
+    wholesale_min_price_bdt:w1Bdt,
+    wholesale_max_price_bdt:w2Bdt,
     moq:q1,
     wholesale_tier2_qty:q2,
     stock:parseInt(document.getElementById('stock_count').value||1),
@@ -2435,20 +2470,25 @@ async function submitMasterForm(ev){
 
   const btn=document.getElementById('publishProductBtn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING...';
   try{
-    const res=await fetch(getApiUrl('/api/products'),{method:editingId?"PUT":"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const res=await fetch(getApiUrl('/api/products'),{
+      method:editingId?"PUT":"POST",
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
     const d=await res.json();
     if(d.success){
-      showCustomNotify(editingId?"Product updated!":"Product published!",true);
+      showCustomNotify(editingId?"Product updated in Cloudflare D1!":"Product published to Cloudflare D1!",true);
       if(typeof confetti==='function')confetti({particleCount:120,spread:80,origin:{y:.5}});
       resetUploadForm();
-      setTimeout(()=>switchTab('list'),500);
+      currentProductPage=1;
+      setTimeout(()=>switchTab('list'),350);
     }else showCustomNotify(d.error||"Save failed.",false);
   }catch(e){showCustomNotify("Save error.",false);}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';}
 }
 
 async function editProduct(pid){
   try{
-    const res=await fetch(getApiUrl(`/api/products?code=${encodeURIComponent(pid)}`)),r=await res.json(),p=r.success&&r.data?.length?r.data[0]:null;
+    const res=await fetch(getApiUrl(`/api/products?code=${encodeURIComponent(pid)}&t=${Date.now()}`),{cache:'no-store'}),r=await res.json(),p=r.success&&r.data?.length?r.data[0]:null;
     if(!p){showCustomNotify("Product not found.",false);return;}
     document.getElementById('editingProductId').value=p.id||p.product_code||p.sku;
     const sku=p.sku||p.product_code||generateSKU();document.getElementById('product_sku').value=sku;currentProductSKU=sku;
@@ -2462,9 +2502,12 @@ async function editProduct(pid){
     document.getElementById('discount_rate').value=p.discount_rate||"";
     document.getElementById('custom_size_note').checked=p.allow_custom_note===1;
     if(p.target_country)document.getElementById('target_country').value=p.target_country;
-    selectedModeValue=p.upload_mode||"retail";
+
+    selectedModeValue=(p.upload_mode||"retail").toLowerCase();
+    document.querySelectorAll('.mode-box').forEach(b=>b.classList.toggle('clicked',b.dataset.mode===selectedModeValue));
     const showW=selectedModeValue==='wholesale'||selectedModeValue==='both';
     document.getElementById('wholesale-price-row').style.display=showW?'block':'none';
+
     window.selectedCategoryValue=p.category||"";syncFlatCategorySelection(window.selectedCategoryValue);
     uploadedImageUrls=p.images_json?JSON.parse(p.images_json):(p.image_url?[p.image_url]:[]);
     syncImageVariantSkus();
@@ -2476,8 +2519,11 @@ async function editProduct(pid){
       uploadedVideoItems=p.videos_json?JSON.parse(p.videos_json):(p.video_url?[{url:p.video_url,duration:15}]:[]);
     }catch(_){uploadedVideoItems=p.video_url?[{url:p.video_url,duration:15}]:[];}
     document.getElementById('video-preview').innerHTML=uploadedVideoItems.map(v=>`<div class="preview-card video-card"><video src="${v.url}" controls playsinline></video><span class="preview-dur-badge">${v.duration}s</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();removeUploadedVideo('${v.url}')"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
-    updateVideoCounterUI();checkMediaButtonState();syncRetailSamplePrice();updateNetCommissionPreview();
+    updateVideoCounterUI();
+    checkMediaButtonState();
+    syncAllPricingLive();
     document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-floppy-disk"></i> UPDATE';
+    currentUploadStep=4;
     switchTab('upload');
   }catch(e){showCustomNotify("Fetch failed.",false);}
 }
@@ -2503,7 +2549,7 @@ function createSparkline(id,pts,bar=false){
 async function renderDashboardCharts(){
   const sid=localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"";
   try{
-    const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sid)}`)),r=await res.json(),prods=r.success?(r.data||[]):[];
+    const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sid)}&t=${Date.now()}`),{cache:'no-store'}),r=await res.json(),prods=r.success?(r.data||[]):[];
     cachedSellerProducts=prods.slice(0,MAX_SELLER_PRODUCTS);
     document.getElementById('statProductsVal').innerText=`${cachedSellerProducts.length} / ${MAX_SELLER_PRODUCTS}`;
     document.getElementById('statRevenueVal').innerText="$0.00";
