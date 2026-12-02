@@ -1668,7 +1668,10 @@ select:-webkit-autofill {
 <input type="number" min="1" class="form-control" id="stock_count" placeholder="Enter stock quantity" required inputmode="numeric">
 </div>
 </div>
-<div style="margin-top:12px;text-align:right"><button type="button" class="btn-gold" onclick="nextUploadStep(5)">NEXT <i class="fa-solid fa-arrow-right"></i></button></div>
+<div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+<button type="button" id="quickSavePricingBtn" class="btn-pink" style="display:none" onclick="submitMasterForm(event)"><i class="fa-solid fa-floppy-disk"></i> SAVE PRICE NOW</button>
+<button type="button" class="btn-gold" onclick="nextUploadStep(5)">NEXT <i class="fa-solid fa-arrow-right"></i></button>
+</div>
 </div>
 </div>
 
@@ -2040,6 +2043,8 @@ function updateUploadStepUI(step){
   if(step===4){
     const showW=selectedModeValue==='wholesale'||selectedModeValue==='both';
     document.getElementById('wholesale-price-row').style.display=showW?'block':'none';
+    const qBtn=document.getElementById('quickSavePricingBtn');
+    if(qBtn)qBtn.style.display=document.getElementById('editingProductId').value?'inline-flex':'none';
     syncAllPricingLive();
   }
   window.scrollTo({top:0,behavior:'smooth'});
@@ -2761,7 +2766,9 @@ window.addEventListener('DOMContentLoaded',async()=>{
   }
 });
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&isSellerVerifiedAndComplete()&&!isSellerApproved())syncSellerApprovalStatus(true,false);});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(regs=>{for(let r of regs)r.unregister();}).catch(()=>{});
+}
 </script>
 <script src="popup.js"></script>
 </body>
