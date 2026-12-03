@@ -1767,7 +1767,7 @@ function populateCountrySelects(){
   }
 }
 
-const MAX_SELLER_PRODUCTS=50,ITEMS_PER_PAGE=20,RETAIL_COMMISSION_RATE=15,RETAIL_NET_MULTIPLIER=(100-RETAIL_COMMISSION_RATE)/100,WHOLESALE_COMMISSION_RATE=7,WHOLESALE_NET_MULTIPLIER=(100-WHOLESALE_COMMISSION_RATE)/100,BDT_AUTO_RATE=120,MAX_VIDEO_SECONDS=45;
+const MAX_SELLER_PRODUCTS=50,ITEMS_PER_PAGE=20,RETAIL_COMMISSION_RATE=15,RETAIL_NET_MULTIPLIER=(100-RETAIL_COMMISSION_RATE)/100,WHOLESALE_COMMISSION_RATE=7,WHOLESALE_NET_MULTIPLIER=(100-WHOLESALE_COMMISSION_RATE)/100,BDT_AUTO_RATE=120,MAX_VIDEO_SECONDS=45,MIN_REQUIRED_IMAGES=3;
 let cachedSellerProducts=[],currentProductPage=1,approvalPollTimer=null;
 const chartInstances={};
 let currentUploadStep=1,selectedModeValue="retail",uploadedImageUrls=[],uploadedVideoItems=[],currentProductSKU="",variantsSkuList=[],generatedMagicCode='',temporarySellerEmail='',temporarySellerPhone='';
@@ -2055,8 +2055,7 @@ function nextUploadStep(t){
   if(t===2&&!selectedModeValue){showCustomNotify("Select upload mode.",false);return;}
   if(t===3&&!window.selectedCategoryValue){showCustomNotify("Select category.",false);return;}
   if(t===4){
-    if(uploadedImageUrls.length===0){showCustomNotify("Please upload at least one image.",false);return;}
-    if(uploadedVideoItems.length===0){showCustomNotify("Please upload at least one video.",false);return;}
+    if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Please upload at least ${MIN_REQUIRED_IMAGES} images.`,false);return;}
     if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);return;}
   }
   if(t===5){
@@ -2396,7 +2395,7 @@ function checkMediaButtonState(){
   const b=document.getElementById('upload-next-btn-3');
   if(!b)return;
   const totalSec=getTotalVideoSeconds();
-  b.disabled=(uploadedImageUrls.length===0||uploadedVideoItems.length===0||totalSec>MAX_VIDEO_SECONDS);
+  b.disabled=(uploadedImageUrls.length<MIN_REQUIRED_IMAGES||totalSec>MAX_VIDEO_SECONDS);
 }
 
 function resetUploadForm(){
@@ -2424,8 +2423,7 @@ async function submitMasterForm(ev){
   ev.preventDefault();
   const editingId=document.getElementById('editingProductId').value;
   if(!editingId&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached!`,false);return;}
-  if(!uploadedImageUrls.length){showCustomNotify("Upload at least one image.",false);updateUploadStepUI(3);return;}
-  if(!uploadedVideoItems.length){showCustomNotify("Upload at least one video.",false);updateUploadStepUI(3);return;}
+  if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Upload at least ${MIN_REQUIRED_IMAGES} images.`,false);updateUploadStepUI(3);return;}
   if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);updateUploadStepUI(3);return;}
 
   const sku=ensureAutoSKU();
