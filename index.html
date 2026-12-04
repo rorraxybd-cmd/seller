@@ -2004,16 +2004,25 @@ function activateTabDirectly(tabName){
   if(tabName==='dashboard')renderDashboardCharts();
   else if(tabName==='list')loadProductsIntoTable();
   else if(tabName==='upload'){
-    if(document.getElementById('editingProductId').value==="")resetUploadForm();
-    ensureAutoSKU();
-    updateUploadStepUI(currentUploadStep||1);
+    if(document.getElementById('editingProductId').value===""){
+      resetUploadForm();
+      updateUploadStepUI(1);
+    }else{
+      ensureAutoSKU();
+      updateUploadStepUI(currentUploadStep||4);
+    }
   }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-async function switchTab(tabName){
+async function switchTab(tabName,isEditAction=false){
   if(tabName!=='settings'&&!isSellerVerifiedAndComplete()){showCustomNotify("Complete verification and profile first.",false);activateTabDirectly('settings');return;}
   if(tabName!=='settings'&&!isSellerApproved()){const s=await syncSellerApprovalStatus(false,false);if(s!=='approved'){showPendingPopup(s);activateTabDirectly('settings');return;}}
+  // যদি নিচের UPLOAD মেনুতে সরাসরি ক্লিক করা হয় (Edit বাটন থেকে না এসে), তবে আগের Edit স্টেট মুছে নতুন ফর্ম চালু করবে
+  if(tabName==='upload'&&!isEditAction){
+    document.getElementById('editingProductId').value="";
+    currentUploadStep=1;
+  }
   activateTabDirectly(tabName);
 }
 
@@ -2446,6 +2455,9 @@ function resetUploadForm(){
   document.getElementById('moq_units').value='100';
   document.getElementById('wholesale_tier2_qty').value='300';
   document.getElementById('custom_size_note').checked=true;
+  currentUploadStep=1;
+  selectedModeValue='retail';
+  document.querySelectorAll('.mode-box').forEach(b=>b.classList.remove('clicked'));
   currentProductSKU='';
   variantsSkuList=[];
   generateSKU();
@@ -2459,6 +2471,7 @@ function resetUploadForm(){
   syncFlatCategorySelection('');
   syncAllPricingLive();
   const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=true;
+  const qBtn=document.getElementById('quickSavePricingBtn');if(qBtn)qBtn.style.display='none';
   document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';
 }
 
@@ -2570,7 +2583,7 @@ async function editProduct(pid){
     syncAllPricingLive();
     document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-floppy-disk"></i> UPDATE';
     currentUploadStep=4;
-    switchTab('upload');
+    switchTab('upload',true);
   }catch(e){showCustomNotify("Fetch failed.",false);}
 }
 
