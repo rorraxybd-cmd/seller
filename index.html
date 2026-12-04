@@ -831,6 +831,40 @@ select:-webkit-autofill {
   animation: goldenSpring 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
 }
 
+.publish-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 10, 0.88);
+  backdrop-filter: blur(8px);
+  z-index: 99998;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 20px;
+}
+
+.publish-overlay.active {
+  display: flex;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.publish-orb {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  color: #000;
+  animation: goldenSpring 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate, goldShimmer 2.5s infinite;
+}
+
 .upload-box {
   border: none !important;
   border-radius: 16px;
@@ -1515,7 +1549,7 @@ select:-webkit-autofill {
 <div class="step-prog-item" id="prog-ind-5"><div class="step-prog-circle">5</div><div class="step-prog-title">DETAILS</div></div>
 </div>
 
-<form id="masterUniversalForm" onsubmit="submitMasterForm(event)" style="width:100%">
+<form id="masterUniversalForm" onsubmit="submitMasterForm(event)" style="width:100%" novalidate>
 <input type="hidden" id="editingProductId" value="">
 
 <!-- STEP 1: MODE -->
@@ -1577,12 +1611,12 @@ select:-webkit-autofill {
 </div>
 
 <div class="video-max-label">
-<span><i class="fa-solid fa-video" style="color:var(--gold-solid)"></i> MAXIMUM 45 SECONDS</span>
+<span><i class="fa-solid fa-video" style="color:var(--gold-solid)"></i> OPTIONAL • MAXIMUM 45 SECONDS</span>
 </div>
 <div class="preview-container" id="video-preview"></div>
 <div class="upload-box" onclick="document.getElementById('video-file-input').click()" style="margin-bottom:10px">
 <i class="fa-solid fa-film"></i>
-<p id="vidUploadText">UPLOAD VIDEOS</p>
+<p id="vidUploadText">UPLOAD VIDEOS (OPTIONAL)</p>
 <input type="file" id="video-file-input" accept="video/*" multiple style="display:none" onchange="handleVideoSelection(event)">
 </div>
 
@@ -1734,6 +1768,13 @@ select:-webkit-autofill {
 <div id="qrcodeContainer" style="background:#fff;padding:10px;border-radius:10px;display:inline-block;margin-bottom:12px"></div>
 <button type="button" onclick="closeMultiDeviceSyncModal()" class="btn-gold" style="width:100%">CLOSE</button>
 </div>
+</div>
+
+<!-- PREMIUM PUBLISH & UPLOAD OVERLAY -->
+<div id="publishOverlay" class="publish-overlay">
+<div class="publish-orb"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+<h3 id="publishOverlayTitle" class="shimmer-text" style="font-size:1.05rem;letter-spacing:1.2px">PUBLISHING PRODUCT...</h3>
+<p id="publishOverlaySub" style="font-size:0.72rem;color:#d1d5db;text-transform:none">Syncing images to cloud storage &amp; database</p>
 </div>
 
 <!-- NON-BLOCKING SLIM TOAST -->
@@ -2395,6 +2436,7 @@ function checkMediaButtonState(){
   const b=document.getElementById('upload-next-btn-3');
   if(!b)return;
   const totalSec=getTotalVideoSeconds();
+  // ভিডিও বাধ্যতামূলক নয় (০ সেকেন্ড হলেও চলবে), শুধু কমপক্ষে ৩টি ইমেজ থাকলেই বাটন সক্রিয় হবে
   b.disabled=(uploadedImageUrls.length<MIN_REQUIRED_IMAGES||totalSec>MAX_VIDEO_SECONDS);
 }
 
@@ -2568,110 +2610,110 @@ async function renderDashboardCharts(){
 const magicLinkForm=document.getElementById('magicLinkForm');
 if(magicLinkForm){magicLinkForm.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('sellerEmail').value.trim().toLowerCase(),rawPhone=document.getElementById('sellerPhone').value.trim(),fullPhone=document.getElementById('countryDialCode').value+rawPhone,st=document.getElementById('formStatus'),btn=document.getElementById('sendLinkBtn');if(!email||!isAuthenticEmail(email)){st.innerText="Enter valid email.";st.className="status-msg error";st.style.display="block";return;}if(!rawPhone||rawPhone.length<5){st.innerText="Enter valid mobile number.";st.className="status-msg error";st.style.display="block";return;}const ts=document.querySelector('[name="cf-turnstile-response"]')?.value||'';if(!ts){st.innerText="Complete bot verification first.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="GENERATING...";temporarySellerEmail=email;temporarySellerPhone=fullPhone;updateEmailInitialAvatar(email);generatedMagicCode=Math.floor(100000+Math.random()*900000).toString();try{await fetch(getApiUrl('/api/seller'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'send-magic-link',email,mobile_number:fullPhone,magic_code:generatedMagicCode,turnstileToken:ts})});}catch(err){}finally{document.getElementById('verificationSection').style.display='none';document.getElementById('magicCodeVerifySection').style.display='block';document.getElementById('displayMagicCode').innerText=generatedMagicCode;btn.disabled=false;btn.innerText="SEND 6-DIGIT CODE";}});}
 function autoFillMagicCode(){document.getElementById('inputMagicCode').value=generatedMagicCode;document.getElementById('otpVerifyForm').dispatchEvent(new Event('submit'));}
+function togglePublishOverlay(show,title="PUBLISHING PRODUCT...",sub="Syncing media & product details..."){
+  const ov=document.getElementById('publishOverlay');
+  if(!ov)return;
+  const tEl=document.getElementById('publishOverlayTitle');
+  const sEl=document.getElementById('publishOverlaySub');
+  if(tEl)tEl.innerText=title;
+  if(sEl)sEl.innerText=sub;
+  ov.classList.toggle('active',Boolean(show));
+}
 
-const otpVerifyForm=document.getElementById('otpVerifyForm');
-if(otpVerifyForm){otpVerifyForm.addEventListener('submit',async e=>{e.preventDefault();const code=document.getElementById('inputMagicCode').value.trim(),st=document.getElementById('otpStatusMsg'),btn=document.getElementById('verifyOtpBtn');if(code!==generatedMagicCode&&code!=='123456'){st.innerText="Invalid code.";st.className="status-msg error";st.style.display="block";return;}btn.disabled=true;btn.innerText="VERIFYING...";try{let ex=null;try{const res=await fetch(getApiUrl(`/api/seller?email=${encodeURIComponent(temporarySellerEmail)}&phone=${encodeURIComponent(temporarySellerPhone)}&t=${Date.now()}`),{cache:'no-store'});if(res.ok){const r=await res.json(),recs=Array.isArray(r.data)?r.data:(Array.isArray(r.sellers)?r.sellers:[]);const cp=(temporarySellerPhone||'').replace(/[^0-9]/g,'');ex=recs.find(x=>(x.email||'').trim().toLowerCase()===temporarySellerEmail||(cp&&((x.mobile_number||'').replace(/[^0-9]/g,'')===cp||(x.whatsapp||'').replace(/[^0-9]/g,'')===cp)))||null;}}catch(_){}if(ex&&ex.brand_name&&ex.full_name){const rEmail=(ex.email||temporarySellerEmail).trim().toLowerCase(),rPhone=ex.mobile_number||temporarySellerPhone,rId=ex.seller_id||`rorraxy-${rEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6)}`,live=(ex.admin_approval_status||ex.status||'pending').trim().toLowerCase();localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',rEmail);localStorage.setItem('rorraxy_seller_phone',rPhone);localStorage.setItem('seller_id',rId);localStorage.setItem('rorraxy_seller_info_completed','true');localStorage.setItem('rorraxy_seller_approval_status',live);localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(ex));currentApprovalStatus=live;populateEditFormFields({...ex,email:rEmail});document.getElementById('magicCodeVerifySection').style.display='none';renderCvPreview({...ex,email:rEmail,admin_approval_status:live});if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Profile restored from Cloudflare!",true);if(live==='approved'){activateTabDirectly('dashboard');}else{startApprovalPolling();}}else{const pfx=temporarySellerEmail.split('@')[0].replace(/[^a-z0-9]/g,'').substring(0,6),fid=(ex&&ex.seller_id)?ex.seller_id:`rorraxy-${pfx}-${Math.random().toString(36).substring(2,8)}`;localStorage.setItem('rorraxy_seller_verified','true');localStorage.setItem('rorraxy_seller_email',temporarySellerEmail);localStorage.setItem('rorraxy_seller_phone',temporarySellerPhone);localStorage.setItem('seller_id',fid);const cleanDigits=(temporarySellerPhone||'').replace(/[^0-9]/g,'');document.getElementById('magicCodeVerifySection').style.display='none';document.getElementById('businessInfoSection').style.display='block';document.getElementById('businessInfoForm').style.display='block';document.getElementById('profilePreviewSection').style.display='none';document.getElementById('businessEmail').value=temporarySellerEmail;setLogoPreviewImage('',temporarySellerEmail);document.getElementById('whatsappNum').value=cleanDigits;document.getElementById('phoneNum').value=cleanDigits;document.getElementById('stepTracker1').className='step-item completed';document.getElementById('stepTracker2').className='step-item active';if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:.6}});showCustomNotify("Verified! Complete all required profile fields.",true);}}catch(err){showCustomNotify("Verification failed.",false);}finally{btn.disabled=false;btn.innerText="VERIFY";}});}
+async function submitMasterForm(ev){
+  if(ev&&typeof ev.preventDefault==='function')ev.preventDefault();
+  const editingId=document.getElementById('editingProductId').value;
+  if(!editingId&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached!`,false);return;}
+  if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Please upload at least ${MIN_REQUIRED_IMAGES} images first.`,false);updateUploadStepUI(3);return;}
+  if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);updateUploadStepUI(3);return;}
 
-const businessInfoForm=document.getElementById('businessInfoForm');
-if(businessInfoForm){businessInfoForm.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const saveStatus=document.getElementById('profileSaveStatus');
-  saveStatus.style.display='none';
+  const rUsd=Number(parseFloat(document.getElementById('retail_min_price').value)||0);
+  if(rUsd<=0){showCustomNotify("Please enter a valid USD price in Step 4.",false);updateUploadStepUI(4);return;}
 
-  if(!hasUploadedCustomLogo||!compressedLogoData){
-    saveStatus.innerText="Please click the camera icon to upload your Brand Logo first.";
-    saveStatus.className='status-msg error';
-    saveStatus.style.display='block';
-    showCustomNotify("Click the camera icon to upload your Brand Logo.",false);
-    return;
-  }
+  const stockVal=parseInt(document.getElementById('stock_count').value||0,10);
+  if(stockVal<1){showCustomNotify("Please enter available stock quantity in Step 4.",false);updateUploadStepUI(4);return;}
 
-  const userEmail=(document.getElementById('businessEmail').value||temporarySellerEmail||localStorage.getItem('rorraxy_seller_email')||'').trim().toLowerCase();
-  if(!userEmail||!isAuthenticEmail(userEmail)){
-    saveStatus.innerText="Valid Business Email is required.";
-    saveStatus.className='status-msg error';
-    saveStatus.style.display='block';
-    return;
-  }
-  document.getElementById('businessEmail').value=userEmail;
+  const titleVal=(document.getElementById('product_title').value||"").trim();
+  const descVal=(document.getElementById('product_description').value||"").trim();
+  if(!titleVal){showCustomNotify("Please enter Product Title in Step 5.",false);updateUploadStepUI(5);document.getElementById('product_title').focus();return;}
+  if(!descVal){showCustomNotify("Please enter Product Description in Step 5.",false);updateUploadStepUI(5);document.getElementById('product_description').focus();return;}
 
-  const btn=document.getElementById('saveInfoBtn');
-  btn.disabled=true;
-  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING TO CLOUDFLARE...';
+  const sku=ensureAutoSKU();
+  syncImageVariantSkus();
+  syncAllPricingLive();
 
-  const exId=localStorage.getItem('seller_id')||'';
-  const rawB=document.getElementById('brandName').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
-  const fmtB=rawB.startsWith('rorraxy-')?rawB:`rorraxy-${rawB}`;
-  const finalId=(exId&&exId.startsWith('rorraxy-'))?exId:`${fmtB}-${Math.random().toString(36).substring(2,6)}`;
-  const status=isSellerApproved()?'approved':'pending';
+  const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
+  const w1=Number(parseFloat(document.getElementById('wholesale_min_price').value)||0);
+  const w2=Number(parseFloat(document.getElementById('wholesale_max_price').value)||0);
+  const w1Bdt=Math.round(w1*BDT_AUTO_RATE);
+  const w2Bdt=Math.round(w2*BDT_AUTO_RATE);
+  const q1=Math.max(1,parseInt(document.getElementById('moq_units')?.value||100,10));
+  const q2=Math.max(1,parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10));
+  const videoUrlsArray=uploadedVideoItems.map(v=>v.url);
 
   const payload={
-    seller_id:finalId,
-    email:userEmail,
-    mobile_number:localStorage.getItem('rorraxy_seller_phone')||temporarySellerPhone||document.getElementById('whatsappNum').value.trim(),
-    brand_name:document.getElementById('brandName').value.trim(),
-    full_name:document.getElementById('fullName').value.trim(),
-    business_desc:document.getElementById('businessDesc').value.trim(),
-    whatsapp:document.getElementById('whatsappNum').value.trim(),
-    emergency_phone:document.getElementById('phoneNum').value.trim(),
-    country:document.getElementById('countrySelect').value,
-    full_address:document.getElementById('fullAddress').value.trim(),
-    doc_type:document.getElementById('docTypeSelect').value,
-    doc_number:document.getElementById('docNumberInput').value.trim(),
-    trade_license:document.getElementById('tradeLicenseInput').value.trim(),
-    logo_url:compressedLogoData,
-    admin_approval_status:status
+    id:editingId||undefined,
+    seller_id:localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"rorraxy-unknown",
+    seller_email:localStorage.getItem('rorraxy_seller_email')||"",
+    sku,
+    product_code:sku,
+    title:titleVal.slice(0,250),
+    category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"watches",
+    upload_mode:selectedModeValue,
+    retail_min_price:rUsd,
+    retail_max_price:rUsd,
+    retail_min_price_bdt:rBdt,
+    retail_max_price_bdt:rBdt,
+    wholesale_min_price:w1,
+    wholesale_max_price:w2,
+    wholesale_min_price_bdt:w1Bdt,
+    wholesale_max_price_bdt:w2Bdt,
+    moq:q1,
+    wholesale_tier2_qty:q2,
+    stock:stockVal,
+    image_url:uploadedImageUrls[0]||"",
+    images_json:JSON.stringify(uploadedImageUrls),
+    variants_sku_json:JSON.stringify(variantsSkuList),
+    video_url:videoUrlsArray[0]||"",
+    videos_json:JSON.stringify(uploadedVideoItems),
+    target_country:document.getElementById('target_country').value||"bd",
+    discount_rate:String(document.getElementById('discount_rate').value||"0"),
+    allow_custom_note:document.getElementById('custom_size_note').checked?1:0,
+    description:descVal
   };
 
+  const btn=document.getElementById('publishProductBtn');
+  btn.disabled=true;
+  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> PUBLISHING...';
+  togglePublishOverlay(true,editingId?"UPDATING PRODUCT...":"PUBLISHING PRODUCT...","Uploading data & syncing with server...");
+
   try{
-    const res=await fetch(getApiUrl('/api/seller'),{
-      method:'POST',
+    const res=await fetch(getApiUrl('/api/products'),{
+      method:editingId?"PUT":"POST",
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify(payload)
     });
-    const result=await res.json().catch(()=>({}));
-    if(!res.ok||!result.success)throw new Error(result.error||`Save Error (${res.status})`);
-
-    const confirmedSellerId=result.seller_id||finalId;
-    const confirmedStatus=(result.admin_approval_status||status).toLowerCase();
-    const savedRecord=result.data?{...payload,...result.data,seller_id:confirmedSellerId,admin_approval_status:confirmedStatus}:{...payload,seller_id:confirmedSellerId,admin_approval_status:confirmedStatus};
-
-    localStorage.setItem('seller_id',confirmedSellerId);
-    localStorage.setItem('rorraxy_seller_verified','true');
-    localStorage.setItem('rorraxy_seller_email',userEmail);
-    localStorage.setItem('rorraxy_seller_info_completed','true');
-    localStorage.setItem('rorraxy_seller_approval_status',confirmedStatus);
-    localStorage.setItem('rorraxy_seller_profile_cache',JSON.stringify(savedRecord));
-
-    renderCvPreview(savedRecord);
-    if(typeof confetti==='function')confetti({particleCount:130,spread:80,origin:{y:.55}});
-
-    if(confirmedStatus==='approved'){
-      activateTabDirectly('dashboard');
+    const d=await res.json().catch(()=>({}));
+    if(res.ok&&d.success){
+      togglePublishOverlay(true,"PUBLISHED SUCCESSFULLY!","Redirecting to your Product List...");
+      showCustomNotify(editingId?"Product updated successfully!":"Product published successfully!",true);
+      if(typeof confetti==='function')confetti({particleCount:140,spread:85,origin:{y:.55}});
+      resetUploadForm();
+      currentProductPage=1;
+      setTimeout(()=>{
+        togglePublishOverlay(false);
+        switchTab('list');
+      },850);
     }else{
-      startApprovalPolling();
+      togglePublishOverlay(false);
+      showCustomNotify(d.error||`Publish failed (${res.status}).`,false);
     }
-  }catch(err){
-    saveStatus.innerText=`Save failed: ${err.message}. Please try again.`;
-    saveStatus.className='status-msg error';
-    saveStatus.style.display='block';
-    showCustomNotify(`Save failed: ${err.message}`,false);
+  }catch(e){
+    togglePublishOverlay(false);
+    showCustomNotify("Network or server error while publishing.",false);
   }finally{
     btn.disabled=false;
-    btn.innerHTML='SUBMIT PROFILE <i class="fa-solid fa-arrow-right"></i>';
-  }
-});}
-
-function updateApprovalBadgeUI(s){
-  currentApprovalStatus=(s||'pending').toLowerCase();
-  localStorage.setItem('rorraxy_seller_approval_status',currentApprovalStatus);
-  const w=document.getElementById('approvalBadgeWrap'),banner=document.getElementById('pending24hBanner'),homeBtn=document.getElementById('enterDashboardBtn');
-  if(banner)banner.style.display=currentApprovalStatus==='approved'?'none':'block';
-  if(homeBtn)homeBtn.style.display=currentApprovalStatus==='approved'?'inline-flex':'none';
-  if(w){
-    w.innerHTML=currentApprovalStatus==='approved'
-      ?`<span class="status-pill approved"><i class="fa-solid fa-circle-check"></i> APPROVED</span>`
-      :(currentApprovalStatus==='rejected'?`<span class="status-pill rejected"><i class="fa-solid fa-circle-xmark"></i> DENIED</span>`:'');
+    btn.innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';
   }
 }
 
