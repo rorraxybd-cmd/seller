@@ -1698,8 +1698,8 @@ select:-webkit-autofill {
 </div>
 </div>
 <div class="form-group">
-<label>AVAILABLE STOCK<span class="req-star">*</span></label>
-<input type="number" min="1" class="form-control" id="stock_count" placeholder="Enter stock quantity" required inputmode="numeric">
+<label>STOCK <span style="font-size:.58rem;color:#4ade80;font-weight:700">(OPTIONAL • MADE TO ORDER)</span></label>
+<input type="number" min="0" class="form-control" id="stock_count" placeholder="Leave blank for Made-to-Order" inputmode="numeric">
 </div>
 </div>
 <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
@@ -2046,7 +2046,8 @@ function renderProductPage(page){
     const w1=Number(parseFloat(p.wholesale_min_price||0)).toFixed(2),w2=Number(parseFloat(p.wholesale_max_price||0)).toFixed(2);
     const flag=getFlag(p.target_country||'bd');
     const isWholesaleMode=(p.upload_mode==='wholesale'||p.upload_mode==='both');
-    return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td>${(p.category||'').toUpperCase().replace(/-/g,' ')}</td><td><div style="font-weight:700">Retail: $${rUsd.toFixed(2)} <span style="color:var(--gold-solid)">• Auto ৳${rBdt.toLocaleString('en-US')}</span></div><div style="font-size:.58rem;color:#4ade80">Net: $${netUsd}</div>${isWholesaleMode?`<div style="font-size:.58rem;color:#fcf6ba">W: Sample $${rUsd.toFixed(2)} (Free Shipping) | ${q1}+: $${w1} | ${q2}+: $${w2}</div>`:''}</td><td>${p.stock}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+    const stockBadge=(!p.stock||Number(p.stock)>=999)?`<span style="font-size:.6rem;background:rgba(212,175,55,.15);color:#fcf6ba;padding:3px 7px;border-radius:6px;font-weight:800">MADE TO ORDER</span>`:`${p.stock}`;
+    return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td>${(p.category||'').toUpperCase().replace(/-/g,' ')}</td><td><div style="font-weight:700">Retail: $${rUsd.toFixed(2)} <span style="color:var(--gold-solid)">• Auto ৳${rBdt.toLocaleString('en-US')}</span></div><div style="font-size:.58rem;color:#4ade80">Net: $${netUsd}</div>${isWholesaleMode?`<div style="font-size:.58rem;color:#fcf6ba">W: Sample $${rUsd.toFixed(2)} (Free Shipping) | ${q1}+: $${w1} | ${q2}+: $${w2}</div>`:''}</td><td>${stockBadge}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
   }).join('');
   const pagBar=document.getElementById('productPaginationBar');
   pagBar.innerHTML=totalPages<=1?'':Array.from({length:totalPages},(_,i)=>`<button type="button" class="page-btn ${i+1===currentProductPage?'active':''}" onclick="renderProductPage(${i+1})">${i+1}</button>`).join('');
@@ -2543,7 +2544,7 @@ async function editProduct(pid){
     document.getElementById('wholesale_max_price').value=p.wholesale_max_price??"";
     document.getElementById('moq_units').value=p.moq||"100";
     document.getElementById('wholesale_tier2_qty').value=p.wholesale_tier2_qty||"300";
-    document.getElementById('stock_count').value=p.stock||"";
+    document.getElementById('stock_count').value=(p.stock&&Number(p.stock)<999)?p.stock:"";
     document.getElementById('discount_rate').value=p.discount_rate||"";
     document.getElementById('custom_size_note').checked=p.allow_custom_note===1;
     if(p.target_country)document.getElementById('target_country').value=p.target_country;
@@ -2630,8 +2631,10 @@ async function submitMasterForm(ev){
   const rUsd=Number(parseFloat(document.getElementById('retail_min_price').value)||0);
   if(rUsd<=0){showCustomNotify("Please enter a valid USD price in Step 4.",false);updateUploadStepUI(4);return;}
 
-  const stockVal=parseInt(document.getElementById('stock_count').value||0,10);
-  if(stockVal<1){showCustomNotify("Please enter available stock quantity in Step 4.",false);updateUploadStepUI(4);return;}
+  const rawStock=(document.getElementById('stock_count').value||"").trim();
+  const parsedStock=parseInt(rawStock,10);
+  const isMadeToOrder=(!rawStock||isNaN(parsedStock)||parsedStock<=0);
+  const stockVal=isMadeToOrder?999:parsedStock;
 
   const titleVal=(document.getElementById('product_title').value||"").trim();
   const descVal=(document.getElementById('product_description').value||"").trim();
@@ -2671,6 +2674,7 @@ async function submitMasterForm(ev){
     moq:q1,
     wholesale_tier2_qty:q2,
     stock:stockVal,
+    made_to_order:isMadeToOrder?1:0,
     image_url:uploadedImageUrls[0]||"",
     images_json:JSON.stringify(uploadedImageUrls),
     variants_sku_json:JSON.stringify(variantsSkuList),
