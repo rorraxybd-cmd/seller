@@ -759,6 +759,30 @@ select:-webkit-autofill {
   background: linear-gradient(145deg, #12121b, #09090f);
   flex-shrink: 0;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  cursor: grab;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+  border: 1.5px solid transparent;
+  user-select: none;
+}
+
+.preview-card:active {
+  cursor: grabbing;
+}
+
+.preview-card.is-cover-media {
+  border-color: rgba(212, 175, 55, 0.72);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+}
+
+.preview-card.dragging {
+  opacity: 0.45;
+  transform: scale(0.95);
+}
+
+.preview-card.drag-over {
+  border-color: var(--pink);
+  transform: scale(1.04);
+  box-shadow: 0 0 18px rgba(255, 42, 133, 0.35);
 }
 
 .preview-card.video-card {
@@ -771,6 +795,65 @@ select:-webkit-autofill {
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
+}
+
+.preview-cover-tag {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  background: var(--gold);
+  color: #000;
+  font-size: 0.5rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.preview-order-arrows {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  display: flex;
+  gap: 3px;
+  z-index: 2;
+}
+
+.preview-card.is-cover-media .preview-order-arrows {
+  top: 23px;
+}
+
+.preview-move-btn {
+  background: rgba(0, 0, 0, 0.82);
+  color: #fcf6ba;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 5px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.preview-move-btn:hover {
+  background: var(--gold-solid);
+  color: #000;
+}
+
+.reorder-hint-bar {
+  font-size: 0.6rem;
+  color: var(--gold-solid);
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .preview-dur-badge {
@@ -802,6 +885,7 @@ select:-webkit-autofill {
   align-items: center;
   justify-content: center;
   transition: background 0.2s;
+  z-index: 2;
 }
 
 .preview-del-btn:hover {
@@ -1600,9 +1684,12 @@ select:-webkit-autofill {
 <label style="font-size:.65rem;font-weight:800;color:var(--gold-solid)">AUTO PRODUCT SKU<span class="req-star">*</span></label>
 <span id="variantSkuBadge" style="font-size:.6rem;color:#4ade80;font-weight:700">AUTO-GENERATED</span>
 </div>
-<input type="text" class="form-control" id="product_sku" maxlength="32" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9\-_]/g,'');currentProductSKU=this.value;syncImageVariantSkus()" required style="text-transform:uppercase;font-weight:800;letter-spacing:.8px">
+<input type="text" class="form-control" id="product_sku" maxlength="32" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9\-_]/g,'');currentProductSKU=this.value;syncImageVariantSkus();renderImagePreviews()" required style="text-transform:uppercase;font-weight:800;letter-spacing:.8px">
 </div>
 
+<div id="image-reorder-hint" class="reorder-hint-bar" style="display:none">
+<i class="fa-solid fa-arrows-left-right"></i> DRAG &amp; DROP OR USE ARROWS TO REORDER (#1 IS MAIN COVER IMAGE)
+</div>
 <div class="preview-container" id="image-preview"></div>
 <div class="upload-box" onclick="document.getElementById('image-file-input').click()" style="margin-bottom:14px">
 <i class="fa-solid fa-cloud-arrow-up"></i>
@@ -1612,6 +1699,9 @@ select:-webkit-autofill {
 
 <div class="video-max-label">
 <span><i class="fa-solid fa-video" style="color:var(--gold-solid)"></i> OPTIONAL • MAXIMUM 45 SECONDS</span>
+</div>
+<div id="video-reorder-hint" class="reorder-hint-bar" style="display:none">
+<i class="fa-solid fa-arrows-left-right"></i> DRAG &amp; DROP OR USE ARROWS TO REORDER VIDEOS (#1 PLAYS FIRST)
 </div>
 <div class="preview-container" id="video-preview"></div>
 <div class="upload-box" onclick="document.getElementById('video-file-input').click()" style="margin-bottom:10px">
@@ -1812,6 +1902,7 @@ const MAX_SELLER_PRODUCTS=50,ITEMS_PER_PAGE=20,RETAIL_COMMISSION_RATE=15,RETAIL_
 let cachedSellerProducts=[],currentProductPage=1,approvalPollTimer=null;
 const chartInstances={};
 let currentUploadStep=1,selectedModeValue="retail",uploadedImageUrls=[],uploadedVideoItems=[],currentProductSKU="",variantsSkuList=[],generatedMagicCode='',temporarySellerEmail='',temporarySellerPhone='';
+let draggedMediaType=null,draggedMediaIndex=null;
 window.selectedCategoryValue="";
 let compressedLogoData="";
 let hasUploadedCustomLogo=false;
@@ -2206,6 +2297,119 @@ function syncImageVariantSkus(){
   }
 }
 
+/* MEDIA DRAG & DROP + ARROW REORDERING SYSTEM */
+function handleMediaDragStart(ev,type,idx){
+  draggedMediaType=type;
+  draggedMediaIndex=idx;
+  ev.currentTarget.classList.add('dragging');
+  if(ev.dataTransfer){
+    ev.dataTransfer.effectAllowed='move';
+    ev.dataTransfer.setData('text/plain',`${type}:${idx}`);
+  }
+}
+
+function handleMediaDragOver(ev,type){
+  if(draggedMediaType!==type)return;
+  ev.preventDefault();
+  if(ev.dataTransfer)ev.dataTransfer.dropEffect='move';
+  ev.currentTarget.classList.add('drag-over');
+}
+
+function handleMediaDragLeave(ev){
+  ev.currentTarget.classList.remove('drag-over');
+}
+
+function handleMediaDrop(ev,type,targetIdx){
+  ev.preventDefault();
+  ev.currentTarget.classList.remove('drag-over');
+  if(draggedMediaType!==type||draggedMediaIndex===null||draggedMediaIndex===targetIdx)return;
+  if(type==='image'){
+    const moved=uploadedImageUrls.splice(draggedMediaIndex,1)[0];
+    uploadedImageUrls.splice(targetIdx,0,moved);
+    syncImageVariantSkus();
+    renderImagePreviews();
+  }else if(type==='video'){
+    const moved=uploadedVideoItems.splice(draggedMediaIndex,1)[0];
+    uploadedVideoItems.splice(targetIdx,0,moved);
+    renderVideoPreviews();
+  }
+  draggedMediaType=null;
+  draggedMediaIndex=null;
+}
+
+function handleMediaDragEnd(ev){
+  ev.currentTarget.classList.remove('dragging');
+  document.querySelectorAll('.preview-card.drag-over').forEach(el=>el.classList.remove('drag-over'));
+  draggedMediaType=null;
+  draggedMediaIndex=null;
+}
+
+function moveMediaOrder(type,fromIdx,toIdx){
+  if(type==='image'){
+    if(toIdx<0||toIdx>=uploadedImageUrls.length)return;
+    const item=uploadedImageUrls.splice(fromIdx,1)[0];
+    uploadedImageUrls.splice(toIdx,0,item);
+    syncImageVariantSkus();
+    renderImagePreviews();
+  }else if(type==='video'){
+    if(toIdx<0||toIdx>=uploadedVideoItems.length)return;
+    const item=uploadedVideoItems.splice(fromIdx,1)[0];
+    uploadedVideoItems.splice(toIdx,0,item);
+    renderVideoPreviews();
+  }
+}
+
+function removeUploadedImageAt(idx){
+  uploadedImageUrls.splice(idx,1);
+  syncImageVariantSkus();
+  renderImagePreviews();
+  checkMediaButtonState();
+}
+
+function renderImagePreviews(){
+  const pc=document.getElementById('image-preview');
+  const hint=document.getElementById('image-reorder-hint');
+  if(!pc)return;
+  syncImageVariantSkus();
+  if(hint)hint.style.display=uploadedImageUrls.length>1?'flex':'none';
+  pc.innerHTML=uploadedImageUrls.map((url,idx)=>{
+    const imgSku=variantsSkuList[idx]?.sku||currentProductSKU;
+    const isFirst=idx===0;
+    const isLast=idx===uploadedImageUrls.length-1;
+    return `<div class="preview-card ${isFirst?'is-cover-media':''}" draggable="true" ondragstart="handleMediaDragStart(event,'image',${idx})" ondragover="handleMediaDragOver(event,'image')" ondragleave="handleMediaDragLeave(event)" ondrop="handleMediaDrop(event,'image',${idx})" ondragend="handleMediaDragEnd(event)">
+      ${isFirst?'<span class="preview-cover-tag">#1 COVER</span>':''}
+      ${uploadedImageUrls.length>1?`<div class="preview-order-arrows">
+        ${!isFirst?`<button type="button" class="preview-move-btn" title="Move Left" onclick="event.stopPropagation();moveMediaOrder('image',${idx},${idx-1})"><i class="fa-solid fa-chevron-left"></i></button>`:''}
+        ${!isLast?`<button type="button" class="preview-move-btn" title="Move Right" onclick="event.stopPropagation();moveMediaOrder('image',${idx},${idx+1})"><i class="fa-solid fa-chevron-right"></i></button>`:''}
+      </div>`:''}
+      <img src="${url}">
+      <span class="preview-dur-badge">${imgSku}</span>
+      <button type="button" class="preview-del-btn" onclick="event.stopPropagation();removeUploadedImageAt(${idx})"><i class="fa-solid fa-xmark"></i></button>
+    </div>`;
+  }).join('');
+}
+
+function renderVideoPreviews(){
+  const pc=document.getElementById('video-preview');
+  const hint=document.getElementById('video-reorder-hint');
+  if(!pc)return;
+  if(hint)hint.style.display=uploadedVideoItems.length>1?'flex':'none';
+  pc.innerHTML=uploadedVideoItems.map((v,idx)=>{
+    const isFirst=idx===0;
+    const isLast=idx===uploadedVideoItems.length-1;
+    return `<div class="preview-card video-card ${isFirst?'is-cover-media':''}" draggable="true" ondragstart="handleMediaDragStart(event,'video',${idx})" ondragover="handleMediaDragOver(event,'video')" ondragleave="handleMediaDragLeave(event)" ondrop="handleMediaDrop(event,'video',${idx})" ondragend="handleMediaDragEnd(event)">
+      ${isFirst?'<span class="preview-cover-tag">#1 MAIN</span>':''}
+      ${uploadedVideoItems.length>1?`<div class="preview-order-arrows">
+        ${!isFirst?`<button type="button" class="preview-move-btn" title="Move Left" onclick="event.stopPropagation();moveMediaOrder('video',${idx},${idx-1})"><i class="fa-solid fa-chevron-left"></i></button>`:''}
+        ${!isLast?`<button type="button" class="preview-move-btn" title="Move Right" onclick="event.stopPropagation();moveMediaOrder('video',${idx},${idx+1})"><i class="fa-solid fa-chevron-right"></i></button>`:''}
+      </div>`:''}
+      <video src="${v.url}" controls playsinline></video>
+      <span class="preview-dur-badge">${v.duration}s</span>
+      <button type="button" class="preview-del-btn" onclick="event.stopPropagation();removeUploadedVideo('${v.url}')"><i class="fa-solid fa-xmark"></i></button>
+    </div>`;
+  }).join('');
+}
+
 const buildR2Folder=()=>`products/${localStorage.getItem('seller_id')||'unknown'}/${(ensureAutoSKU()||'misc').replace(/[^A-Z0-9\-_]/gi,'')}`;
 
 function compressImageToMinimumWebP(file,maxW=280,maxH=280,targetMaxKB=28){
@@ -2398,10 +2602,8 @@ window.handleImageSelection=async function(ev){
       const d=await res.json();
       if(d.success&&d.url){
         uploadedImageUrls.push(d.url);
-        syncImageVariantSkus();
-        const imgSku=variantsSkuList[uploadedImageUrls.length-1]?.sku||currentProductSKU;
-        card.className='preview-card';
-        card.innerHTML=`<img src="${d.url}"><span class="preview-dur-badge">${imgSku}</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(u=>u!=='${d.url}');syncImageVariantSkus();checkMediaButtonState()"><i class="fa-solid fa-xmark"></i></button>`;
+        card.remove();
+        renderImagePreviews();
         checkMediaButtonState();
       }else{
         card.remove();
@@ -2414,6 +2616,7 @@ window.handleImageSelection=async function(ev){
   }));
   ev.target.value='';
   lbl.innerText="UPLOAD IMAGES";
+  renderImagePreviews();
   checkMediaButtonState();
 };
 
@@ -2453,8 +2656,8 @@ window.handleVideoSelection=async function(ev){
       const d=await res.json();
       if(d.success&&d.url){
         uploadedVideoItems.push({url:d.url,duration:Number(dur.toFixed(1))});
-        card.className='preview-card video-card';
-        card.innerHTML=`<video src="${d.url}" controls playsinline></video><span class="preview-dur-badge">${dur.toFixed(1)}s</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();removeUploadedVideo('${d.url}')"><i class="fa-solid fa-xmark"></i></button>`;
+        card.remove();
+        renderVideoPreviews();
         updateVideoCounterUI();
         checkMediaButtonState();
         showCustomNotify(`Video uploaded (${dur.toFixed(1)}s).`,true);
@@ -2468,12 +2671,14 @@ window.handleVideoSelection=async function(ev){
     }
   }
   ev.target.value='';
-  lbl.innerText="UPLOAD VIDEOS";
+  lbl.innerText="UPLOAD VIDEOS (OPTIONAL)";
+  renderVideoPreviews();
   checkMediaButtonState();
 };
 
 function removeUploadedVideo(url){
   uploadedVideoItems=uploadedVideoItems.filter(v=>v.url!==url);
+  renderVideoPreviews();
   updateVideoCounterUI();
   checkMediaButtonState();
 }
@@ -2501,84 +2706,14 @@ function resetUploadForm(){
   uploadedImageUrls=[];
   uploadedVideoItems=[];
   updateVideoCounterUI();
-  document.getElementById('image-preview').innerHTML='';
-  document.getElementById('video-preview').innerHTML='';
+  renderImagePreviews();
+  renderVideoPreviews();
   window.selectedCategoryValue='';
   syncFlatCategorySelection('');
   syncAllPricingLive();
   const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=true;
   const qBtn=document.getElementById('quickSavePricingBtn');if(qBtn)qBtn.style.display='none';
   document.getElementById('publishProductBtn').innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';
-}
-
-async function submitMasterForm(ev){
-  ev.preventDefault();
-  const editingId=document.getElementById('editingProductId').value;
-  if(!editingId&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached!`,false);return;}
-  if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Upload at least ${MIN_REQUIRED_IMAGES} images.`,false);updateUploadStepUI(3);return;}
-  if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);updateUploadStepUI(3);return;}
-
-  const sku=ensureAutoSKU();
-  syncImageVariantSkus();
-  syncAllPricingLive();
-
-  const rUsd=Number(parseFloat(document.getElementById('retail_min_price').value)||0);
-  const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
-  const w1=Number(parseFloat(document.getElementById('wholesale_min_price').value)||0);
-  const w2=Number(parseFloat(document.getElementById('wholesale_max_price').value)||0);
-  const w1Bdt=Math.round(w1*BDT_AUTO_RATE);
-  const w2Bdt=Math.round(w2*BDT_AUTO_RATE);
-  const q1=Math.max(1,parseInt(document.getElementById('moq_units')?.value||100,10));
-  const q2=Math.max(1,parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10));
-  const videoUrlsArray=uploadedVideoItems.map(v=>v.url);
-
-  const payload={
-    id:editingId||undefined,
-    seller_id:localStorage.getItem('seller_id')||localStorage.getItem('rorraxy_seller_email')||"rorraxy-unknown",
-    seller_email:localStorage.getItem('rorraxy_seller_email')||"",
-    sku,
-    product_code:sku,
-    title:document.getElementById('product_title').value.trim().slice(0,250),
-    category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"watches",
-    upload_mode:selectedModeValue,
-    retail_min_price:rUsd,
-    retail_max_price:rUsd,
-    retail_min_price_bdt:rBdt,
-    retail_max_price_bdt:rBdt,
-    wholesale_min_price:w1,
-    wholesale_max_price:w2,
-    wholesale_min_price_bdt:w1Bdt,
-    wholesale_max_price_bdt:w2Bdt,
-    moq:q1,
-    wholesale_tier2_qty:q2,
-    stock:parseInt(document.getElementById('stock_count').value||1),
-    image_url:uploadedImageUrls[0]||"",
-    images_json:JSON.stringify(uploadedImageUrls),
-    variants_sku_json:JSON.stringify(variantsSkuList),
-    video_url:videoUrlsArray[0]||"",
-    videos_json:JSON.stringify(uploadedVideoItems),
-    target_country:document.getElementById('target_country').value||"bd",
-    discount_rate:document.getElementById('discount_rate').value||"0",
-    allow_custom_note:document.getElementById('custom_size_note').checked?1:0,
-    description:document.getElementById('product_description').value||""
-  };
-
-  const btn=document.getElementById('publishProductBtn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING...';
-  try{
-    const res=await fetch(getApiUrl('/api/products'),{
-      method:editingId?"PUT":"POST",
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload)
-    });
-    const d=await res.json();
-    if(d.success){
-      showCustomNotify(editingId?"Product updated in Cloudflare D1!":"Product published to Cloudflare D1!",true);
-      if(typeof confetti==='function')confetti({particleCount:120,spread:80,origin:{y:.5}});
-      resetUploadForm();
-      currentProductPage=1;
-      setTimeout(()=>switchTab('list'),350);
-    }else showCustomNotify(d.error||"Save failed.",false);
-  }catch(e){showCustomNotify("Save error.",false);}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-check"></i> PUBLISH';}
 }
 
 async function editProduct(pid){
@@ -2606,14 +2741,11 @@ async function editProduct(pid){
     window.selectedCategoryValue=p.category||"";syncFlatCategorySelection(window.selectedCategoryValue);
     uploadedImageUrls=p.images_json?JSON.parse(p.images_json):(p.image_url?[p.image_url]:[]);
     syncImageVariantSkus();
-    document.getElementById('image-preview').innerHTML=uploadedImageUrls.map((u,idx)=>{
-      const imgSku=variantsSkuList[idx]?.sku||currentProductSKU;
-      return `<div class="preview-card"><img src="${u}"><span class="preview-dur-badge">${imgSku}</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();uploadedImageUrls=uploadedImageUrls.filter(x=>x!=='${u}');syncImageVariantSkus();checkMediaButtonState()"><i class="fa-solid fa-xmark"></i></button></div>`;
-    }).join('');
+    renderImagePreviews();
     try{
       uploadedVideoItems=p.videos_json?JSON.parse(p.videos_json):(p.video_url?[{url:p.video_url,duration:15}]:[]);
     }catch(_){uploadedVideoItems=p.video_url?[{url:p.video_url,duration:15}]:[];}
-    document.getElementById('video-preview').innerHTML=uploadedVideoItems.map(v=>`<div class="preview-card video-card"><video src="${v.url}" controls playsinline></video><span class="preview-dur-badge">${v.duration}s</span><button type="button" class="preview-del-btn" onclick="this.parentElement.remove();removeUploadedVideo('${v.url}')"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
+    renderVideoPreviews();
     updateVideoCounterUI();
     checkMediaButtonState();
     syncAllPricingLive();
