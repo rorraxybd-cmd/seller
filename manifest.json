@@ -1,6 +1,6 @@
 {
-  "name": "rorraxy - All-in-One Global Ecosystem",
-  "short_name": "rorraxy",
+  "name": "seller-rorraxy - All-in-One Global Ecosystem",
+  "short_name": "seller",
   "description": "All-in-One Global Ecosystem supporting global business solutions, retail, wholesale shopping, tech academy, and financial management across 200+ countries with passkey security.",
   "start_url": "/",
   "scope": "/",
@@ -10,7 +10,7 @@
   "orientation": "any",
   "dir": "ltr",
   "lang": "en",
-  "categories": ["shopping", "business", "education", "finance"],
+  "categories": ["shopping", "business", "education","seller", "finance"],
   "icons": [
     {
       "src": "/icon-192.png",
