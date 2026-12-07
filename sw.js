@@ -1,8 +1,4 @@
-/**
- * rorraxy - Advanced Offline-First PWA Service Worker
- */
-
-const CACHE_NAME = 'seller-rorraxy-v4';
+const CACHE_NAME = 'seller-v4';
 
 const STATIC_ASSETS = [
   '/',
