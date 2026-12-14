@@ -230,6 +230,7 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
+/* 16 Categories 4x4 Grid on Desktop & Responsive on Mobile */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1648,7 +1649,7 @@ select:-webkit-autofill {
 </div>
 </div>
 
-<!-- STEP 2: CATEGORY (EXACT MATCH WITH RETAIL STORE CATEGORIES + ELEMENT & TOOLS & MACHINE) -->
+<!-- STEP 2: CATEGORY (EXACT 16 CATEGORIES) -->
 <div class="step-section" id="upload-step-2" style="display:none;width:100%">
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-border-all"></i> STEP 2: SELECT CATEGORY</span></div>
@@ -1657,18 +1658,20 @@ select:-webkit-autofill {
 <div id="main-categories" class="category-grid">
 <div class="cat-box" data-category-key="watches" onclick="pickFlatCategory(this,'watches')"><i class="fa-solid fa-clock"></i><span>WATCHES</span></div>
 <div class="cat-box" data-category-key="jewelry" onclick="pickFlatCategory(this,'jewelry')"><i class="fa-solid fa-gem"></i><span>JEWELRY</span></div>
-<div class="cat-box" data-category-key="bracelets" onclick="pickFlatCategory(this,'bracelets')"><i class="fa-solid fa-ring"></i><span>BRACELETS</span></div>
 <div class="cat-box" data-category-key="clocks" onclick="pickFlatCategory(this,'clocks')"><i class="fa-solid fa-clock-rotate-left"></i><span>CLOCKS</span></div>
 <div class="cat-box" data-category-key="lamps-lighting" onclick="pickFlatCategory(this,'lamps-lighting')"><i class="fa-solid fa-lightbulb"></i><span>LAMPS &amp; LIGHTING</span></div>
-<div class="cat-box" data-category-key="wall-art-decor" onclick="pickFlatCategory(this,'wall-art-decor')"><i class="fa-solid fa-image"></i><span>WALL ART &amp; DECOR</span></div>
+<div class="cat-box" data-category-key="wall-art" onclick="pickFlatCategory(this,'wall-art')"><i class="fa-solid fa-image"></i><span>WALL ART</span></div>
+<div class="cat-box" data-category-key="sculptures" onclick="pickFlatCategory(this,'sculptures')"><i class="fa-solid fa-monument"></i><span>SCULPTURES</span></div>
+<div class="cat-box" data-category-key="resin-craft" onclick="pickFlatCategory(this,'resin-craft')"><i class="fa-solid fa-droplet"></i><span>RESIN CRAFT</span></div>
+<div class="cat-box" data-category-key="kitchen-dining" onclick="pickFlatCategory(this,'kitchen-dining')"><i class="fa-solid fa-utensils"></i><span>KITCHEN &amp; DINING</span></div>
+<div class="cat-box" data-category-key="glassware" onclick="pickFlatCategory(this,'glassware')"><i class="fa-solid fa-wine-glass"></i><span>GLASSWARE</span></div>
+<div class="cat-box" data-category-key="clay-cement" onclick="pickFlatCategory(this,'clay-cement')"><i class="fa-solid fa-hands-holding-circle"></i><span>CLAY &amp; CEMENT</span></div>
+<div class="cat-box" data-category-key="toys-games" onclick="pickFlatCategory(this,'toys-games')"><i class="fa-solid fa-puzzle-piece"></i><span>TOYS &amp; GAMES</span></div>
+<div class="cat-box" data-category-key="desk-office" onclick="pickFlatCategory(this,'desk-office')"><i class="fa-solid fa-briefcase"></i><span>DESK &amp; OFFICE</span></div>
+<div class="cat-box" data-category-key="furniture" onclick="pickFlatCategory(this,'furniture')"><i class="fa-solid fa-couch"></i><span>FURNITURE</span></div>
+<div class="cat-box" data-category-key="home-living" onclick="pickFlatCategory(this,'home-living')"><i class="fa-solid fa-house-chimney"></i><span>HOME &amp; LIVING</span></div>
 <div class="cat-box" data-category-key="luxury-gifts" onclick="pickFlatCategory(this,'luxury-gifts')"><i class="fa-solid fa-gift"></i><span>LUXURY GIFTS</span></div>
 <div class="cat-box" data-category-key="accessories" onclick="pickFlatCategory(this,'accessories')"><i class="fa-solid fa-crown"></i><span>ACCESSORIES</span></div>
-<div class="cat-box" data-category-key="cloth" onclick="pickFlatCategory(this,'cloth')"><i class="fa-solid fa-shirt"></i><span>CLOTH</span></div>
-<div class="cat-box" data-category-key="sports" onclick="pickFlatCategory(this,'sports')"><i class="fa-solid fa-trophy"></i><span>SPORTS</span></div>
-<div class="cat-box" data-category-key="pottery-clay" onclick="pickFlatCategory(this,'pottery-clay')"><i class="fa-solid fa-hands-holding-circle"></i><span>POTTERY &amp; CLAY</span></div>
-<div class="cat-box" data-category-key="shoes" onclick="pickFlatCategory(this,'shoes')"><i class="fa-solid fa-shoe-prints"></i><span>SHOES</span></div>
-<div class="cat-box" data-category-key="element" onclick="pickFlatCategory(this,'element')"><i class="fa-solid fa-cubes"></i><span>ELEMENT</span></div>
-<div class="cat-box" data-category-key="tools-machine" onclick="pickFlatCategory(this,'tools-machine')"><i class="fa-solid fa-screwdriver-wrench"></i><span>TOOLS &amp; MACHINE</span></div>
 </div>
 </div>
 </div>
