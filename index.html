@@ -230,7 +230,7 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* 16 Categories 4x4 Grid on Desktop & Responsive on Mobile */
+/* 12 Categories 4x3 Grid on Desktop & Responsive on Mobile */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1649,23 +1649,19 @@ select:-webkit-autofill {
 </div>
 </div>
 
-<!-- STEP 2: CATEGORY (EXACT 16 CATEGORIES) -->
+<!-- STEP 2: CATEGORY (UPDATED 12 CATEGORIES) -->
 <div class="step-section" id="upload-step-2" style="display:none;width:100%">
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-border-all"></i> STEP 2: SELECT CATEGORY</span></div>
 <button type="button" class="btn-secondary" onclick="prevUploadStep(1)" style="margin-bottom:10px"><i class="fa-solid fa-arrow-left"></i> BACK</button>
 <input type="hidden" id="selected-category-input" value="">
 <div id="main-categories" class="category-grid">
-<div class="cat-box" data-category-key="watches" onclick="pickFlatCategory(this,'watches')"><i class="fa-solid fa-clock"></i><span>WATCHES</span></div>
+<div class="cat-box" data-category-key="watch-bracelet" onclick="pickFlatCategory(this,'watch-bracelet')"><i class="fa-solid fa-clock"></i><span>WATCH &amp; BRACELET</span></div>
 <div class="cat-box" data-category-key="jewelry" onclick="pickFlatCategory(this,'jewelry')"><i class="fa-solid fa-gem"></i><span>JEWELRY</span></div>
 <div class="cat-box" data-category-key="clocks" onclick="pickFlatCategory(this,'clocks')"><i class="fa-solid fa-clock-rotate-left"></i><span>CLOCKS</span></div>
 <div class="cat-box" data-category-key="lamps-lighting" onclick="pickFlatCategory(this,'lamps-lighting')"><i class="fa-solid fa-lightbulb"></i><span>LAMPS &amp; LIGHTING</span></div>
 <div class="cat-box" data-category-key="wall-art" onclick="pickFlatCategory(this,'wall-art')"><i class="fa-solid fa-image"></i><span>WALL ART</span></div>
-<div class="cat-box" data-category-key="sculptures" onclick="pickFlatCategory(this,'sculptures')"><i class="fa-solid fa-monument"></i><span>SCULPTURES</span></div>
-<div class="cat-box" data-category-key="resin-craft" onclick="pickFlatCategory(this,'resin-craft')"><i class="fa-solid fa-droplet"></i><span>RESIN CRAFT</span></div>
 <div class="cat-box" data-category-key="kitchen-dining" onclick="pickFlatCategory(this,'kitchen-dining')"><i class="fa-solid fa-utensils"></i><span>KITCHEN &amp; DINING</span></div>
-<div class="cat-box" data-category-key="glassware" onclick="pickFlatCategory(this,'glassware')"><i class="fa-solid fa-wine-glass"></i><span>GLASSWARE</span></div>
-<div class="cat-box" data-category-key="clay-cement" onclick="pickFlatCategory(this,'clay-cement')"><i class="fa-solid fa-hands-holding-circle"></i><span>CLAY &amp; CEMENT</span></div>
 <div class="cat-box" data-category-key="toys-games" onclick="pickFlatCategory(this,'toys-games')"><i class="fa-solid fa-puzzle-piece"></i><span>TOYS &amp; GAMES</span></div>
 <div class="cat-box" data-category-key="desk-office" onclick="pickFlatCategory(this,'desk-office')"><i class="fa-solid fa-briefcase"></i><span>DESK &amp; OFFICE</span></div>
 <div class="cat-box" data-category-key="furniture" onclick="pickFlatCategory(this,'furniture')"><i class="fa-solid fa-couch"></i><span>FURNITURE</span></div>
@@ -2986,7 +2982,7 @@ async function submitMasterForm(ev){
     sku,
     product_code:sku,
     title:titleVal.slice(0,250),
-    category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"watches",
+    category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"watch-bracelet",
     upload_mode:selectedModeValue,
     retail_min_price:rUsd,
     retail_max_price:rUsd,
