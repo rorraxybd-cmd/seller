@@ -230,7 +230,7 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* 12 Categories 4x3 Grid on Desktop & Responsive on Mobile */
+/* 11 Main Categories Responsive Grid */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -253,7 +253,7 @@ body {
 
 .cat-box {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.012) 100%);
-  border: none;
+  border: 1px solid transparent;
   border-radius: 14px;
   padding: 15px 6px;
   display: flex;
@@ -262,11 +262,11 @@ body {
   justify-content: center;
   gap: 8px;
   cursor: pointer;
-  min-height: 80px;
+  min-height: 84px;
   text-align: center;
   position: relative;
   overflow: hidden;
-  transition: transform 0.22s, background 0.22s;
+  transition: transform 0.22s, background 0.22s, border-color 0.22s;
 }
 
 .cat-box i {
@@ -278,7 +278,7 @@ body {
 }
 
 .cat-box span {
-  font-size: 0.62rem;
+  font-size: 0.61rem;
   font-weight: 700;
   color: #fff;
   line-height: 1.25;
@@ -287,6 +287,7 @@ body {
 
 .cat-box:hover, .cat-box.clicked {
   background: linear-gradient(145deg, rgba(212, 175, 55, 0.2) 0%, rgba(255, 42, 133, 0.14) 100%);
+  border-color: rgba(212, 175, 55, 0.45);
   transform: translateY(-2px);
 }
 
@@ -295,6 +296,64 @@ body {
   background-size: 220% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Sub-Category Pills Panel */
+.subcat-panel {
+  margin-top: 14px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.045);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.subcat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 520px) {
+  .subcat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.subcat-pill {
+  background: #0d0d16;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 11px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.subcat-pill strong {
+  font-size: 0.68rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.subcat-pill small {
+  font-size: 0.58rem;
+  color: var(--gray);
+  text-transform: none;
+  line-height: 1.3;
+}
+
+.subcat-pill:hover, .subcat-pill.active {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: var(--gold-solid);
+}
+
+.subcat-pill.active strong {
+  color: #fcf6ba;
 }
 
 .commission-notice {
@@ -308,13 +367,13 @@ body {
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   color: #e5e7eb;
 }
 
 .net-preview-strip {
-  margin-top: 8px;
-  padding: 8px 11px;
+  margin-top: 9px;
+  padding: 9px 11px;
   border-radius: 10px;
   background: rgba(46, 213, 115, 0.07);
   display: flex;
@@ -339,6 +398,30 @@ body {
   font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.4px;
+}
+
+.affiliate-preset-row {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+
+.aff-chip {
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  color: #fcf6ba;
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.aff-chip:hover {
+  background: var(--gold);
+  color: #000;
 }
 
 .pagination-bar {
@@ -485,6 +568,13 @@ body {
   line-height: 1;
 }
 
+.opt-tag {
+  font-size: 0.56rem;
+  color: var(--gray);
+  font-weight: 600;
+  text-transform: none;
+}
+
 .form-control, .form-select, textarea.form-control, .clean-input {
   width: 100%;
   background: #0e0e16 !important;
@@ -499,6 +589,14 @@ body {
   transition: border-color 0.2s, background 0.2s;
   -webkit-appearance: none;
   appearance: none;
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 14px !important;
+  padding-right: 34px !important;
 }
 
 .form-control::placeholder, textarea.form-control::placeholder {
@@ -530,6 +628,25 @@ select:-webkit-autofill {
   -webkit-text-fill-color: #ffffff !important;
   caret-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
+}
+
+.address-section-box {
+  grid-column: span 2;
+  background: rgba(212, 175, 55, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.14);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 4px 0;
+}
+
+.address-section-title {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--gold-solid);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .flag-discount-group {
@@ -1464,7 +1581,7 @@ select:-webkit-autofill {
 
 @media (max-width: 600px) {
   .form-grid { grid-template-columns: 1fr; gap: 8px; }
-  .form-group.full-width { grid-column: span 1; }
+  .form-group.full-width, .address-section-box { grid-column: span 1; }
   body { padding: 14px 10px 84px 10px; }
 }
 </style>
@@ -1506,7 +1623,7 @@ select:-webkit-autofill {
 <label>MOBILE NUMBER<span class="req-star">*</span></label>
 <div class="clean-phone-group">
 <select class="country-code-select" id="countryDialCode"></select>
-<input type="tel" class="form-control phone-control" id="sellerPhone" placeholder="Mobile number" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+<input type="tel" class="form-control phone-control" id="sellerPhone" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
 </div>
 </div>
 <div id="formStatus" class="status-msg"></div>
@@ -1562,7 +1679,7 @@ select:-webkit-autofill {
 <div class="form-grid">
 <div class="stat-card" style="min-height:auto;padding:12px"><label style="font-size:.54rem" class="gold-title">EMAIL</label><span id="prevEmail" style="font-size:.66rem;text-transform:none;word-break:break-all">--</span></div>
 <div class="stat-card" style="min-height:auto;padding:12px"><label style="font-size:.54rem" class="gold-title">WHATSAPP</label><span id="prevWhatsapp" style="font-size:.66rem">--</span></div>
-<div class="stat-card" style="min-height:auto;padding:12px"><label style="font-size:.54rem" class="gold-title">COUNTRY</label><span id="prevCountry" style="font-size:.66rem">--</span></div>
+<div class="stat-card" style="min-height:auto;padding:12px"><label style="font-size:.54rem" class="gold-title">LOCATION</label><span id="prevCountry" style="font-size:.66rem;text-transform:none">--</span></div>
 <div class="stat-card" style="min-height:auto;padding:12px"><label style="font-size:.54rem" class="gold-title">SELLER ID</label><span id="prevSellerId" style="font-size:.66rem;color:var(--gold-solid);word-break:break-all">--</span></div>
 </div>
 <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:4px">
@@ -1592,8 +1709,43 @@ select:-webkit-autofill {
 <div class="form-group"><label class="shimmer-text">WHATSAPP NUMBER<span class="req-star">*</span></label><input type="tel" class="form-control" id="whatsappNum" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
 <div class="form-group full-width"><label class="shimmer-text">BUSINESS DESCRIPTION<span class="req-star">*</span></label><textarea class="form-control" id="businessDesc" rows="3" maxlength="250" placeholder="Write complete details about your products, craft, and store..." required></textarea></div>
 <div class="form-group"><label class="shimmer-text">EMERGENCY PHONE<span class="req-star">*</span></label><input type="tel" class="form-control" id="phoneNum" placeholder="01800000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
-<div class="form-group"><label class="shimmer-text">COUNTRY<span class="req-star">*</span></label><select class="form-select" id="countrySelect" required></select></div>
-<div class="form-group full-width"><label class="shimmer-text">FULL SHOP / PICKUP ADDRESS<span class="req-star">*</span></label><input type="text" class="form-control" id="fullAddress" placeholder="House, Road, Area, City, Postal Code" required></div>
+<div class="form-group"><label class="shimmer-text">COUNTRY<span class="req-star">*</span></label><select class="form-select" id="countrySelect" required><option value="Bangladesh" selected>🇧🇩 Bangladesh</option></select></div>
+
+<!-- STRUCTURED BANGLADESH PICKUP / SHOP ADDRESS -->
+<div class="address-section-box">
+<div class="address-section-title"><i class="fa-solid fa-location-dot"></i> PICKUP &amp; SHOP ADDRESS (BANGLADESH)</div>
+<div class="form-grid" style="margin-bottom:0">
+<div class="form-group">
+<label class="shimmer-text">DIVISION<span class="req-star">*</span></label>
+<select class="form-select" id="divisionSelect" onchange="populateDistrictsByDivision(this.value)" required>
+<option value="">Select Division</option>
+</select>
+</div>
+<div class="form-group">
+<label class="shimmer-text">DISTRICT<span class="req-star">*</span></label>
+<select class="form-select" id="districtSelect" required>
+<option value="">Select District</option>
+</select>
+</div>
+<div class="form-group">
+<label class="shimmer-text">UPAZILA / THANA<span class="req-star">*</span></label>
+<input type="text" class="form-control" id="upazilaThanaInput" placeholder="e.g. Sadar / Uttara" required>
+</div>
+<div class="form-group">
+<label class="shimmer-text">UNION / WARD <span class="opt-tag">(Optional)</span></label>
+<input type="text" class="form-control" id="unionWardInput" placeholder="e.g. Ward 05 / Palashbari">
+</div>
+<div class="form-group">
+<label class="shimmer-text">VILLAGE<span class="req-star">*</span></label>
+<input type="text" class="form-control" id="villageInput" placeholder="e.g. Mirpur / South Para" required>
+</div>
+<div class="form-group">
+<label class="shimmer-text">POSTAL / ZIP CODE<span class="req-star">*</span></label>
+<input type="text" class="form-control" id="postalCodeInput" placeholder="e.g. 5400" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)" required>
+</div>
+</div>
+</div>
+
 <div class="form-group"><label class="shimmer-text">VERIFICATION DOCUMENT<span class="req-star">*</span></label><select class="form-select" id="docTypeSelect" required><option value="NID">National ID (NID)</option><option value="BirthCert">Birth Certificate</option><option value="Passport">Passport</option></select></div>
 <div class="form-group"><label class="shimmer-text">DOCUMENT NUMBER<span class="req-star">*</span></label><input type="text" class="form-control" id="docNumberInput" placeholder="Enter NID / ID Number" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required></div>
 <div class="form-group full-width"><label class="shimmer-text">TRADE LICENSE NUMBER<span class="req-star">*</span></label><input type="text" class="form-control" id="tradeLicenseInput" placeholder="Enter Trade License Number or N/A" required></div>
@@ -1613,7 +1765,7 @@ select:-webkit-autofill {
 <div class="form-grid" style="margin-bottom:10px">
 <div class="stat-card" style="min-height:auto;padding:14px"><h3 class="gold-title">PENDING</h3><span id="statPendingShipments" style="font-size:1rem;font-weight:800;color:#facc15">0</span></div>
 <div class="stat-card" style="min-height:auto;padding:14px"><h3 class="gold-title">COMPLETED</h3><span id="statCompletedOrders" style="font-size:1rem;font-weight:800;color:#4ade80">0</span></div>
-<div class="stat-card" style="grid-column:span 2;min-height:auto;padding:14px"><h3 class="gold-title">NET EARNINGS</h3><span id="statStoreEarnings" style="font-size:1.1rem;font-weight:800;color:var(--gold-solid)">$0.00</span></div>
+<div class="stat-card" style="grid-column:span 2;min-height:auto;padding:14px"><h3 class="gold-title">NET EARNINGS</h3><span id="statStoreEarnings" style="font-size:1.1rem;font-weight:800;color:var(--gold-solid)">৳0</span></div>
 </div>
 <div class="table-responsive">
 <table class="seller-table">
@@ -1649,25 +1801,20 @@ select:-webkit-autofill {
 </div>
 </div>
 
-<!-- STEP 2: CATEGORY (UPDATED 12 CATEGORIES) -->
+<!-- STEP 2: CATEGORY (11 MAIN CATEGORIES + SUB-CATEGORIES FROM catagory.txt) -->
 <div class="step-section" id="upload-step-2" style="display:none;width:100%">
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-border-all"></i> STEP 2: SELECT CATEGORY</span></div>
 <button type="button" class="btn-secondary" onclick="prevUploadStep(1)" style="margin-bottom:10px"><i class="fa-solid fa-arrow-left"></i> BACK</button>
 <input type="hidden" id="selected-category-input" value="">
-<div id="main-categories" class="category-grid">
-<div class="cat-box" data-category-key="watch-bracelet" onclick="pickFlatCategory(this,'watch-bracelet')"><i class="fa-solid fa-clock"></i><span>WATCH &amp; BRACELET</span></div>
-<div class="cat-box" data-category-key="jewelry" onclick="pickFlatCategory(this,'jewelry')"><i class="fa-solid fa-gem"></i><span>JEWELRY</span></div>
-<div class="cat-box" data-category-key="clocks" onclick="pickFlatCategory(this,'clocks')"><i class="fa-solid fa-clock-rotate-left"></i><span>CLOCKS</span></div>
-<div class="cat-box" data-category-key="lamps-lighting" onclick="pickFlatCategory(this,'lamps-lighting')"><i class="fa-solid fa-lightbulb"></i><span>LAMPS &amp; LIGHTING</span></div>
-<div class="cat-box" data-category-key="wall-art" onclick="pickFlatCategory(this,'wall-art')"><i class="fa-solid fa-image"></i><span>WALL ART</span></div>
-<div class="cat-box" data-category-key="kitchen-dining" onclick="pickFlatCategory(this,'kitchen-dining')"><i class="fa-solid fa-utensils"></i><span>KITCHEN &amp; DINING</span></div>
-<div class="cat-box" data-category-key="toys-games" onclick="pickFlatCategory(this,'toys-games')"><i class="fa-solid fa-puzzle-piece"></i><span>TOYS &amp; GAMES</span></div>
-<div class="cat-box" data-category-key="desk-office" onclick="pickFlatCategory(this,'desk-office')"><i class="fa-solid fa-briefcase"></i><span>DESK &amp; OFFICE</span></div>
-<div class="cat-box" data-category-key="furniture" onclick="pickFlatCategory(this,'furniture')"><i class="fa-solid fa-couch"></i><span>FURNITURE</span></div>
-<div class="cat-box" data-category-key="home-living" onclick="pickFlatCategory(this,'home-living')"><i class="fa-solid fa-house-chimney"></i><span>HOME &amp; LIVING</span></div>
-<div class="cat-box" data-category-key="luxury-gifts" onclick="pickFlatCategory(this,'luxury-gifts')"><i class="fa-solid fa-gift"></i><span>LUXURY GIFTS</span></div>
-<div class="cat-box" data-category-key="accessories" onclick="pickFlatCategory(this,'accessories')"><i class="fa-solid fa-crown"></i><span>ACCESSORIES</span></div>
+<input type="hidden" id="selected-subcategory-input" value="">
+<div id="main-categories" class="category-grid"></div>
+<div id="subCategoryWrapper" class="subcat-panel" style="display:none">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+<span style="font-size:.68rem;font-weight:800;color:var(--gold-solid)"><i class="fa-solid fa-diagram-project"></i> SELECT SUB-CATEGORY: <span id="activeMainCatLabel" style="color:#fff"></span></span>
+<button type="button" class="btn-gold" style="padding:6px 12px;font-size:.62rem" onclick="nextUploadStep(3)">CONTINUE <i class="fa-solid fa-arrow-right"></i></button>
+</div>
+<div id="subCategoryGrid" class="subcat-grid"></div>
 </div>
 </div>
 </div>
@@ -1694,7 +1841,7 @@ select:-webkit-autofill {
 <div class="preview-container" id="image-preview"></div>
 <div class="upload-box" onclick="document.getElementById('image-file-input').click()" style="margin-bottom:14px">
 <i class="fa-solid fa-cloud-arrow-up"></i>
-<p id="imgUploadText">UPLOAD IMAGES</p>
+<p id="imgUploadText">UPLOAD IMAGES (MIN 3)</p>
 <input type="file" id="image-file-input" accept="image/*" multiple style="display:none" onchange="handleImageSelection(event)">
 </div>
 
@@ -1717,40 +1864,53 @@ select:-webkit-autofill {
 </div>
 </div>
 
-<!-- STEP 4: PRICING -->
+<!-- STEP 4: PRICING (BDT ৳ ONLY + 7% RETAIL / 2% WHOLESALE PLATFORM FEE + DYNAMIC AFFILIATE %) -->
 <div class="step-section" id="upload-step-4" style="display:none;width:100%">
 <div class="info-card">
-<div class="info-card-title"><span><i class="fa-solid fa-tag"></i> STEP 4: RETAIL &amp; WHOLESALE PRICING</span></div>
+<div class="info-card-title"><span><i class="fa-solid fa-bangladeshi-taka-sign"></i> STEP 4: PRICING &amp; AFFILIATE COMMISSION (BDT ৳)</span></div>
 <button type="button" class="btn-secondary" onclick="prevUploadStep(3)" style="margin-bottom:10px"><i class="fa-solid fa-arrow-left"></i> BACK</button>
 <div class="commission-notice">
-<span><i class="fa-solid fa-circle-info" style="color:var(--gold-solid)"></i> AFFILIATE FEE: <strong style="color:var(--gold-solid)">15%</strong></span>
-<span style="color:#4ade80;font-weight:700">WHOLESALE FEE: 7%</span>
+<span><i class="fa-solid fa-building-columns" style="color:var(--gold-solid)"></i> PLATFORM FEE: <strong style="color:var(--gold-solid)">RETAIL 7%</strong> • <strong style="color:#4ade80">WHOLESALE 2%</strong></span>
+<span style="color:#fcf6ba;font-weight:700">CURRENCY: BDT (৳)</span>
 </div>
 
-<!-- RETAIL & SAMPLE PRICE (ALWAYS SYNCED TO WHOLESALE SAMPLE + FREE SHIPPING) -->
+<!-- RETAIL & SAMPLE PRICE IN BDT + SELLER AFFILIATE % (MIN 3%) -->
 <div class="pricing-sub-box" id="retail-price-row">
 <div class="pricing-sub-header">
-<span><i class="fa-solid fa-store"></i> RETAIL &amp; SAMPLE PRICE</span>
+<span><i class="fa-solid fa-store"></i> RETAIL &amp; SAMPLE PRICE (BDT ৳)</span>
 <span class="free-shipping-pill"><i class="fa-solid fa-truck-fast"></i> FREE SHIPPING</span>
 </div>
-<div class="form-group full-width" style="margin-bottom:0">
-<label>PRICE IN USD $<span class="req-star">*</span></label>
-<input type="number" step="0.01" min="0" class="form-control" id="retail_min_price" placeholder="Enter price in USD" inputmode="decimal" oninput="syncAllPricingLive()">
+<div class="form-grid" style="margin-bottom:0">
+<div class="form-group">
+<label>RETAIL PRICE IN TAKA (৳)<span class="req-star">*</span></label>
+<input type="number" step="1" min="1" class="form-control" id="retail_min_price_bdt" placeholder="e.g. 1250" inputmode="numeric" oninput="syncAllPricingLive()">
+<input type="hidden" id="retail_min_price" value="0">
 <input type="hidden" id="retail_max_price" value="0">
-<input type="hidden" id="retail_min_price_bdt" value="0">
 <input type="hidden" id="retail_max_price_bdt" value="0">
 </div>
+<div class="form-group">
+<label>AFFILIATE COMMISSION % <span class="opt-tag">(Min 3%)</span><span class="req-star">*</span></label>
+<input type="number" step="0.5" min="3" max="80" class="form-control" id="retail_affiliate_percent" value="3" placeholder="Min 3%" inputmode="decimal" oninput="syncAllPricingLive()">
+<div class="affiliate-preset-row">
+<button type="button" class="aff-chip" onclick="setAffiliatePreset('retail',3)">3% Min</button>
+<button type="button" class="aff-chip" onclick="setAffiliatePreset('retail',5)">5%</button>
+<button type="button" class="aff-chip" onclick="setAffiliatePreset('retail',10)">10%</button>
+<button type="button" class="aff-chip" onclick="setAffiliatePreset('retail',15)">15%</button>
+<button type="button" class="aff-chip" onclick="setAffiliatePreset('retail',20)">20%</button>
+</div>
+</div>
+</div>
 <div class="net-preview-strip">
-<span>Retail Net Payout:</span>
-<span id="retailNetPreviewText">$0.00 • Auto ৳0</span>
+<span>Retail Net Payout (After 7% Platform + Affiliate):</span>
+<span id="retailNetPreviewText">৳0 (Total Deduction: 10%)</span>
 </div>
 </div>
 
-<!-- WHOLESALE BULK TIERS -->
+<!-- WHOLESALE BULK TIERS IN BDT + SELLER AFFILIATE % (MIN 1%) -->
 <div class="pricing-sub-box" id="wholesale-price-row" style="display:none">
 <div class="pricing-sub-header">
-<span><i class="fa-solid fa-boxes-stacked"></i> WHOLESALE BULK TIERS</span>
-<span class="free-shipping-pill" id="wholesaleSampleMirrorBadge"><i class="fa-solid fa-truck-fast"></i> SAMPLE: $0.00 • FREE SHIPPING</span>
+<span><i class="fa-solid fa-boxes-stacked"></i> WHOLESALE BULK TIERS (BDT ৳)</span>
+<span class="free-shipping-pill" id="wholesaleSampleMirrorBadge"><i class="fa-solid fa-truck-fast"></i> SAMPLE: ৳0 • FREE SHIPPING</span>
 </div>
 <div class="form-grid">
 <div class="form-group">
@@ -1758,34 +1918,45 @@ select:-webkit-autofill {
 <input type="number" min="1" class="form-control" id="moq_units" placeholder="100" value="100" inputmode="numeric" oninput="syncAllPricingLive()">
 </div>
 <div class="form-group">
-<label>100+ PRICE IN USD $<span class="req-star">*</span></label>
-<input type="number" step="0.01" min="0" class="form-control" id="wholesale_min_price" placeholder="Enter price for 100+ pcs" inputmode="decimal" oninput="syncAllPricingLive()">
-<input type="hidden" id="wholesale_min_price_bdt" value="0">
+<label>100+ PRICE IN TAKA (৳)<span class="req-star">*</span></label>
+<input type="number" step="1" min="1" class="form-control" id="wholesale_min_price_bdt" placeholder="e.g. 850" inputmode="numeric" oninput="syncAllPricingLive()">
+<input type="hidden" id="wholesale_min_price" value="0">
 </div>
 </div>
-<div class="form-grid" style="margin-bottom:0">
+<div class="form-grid">
 <div class="form-group">
 <label>300+ QUANTITY<span class="req-star">*</span></label>
 <input type="number" min="1" class="form-control" id="wholesale_tier2_qty" placeholder="300" value="300" inputmode="numeric" oninput="syncAllPricingLive()">
 </div>
 <div class="form-group">
-<label>300+ PRICE IN USD $<span class="req-star">*</span></label>
-<input type="number" step="0.01" min="0" class="form-control" id="wholesale_max_price" placeholder="Enter price for 300+ pcs" inputmode="decimal" oninput="syncAllPricingLive()">
-<input type="hidden" id="wholesale_max_price_bdt" value="0">
+<label>300+ PRICE IN TAKA (৳)<span class="req-star">*</span></label>
+<input type="number" step="1" min="1" class="form-control" id="wholesale_max_price_bdt" placeholder="e.g. 720" inputmode="numeric" oninput="syncAllPricingLive()">
+<input type="hidden" id="wholesale_max_price" value="0">
+</div>
+</div>
+<div class="form-group full-width" style="margin-bottom:0">
+<label>WHOLESALE AFFILIATE COMMISSION % <span class="opt-tag">(Min 1%)</span><span class="req-star">*</span></label>
+<input type="number" step="0.5" min="1" max="80" class="form-control" id="wholesale_affiliate_percent" value="1" placeholder="Min 1%" inputmode="decimal" oninput="syncAllPricingLive()">
+<div class="affiliate-preset-row">
+<button type="button" class="aff-chip" onclick="setAffiliatePreset('wholesale',1)">1% Min</button>
+<button type="button" class="aff-chip" onclick="setAffiliatePreset('wholesale',3)">3%</button>
+<button type="button" class="aff-chip" onclick="setAffiliatePreset('wholesale',5)">5%</button>
+<button type="button" class="aff-chip" onclick="setAffiliatePreset('wholesale',10)">10%</button>
 </div>
 </div>
 <div class="net-preview-strip">
-<span>Wholesale Net Payout:</span>
-<span id="wholesaleNetPreviewText">Sample: $0.00 (Free Shipping) | 100+: $0.00 | 300+: $0.00</span>
+<span>Wholesale Net Payout (After 2% Platform + Affiliate):</span>
+<span id="wholesaleNetPreviewText">Sample: ৳0 | 100+: ৳0 | 300+: ৳0</span>
 </div>
 </div>
 
+<!-- CUSTOMER DISCOUNT % & OPTIONAL STOCK -->
 <div class="form-grid" style="margin-top:8px">
 <div class="form-group">
-<label>COUNTRY &amp; DISCOUNT %<span class="req-star">*</span></label>
+<label>CUSTOMER DISCOUNT % <span class="opt-tag">(For Buyers)</span><span class="req-star">*</span></label>
 <div class="flag-discount-group">
 <select id="target_country" class="flag-country-select" aria-label="Target Country"></select>
-<input type="number" min="0" max="100" class="form-control flag-discount-input" id="discount_rate" placeholder="Discount %" required inputmode="numeric">
+<input type="number" min="0" max="95" class="form-control flag-discount-input" id="discount_rate" placeholder="Discount % (e.g. 10)" value="0" required inputmode="numeric" oninput="syncAllPricingLive()">
 </div>
 </div>
 <div class="form-group">
@@ -1830,7 +2001,7 @@ select:-webkit-autofill {
 </div>
 <div class="table-responsive">
 <table class="seller-table">
-<thead><tr><th>#</th><th>PRODUCT</th><th>CATEGORY</th><th>PRICING ($ / AUTO ৳)</th><th>STOCK</th><th>ACTIONS</th></tr></thead>
+<thead><tr><th>#</th><th>PRODUCT</th><th>CATEGORY</th><th>PRICING (৳ BDT &amp; AFFILIATE)</th><th>STOCK</th><th>ACTIONS</th></tr></thead>
 <tbody id="desktopTableBody"><tr><td colspan="6" style="text-align:center;padding:18px;color:var(--gray)">LOADING PRODUCTS...</td></tr></tbody>
 </table>
 </div>
@@ -1844,8 +2015,8 @@ select:-webkit-autofill {
 <button type="button" class="qr-mini-btn" onclick="openMultiDeviceSyncModal()"><i class="fa-solid fa-qrcode"></i> QR</button>
 </div>
 <section class="stats-grid">
-<div class="stat-card"><h3 class="gold-title">TOTAL REVENUE</h3><div class="value" id="statRevenueVal">$0.00</div><div class="graph-container"><canvas id="chartRevenue"></canvas></div></div>
-<div class="stat-card"><h3 class="gold-title">NET BALANCE</h3><div class="value" id="statBalanceVal">$0.00</div><div class="graph-container"><canvas id="chartBalance"></canvas></div></div>
+<div class="stat-card"><h3 class="gold-title">TOTAL REVENUE</h3><div class="value" id="statRevenueVal">৳0</div><div class="graph-container"><canvas id="chartRevenue"></canvas></div></div>
+<div class="stat-card"><h3 class="gold-title">NET BALANCE</h3><div class="value" id="statBalanceVal">৳0</div><div class="graph-container"><canvas id="chartBalance"></canvas></div></div>
 <div class="stat-card"><h3 class="gold-title">PRODUCTS</h3><div class="value" id="statProductsVal">0 / 50</div><div class="graph-container"><canvas id="chartProducts"></canvas></div></div>
 <div class="stat-card"><h3 class="gold-title">ACTIVE SHIPMENTS</h3><div class="value" id="statOrdersVal">0</div><div class="graph-container"><canvas id="chartOrders"></canvas></div></div>
 </section>
@@ -1881,8 +2052,230 @@ select:-webkit-autofill {
 </nav>
 
 <script>
-const COUNTRY_DATA=[{c:'us',d:'+1',n:'United States'},{c:'af',d:'+93',n:'Afghanistan'},{c:'al',d:'+355',n:'Albania'},{c:'dz',d:'+213',n:'Algeria'},{c:'ad',d:'+376',n:'Andorra'},{c:'ao',d:'+244',n:'Angola'},{c:'ag',d:'+1',n:'Antigua and Barbuda'},{c:'ar',d:'+54',n:'Argentina'},{c:'am',d:'+374',n:'Armenia'},{c:'au',d:'+61',n:'Australia'},{c:'at',d:'+43',n:'Austria'},{c:'az',d:'+994',n:'Azerbaijan'},{c:'bs',d:'+1',n:'Bahamas'},{c:'bh',d:'+973',n:'Bahrain'},{c:'bd',d:'+880',n:'Bangladesh'},{c:'bb',d:'+1',n:'Barbados'},{c:'by',d:'+375',n:'Belarus'},{c:'be',d:'+32',n:'Belgium'},{c:'bz',d:'+501',n:'Belize'},{c:'bj',d:'+229',n:'Benin'},{c:'bt',d:'+975',n:'Bhutan'},{c:'bo',d:'+591',n:'Bolivia'},{c:'ba',d:'+387',n:'Bosnia and Herzegovina'},{c:'bw',d:'+267',n:'Botswana'},{c:'br',d:'+55',n:'Brazil'},{c:'bn',d:'+673',n:'Brunei'},{c:'bg',d:'+359',n:'Bulgaria'},{c:'bf',d:'+226',n:'Burkina Faso'},{c:'bi',d:'+257',n:'Burundi'},{c:'cv',d:'+238',n:'Cabo Verde'},{c:'kh',d:'+855',n:'Cambodia'},{c:'cm',d:'+237',n:'Cameroon'},{c:'ca',d:'+1',n:'Canada'},{c:'cf',d:'+236',n:'Central African Republic'},{c:'td',d:'+235',n:'Chad'},{c:'cl',d:'+56',n:'Chile'},{c:'cn',d:'+86',n:'China'},{c:'co',d:'+57',n:'Colombia'},{c:'km',d:'+269',n:'Comoros'},{c:'cg',d:'+242',n:'Congo'},{c:'cd',d:'+243',n:'Congo (DRC)'},{c:'cr',d:'+506',n:'Costa Rica'},{c:'ci',d:'+225',n:"Cote d'Ivoire"},{c:'hr',d:'+385',n:'Croatia'},{c:'cu',d:'+53',n:'Cuba'},{c:'cy',d:'+357',n:'Cyprus'},{c:'cz',d:'+420',n:'Czech Republic'},{c:'dk',d:'+45',n:'Denmark'},{c:'dj',d:'+253',n:'Djibouti'},{c:'dm',d:'+1',n:'Dominica'},{c:'do',d:'+1',n:'Dominican Republic'},{c:'ec',d:'+593',n:'Ecuador'},{c:'eg',d:'+20',n:'Egypt'},{c:'sv',d:'+503',n:'El Salvador'},{c:'gq',d:'+240',n:'Equatorial Guinea'},{c:'er',d:'+291',n:'Eritrea'},{c:'ee',d:'+372',n:'Estonia'},{c:'sz',d:'+268',n:'Eswatini'},{c:'et',d:'+251',n:'Ethiopia'},{c:'fj',d:'+679',n:'Fiji'},{c:'fi',d:'+358',n:'Finland'},{c:'fr',d:'+33',n:'France'},{c:'ga',d:'+241',n:'Gabon'},{c:'gm',d:'+220',n:'Gambia'},{c:'ge',d:'+995',n:'Georgia'},{c:'de',d:'+49',n:'Germany'},{c:'gh',d:'+233',n:'Ghana'},{c:'gr',d:'+30',n:'Greece'},{c:'gd',d:'+1',n:'Grenada'},{c:'gt',d:'+502',n:'Guatemala'},{c:'gn',d:'+224',n:'Guinea'},{c:'gw',d:'+245',n:'Guinea-Bissau'},{c:'gy',d:'+592',n:'Guyana'},{c:'ht',d:'+509',n:'Haiti'},{c:'hn',d:'+504',n:'Honduras'},{c:'hk',d:'+852',n:'Hong Kong'},{c:'hu',d:'+36',n:'Hungary'},{c:'is',d:'+354',n:'Iceland'},{c:'in',d:'+91',n:'India'},{c:'id',d:'+62',n:'Indonesia'},{c:'ir',d:'+98',n:'Iran'},{c:'iq',d:'+964',n:'Iraq'},{c:'ie',d:'+353',n:'Ireland'},{c:'il',d:'+972',n:'Israel'},{c:'it',d:'+39',n:'Italy'},{c:'jm',d:'+1',n:'Jamaica'},{c:'jp',d:'+81',n:'Japan'},{c:'jo',d:'+962',n:'Jordan'},{c:'kz',d:'+7',n:'Kazakhstan'},{c:'ke',d:'+254',n:'Kenya'},{c:'ki',d:'+686',n:'Kiribati'},{c:'kw',d:'+965',n:'Kuwait'},{c:'kg',d:'+996',n:'Kyrgyzstan'},{c:'la',d:'+856',n:'Laos'},{c:'lv',d:'+371',n:'Latvia'},{c:'lb',d:'+961',n:'Lebanon'},{c:'ls',d:'+266',n:'Lesotho'},{c:'lr',d:'+231',n:'Liberia'},{c:'ly',d:'+218',n:'Libya'},{c:'li',d:'+423',n:'Liechtenstein'},{c:'lt',d:'+370',n:'Lithuania'},{c:'lu',d:'+352',n:'Luxembourg'},{c:'mo',d:'+853',n:'Macao'},{c:'mg',d:'+261',n:'Madagascar'},{c:'mw',d:'+265',n:'Malawi'},{c:'my',d:'+60',n:'Malaysia'},{c:'mv',d:'+960',n:'Maldives'},{c:'ml',d:'+223',n:'Mali'},{c:'mt',d:'+356',n:'Malta'},{c:'mh',d:'+692',n:'Marshall Islands'},{c:'mr',d:'+222',n:'Mauritania'},{c:'mu',d:'+230',n:'Mauritius'},{c:'mx',d:'+52',n:'Mexico'},{c:'fm',d:'+691',n:'Micronesia'},{c:'md',d:'+373',n:'Moldova'},{c:'mc',d:'+377',n:'Monaco'},{c:'mn',d:'+976',n:'Mongolia'},{c:'me',d:'+382',n:'Montenegro'},{c:'ma',d:'+212',n:'Morocco'},{c:'mz',d:'+258',n:'Mozambique'},{c:'mm',d:'+95',n:'Myanmar'},{c:'na',d:'+264',n:'Namibia'},{c:'nr',d:'+674',n:'Nauru'},{c:'np',d:'+977',n:'Nepal'},{c:'nl',d:'+31',n:'Netherlands'},{c:'nz',d:'+64',n:'New Zealand'},{c:'ni',d:'+505',n:'Nicaragua'},{c:'ne',d:'+227',n:'Niger'},{c:'ng',d:'+234',n:'Nigeria'},{c:'kp',d:'+850',n:'North Korea'},{c:'mk',d:'+389',n:'North Macedonia'},{c:'no',d:'+47',n:'Norway'},{c:'om',d:'+968',n:'Oman'},{c:'pw',d:'+680',n:'Palau'},{c:'ps',d:'+970',n:'Palestine'},{c:'pa',d:'+507',n:'Panama'},{c:'pg',d:'+675',n:'Papua New Guinea'},{c:'py',d:'+595',n:'Paraguay'},{c:'pe',d:'+51',n:'Peru'},{c:'ph',d:'+63',n:'Philippines'},{c:'pl',d:'+48',n:'Poland'},{c:'pt',d:'+351',n:'Portugal'},{c:'pr',d:'+1',n:'Puerto Rico'},{c:'qa',d:'+974',n:'Qatar'},{c:'ro',d:'+40',n:'Romania'},{c:'ru',d:'+7',n:'Russia'},{c:'rw',d:'+250',n:'Rwanda'},{c:'kn',d:'+1',n:'Saint Kitts and Nevis'},{c:'lc',d:'+1',n:'Saint Lucia'},{c:'vc',d:'+1',n:'Saint Vincent'},{c:'ws',d:'+685',n:'Samoa'},{c:'sm',d:'+378',n:'San Marino'},{c:'st',d:'+239',n:'Sao Tome and Principe'},{c:'sa',d:'+966',n:'Saudi Arabia'},{c:'sn',d:'+221',n:'Senegal'},{c:'rs',d:'+381',n:'Serbia'},{c:'sc',d:'+248',n:'Seychelles'},{c:'sl',d:'+232',n:'Sierra Leone'},{c:'sg',d:'+65',n:'Singapore'},{c:'sk',d:'+421',n:'Slovakia'},{c:'si',d:'+386',n:'Slovenia'},{c:'sb',d:'+677',n:'Solomon Islands'},{c:'so',d:'+252',n:'Somalia'},{c:'za',d:'+27',n:'South Africa'},{c:'kr',d:'+82',n:'South Korea'},{c:'ss',d:'+211',n:'South Sudan'},{c:'es',d:'+34',n:'Spain'},{c:'lk',d:'+94',n:'Sri Lanka'},{c:'sd',d:'+249',n:'Sudan'},{c:'sr',d:'+597',n:'Suriname'},{c:'se',d:'+46',n:'Sweden'},{c:'ch',d:'+41',n:'Switzerland'},{c:'sy',d:'+963',n:'Syria'},{c:'tw',d:'+886',n:'Taiwan'},{c:'tj',d:'+992',n:'Tajikistan'},{c:'tz',d:'+255',n:'Tanzania'},{c:'th',d:'+66',n:'Thailand'},{c:'tl',d:'+670',n:'Timor-Leste'},{c:'tg',d:'+228',n:'Togo'},{c:'to',d:'+676',n:'Tonga'},{c:'tt',d:'+1',n:'Trinidad and Tobago'},{c:'tn',d:'+216',n:'Tunisia'},{c:'tr',d:'+90',n:'Turkey'},{c:'tm',d:'+993',n:'Turkmenistan'},{c:'tv',d:'+688',n:'Tuvalu'},{c:'ug',d:'+256',n:'Uganda'},{c:'ua',d:'+380',n:'Ukraine'},{c:'ae',d:'+971',n:'United Arab Emirates'},{c:'gb',d:'+44',n:'United Kingdom'},{c:'uy',d:'+598',n:'Uruguay'},{c:'uz',d:'+998',n:'Uzbekistan'},{c:'vu',d:'+678',n:'Vanuatu'},{c:'va',d:'+379',n:'Vatican City'},{c:'ve',d:'+58',n:'Venezuela'},{c:'vn',d:'+84',n:'Vietnam'},{c:'ye',d:'+967',n:'Yemen'},{c:'zm',d:'+260',n:'Zambia'},{c:'zw',d:'+263',n:'Zimbabwe'}];
-const getFlag=cc=>(!cc||cc.length!==2)?'🌐':String.fromCodePoint(...cc.toUpperCase().split('').map(c=>127397+c.charCodeAt()));
+/* BANGLADESH 8 DIVISIONS & 64 DISTRICTS */
+const BD_DIVISIONS_DISTRICTS = {
+  "Barishal": ["Barguna", "Barishal", "Bhola", "Jhalokati", "Patuakhali", "Pirojpur"],
+  "Chattogram": ["Bandarban", "Brahmanbaria", "Chandpur", "Chattogram", "Comilla", "Cox's Bazar", "Feni", "Khagrachhari", "Lakshmipur", "Noakhali", "Rangamati"],
+  "Dhaka": ["Dhaka", "Faridpur", "Gazipur", "Gopalganj", "Kishoreganj", "Madaripur", "Manikganj", "Munshiganj", "Narayanganj", "Narsingdi", "Rajbari", "Shariatpur", "Tangail"],
+  "Khulna": ["Bagerhat", "Chuadanga", "Jashore", "Jhenaidah", "Khulna", "Kushtia", "Magura", "Meherpur", "Narail", "Satkhira"],
+  "Mymensingh": ["Jamalpur", "Mymensingh", "Netrokona", "Sherpur"],
+  "Rajshahi": ["Bogura", "Chapainawabganj", "Joypurhat", "Naogaon", "Natore", "Pabna", "Rajshahi", "Sirajganj"],
+  "Rangpur": ["Dinajpur", "Gaibandha", "Kurigram", "Lalmonirhat", "Nilphamari", "Panchagarh", "Rangpur", "Thakurgaon"],
+  "Sylhet": ["Habiganj", "Moulvibazar", "Sunamganj", "Sylhet"]
+};
+
+function populateBangladeshAddressDropdowns(selectedDiv = "", selectedDist = "") {
+  const divSel = document.getElementById("divisionSelect");
+  const distSel = document.getElementById("districtSelect");
+  if (!divSel || !distSel) return;
+
+  const divisions = Object.keys(BD_DIVISIONS_DISTRICTS);
+  divSel.innerHTML = `<option value="">Select Division</option>` + divisions.map(d => `<option value="${d}"${d === selectedDiv ? " selected" : ""}>${d}</option>`).join("");
+
+  if (selectedDiv && BD_DIVISIONS_DISTRICTS[selectedDiv]) {
+    populateDistrictsByDivision(selectedDiv, selectedDist);
+  } else {
+    distSel.innerHTML = `<option value="">Select District</option>`;
+  }
+}
+
+function populateDistrictsByDivision(divisionName, preselectDist = "") {
+  const distSel = document.getElementById("districtSelect");
+  if (!distSel) return;
+  const districts = BD_DIVISIONS_DISTRICTS[divisionName] || [];
+  distSel.innerHTML = `<option value="">Select District</option>` + districts.map(dist => `<option value="${dist}"${dist === preselectDist ? " selected" : ""}>${dist}</option>`).join("");
+}
+
+/* 11 STRUCTURED CATEGORIES FROM catagory.txt */
+const CATALOG_CATEGORIES = [
+  {
+    key: "electronics-gadgets",
+    label: "ELECTRONICS & GADGETS",
+    icon: "fa-solid fa-microchip",
+    subs: [
+      { key: "smartphones-tablets", label: "Smartphones & Tablets", desc: "Android Phones, iPhones, Tablets, Power Banks, Chargers, Cases" },
+      { key: "computers-laptops", label: "Computers & Laptops", desc: "Laptops, Desktop PCs, Monitors, Keyboards, Mouse, Printers, Networking" },
+      { key: "tv-audio-cameras", label: "TV, Audio & Cameras", desc: "Smart TVs, Soundbars, Headphones, Earbuds, DSLR & Action Cameras, Drones" },
+      { key: "smartwatches-wearables", label: "Smartwatches & Wearables", desc: "Smartwatches, Fitness Bands, VR Headsets, Smart Glasses" },
+      { key: "home-kitchen-appliances", label: "Home & Kitchen Appliances", desc: "Refrigerators, Washing Machines, ACs, Microwave Ovens, Blenders, Fans" }
+    ]
+  },
+  {
+    key: "fashion-apparel",
+    label: "FASHION & APPAREL",
+    icon: "fa-solid fa-shirt",
+    subs: [
+      { key: "mens-fashion", label: "Men’s Fashion", desc: "Shirts, T-Shirts, Pants, Jeans, Panjabi, Suits, Innerwear, Winter Wear" },
+      { key: "womens-fashion", label: "Women’s Fashion", desc: "Saree, Salwar Kameez, Kurtis, Tops, Western Wear, Hijab & Abaya, Lingerie" },
+      { key: "kids-baby-fashion", label: "Kids & Baby Fashion", desc: "Boys’ Clothing, Girls’ Clothing, Newborn Baby Sets, School Uniforms" },
+      { key: "footwear", label: "Footwear", desc: "Men’s Shoes, Women’s Heels & Flats, Sneakers, Sandals, Kids’ Footwear" },
+      { key: "bags-watches-accessories", label: "Bags, Watches & Accessories", desc: "Backpacks, Handbags, Wallets, Luggage, Wristwatches, Sunglasses, Jewelry" }
+    ]
+  },
+  {
+    key: "health-beauty-care",
+    label: "HEALTH, BEAUTY & PERSONAL CARE",
+    icon: "fa-solid fa-spa",
+    subs: [
+      { key: "skincare-makeup", label: "Skincare & Makeup", desc: "Face Wash, Moisturizers, Sunscreen, Serums, Foundation, Lipstick, Eye Makeup" },
+      { key: "hair-body-care", label: "Hair & Body Care", desc: "Shampoo, Conditioner, Hair Oil, Body Wash, Lotions, Deodorants" },
+      { key: "perfumes-grooming", label: "Perfumes & Grooming", desc: "Men’s & Women’s Perfumes, Trimmers, Shaving Kits, Beard Care" },
+      { key: "health-wellness", label: "Health & Wellness", desc: "Vitamins, Supplements, Protein Powder, First Aid, BP & Glucose Monitors" }
+    ]
+  },
+  {
+    key: "home-furniture-living",
+    label: "HOME, FURNITURE & LIVING",
+    icon: "fa-solid fa-couch",
+    subs: [
+      { key: "furniture", label: "Furniture", desc: "Sofa Sets, Beds, Wardrobes, Dining Tables, Office Chairs & Desks" },
+      { key: "home-decor-lighting", label: "Home Decor & Lighting", desc: "Wall Art, Curtains, Carpets, Mirrors, Showpieces, LED Lights & Lamps" },
+      { key: "kitchen-dining", label: "Kitchen & Dining", desc: "Cookware, Dinner Sets, Water Bottles, Lunch Boxes, Kitchen Organizers" },
+      { key: "bedding-bath", label: "Bedding & Bath", desc: "Bedsheets, Pillows, Blankets, Towels, Bathroom Accessories" },
+      { key: "cleaning-garden", label: "Cleaning & Garden", desc: "Mops, Detergents, Air Fresheners, Indoor Plants, Pots & Gardening Tools" }
+    ]
+  },
+  {
+    key: "groceries-food-essentials",
+    label: "GROCERIES & FOOD ESSENTIALS",
+    icon: "fa-solid fa-basket-shopping",
+    subs: [
+      { key: "cooking-essentials", label: "Cooking Essentials", desc: "Rice, Flour, Cooking Oil, Spices, Salt, Sugar, Lentils" },
+      { key: "fresh-produce", label: "Fresh Produce", desc: "Fresh Fruits, Vegetables, Fish, Meat, Eggs, Dairy Products" },
+      { key: "snacks-beverages", label: "Snacks & Beverages", desc: "Biscuits, Chips, Chocolates, Tea, Coffee, Juices, Soft Drinks" },
+      { key: "bakery-breakfast", label: "Bakery & Breakfast", desc: "Bread, Cakes, Honey, Jam, Oats, Cereals, Noodles" },
+      { key: "organic-frozen-foods", label: "Organic & Frozen Foods", desc: "Organic Honey & Ghee, Diet Foods, Frozen Snacks" }
+    ]
+  },
+  {
+    key: "mother-baby-kids",
+    label: "MOTHER, BABY & KIDS",
+    icon: "fa-solid fa-baby-carriage",
+    subs: [
+      { key: "baby-care-diapering", label: "Baby Care & Diapering", desc: "Diapers, Baby Wipes, Baby Lotion, Powder, Shampoo, Bath Tubs" },
+      { key: "feeding-nursing", label: "Feeding & Nursing", desc: "Baby Formula, Milk Bottles, Sterilizers, Breast Pumps, Baby Food" },
+      { key: "baby-gear-nursery", label: "Baby Gear & Nursery", desc: "Strollers, Baby Carriers, Walkers, Cribs, Car Seats" },
+      { key: "toys-learning", label: "Toys & Learning", desc: "Soft Toys, Action Figures, Board Games, Puzzles, RC Toys, Educational Kits" }
+    ]
+  },
+  {
+    key: "sports-fitness-outdoors",
+    label: "SPORTS, FITNESS & OUTDOORS",
+    icon: "fa-solid fa-dumbbell",
+    subs: [
+      { key: "gym-fitness", label: "Gym & Fitness", desc: "Dumbbells, Treadmills, Yoga Mats, Resistance Bands, Gym Gloves" },
+      { key: "sports-gear", label: "Sports Gear", desc: "Cricket, Football, Badminton, Tennis, Swimming & Cycling Accessories" },
+      { key: "activewear", label: "Activewear", desc: "Sports Jerseys, Tracksuits, Gym Shorts, Running Shoes" },
+      { key: "travel-camping", label: "Travel & Camping", desc: "Tents, Sleeping Bags, Travel Pillows, Flasks, Hiking Gear" }
+    ]
+  },
+  {
+    key: "automotive-tools-industrial",
+    label: "AUTOMOTIVE, TOOLS & INDUSTRIAL",
+    icon: "fa-solid fa-screwdriver-wrench",
+    subs: [
+      { key: "car-bike-accessories", label: "Car & Bike Accessories", desc: "Helmets, Riding Jackets, Car Chargers, Seat Covers, Polish & Cleaners" },
+      { key: "parts-tyres-lubricants", label: "Parts, Tyres & Lubricants", desc: "Engine Oil, Tyres, Batteries, Spare Parts, Brake Pads" },
+      { key: "power-hand-tools", label: "Power & Hand Tools", desc: "Drill Machines, Grinders, Screwdrivers, Wrenches, Toolboxes, Welding Machines" },
+      { key: "hardware-electrical", label: "Hardware & Electrical", desc: "Wires, Switches, Lights, Locks, Plumbing & Sanitary Fittings" },
+      { key: "industrial-safety", label: "Industrial & Safety", desc: "Commercial Machinery, Safety Helmets, Gloves, Fire Extinguishers" }
+    ]
+  },
+  {
+    key: "books-stationery-hobbies",
+    label: "BOOKS, STATIONERY & HOBBIES",
+    icon: "fa-solid fa-book-open",
+    subs: [
+      { key: "books", label: "Books", desc: "Fiction, Non-Fiction, Academic & Exam Guides, Religious Books, Children’s Books" },
+      { key: "office-school-stationery", label: "Office & School Stationery", desc: "Notebooks, Pens, Files, Calculators, Whiteboards, Packaging Materials" },
+      { key: "art-craft-music", label: "Art, Craft & Music", desc: "Paints, Brushes, Canvas, DIY Craft Kits, Guitars, Keyboards, Microphones" }
+    ]
+  },
+  {
+    key: "pet-supplies",
+    label: "PET SUPPLIES",
+    icon: "fa-solid fa-paw",
+    subs: [
+      { key: "pet-food", label: "Pet Food", desc: "Cat Food, Dog Food, Bird Seeds, Fish Food, Pet Treats" },
+      { key: "pet-care-accessories", label: "Pet Care & Accessories", desc: "Litter Boxes, Pet Shampoo, Collars, Leashes, Toys, Cages, Aquariums" }
+    ]
+  },
+  {
+    key: "digital-products-services",
+    label: "DIGITAL PRODUCTS, SERVICES & OTHERS",
+    icon: "fa-solid fa-cubes",
+    subs: [
+      { key: "digital-goods", label: "Digital Goods", desc: "Software Licenses, Mobile Recharge, Gift Cards, E-Books, Online Courses" },
+      { key: "services-custom-orders", label: "Services & Custom Orders", desc: "Repair Services, Event Tickets, Handmade & Eco-Friendly Crafts, Custom Printing" }
+    ]
+  }
+];
+
+function renderMainCategoriesGrid() {
+  const container = document.getElementById("main-categories");
+  if (!container) return;
+  container.innerHTML = CATALOG_CATEGORIES.map(cat => `
+    <div class="cat-box" data-category-key="${cat.key}" onclick="pickMainCategory('${cat.key}')">
+      <i class="${cat.icon}"></i>
+      <span>${cat.label}</span>
+    </div>
+  `).join("");
+}
+
+function pickMainCategory(catKey, preselectSubKey = "", autoAdvance = false) {
+  const catObj = CATALOG_CATEGORIES.find(c => c.key === catKey);
+  window.selectedCategoryValue = catKey;
+  const catInput = document.getElementById("selected-category-input");
+  if (catInput) catInput.value = catKey;
+
+  document.querySelectorAll("#main-categories .cat-box").forEach(b => {
+    b.classList.toggle("clicked", b.dataset.categoryKey === catKey);
+  });
+
+  const subWrapper = document.getElementById("subCategoryWrapper");
+  const subGrid = document.getElementById("subCategoryGrid");
+  const activeTitle = document.getElementById("activeMainCatLabel");
+
+  if (!catObj || !subWrapper || !subGrid) return;
+
+  activeTitle.innerText = catObj.label;
+  subWrapper.style.display = "block";
+
+  const targetSub = preselectSubKey || (catObj.subs[0] ? catObj.subs[0].key : "");
+  window.selectedSubCategoryValue = targetSub;
+  const subInput = document.getElementById("selected-subcategory-input");
+  if (subInput) subInput.value = targetSub;
+
+  subGrid.innerHTML = catObj.subs.map(sub => `
+    <button type="button" class="subcat-pill ${sub.key === targetSub ? "active" : ""}" data-sub-key="${sub.key}" onclick="pickSubCategory('${sub.key}', true)">
+      <strong>${sub.label}</strong>
+      <small>${sub.desc}</small>
+    </button>
+  `).join("");
+
+  ensureAutoSKU();
+  if (autoAdvance) {
+    setTimeout(() => nextUploadStep(3), 140);
+  }
+}
+
+function pickSubCategory(subKey, advanceStep = false) {
+  window.selectedSubCategoryValue = subKey;
+  const subInput = document.getElementById("selected-subcategory-input");
+  if (subInput) subInput.value = subKey;
+
+  document.querySelectorAll("#subCategoryGrid .subcat-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.subKey === subKey);
+  });
+
+  ensureAutoSKU();
+  if (advanceStep) {
+    setTimeout(() => nextUploadStep(3), 140);
+  }
+}
+
+const COUNTRY_DATA=[{c:'bd',d:'+880',n:'Bangladesh'},{c:'us',d:'+1',n:'United States'},{c:'in',d:'+91',n:'India'},{c:'ae',d:'+971',n:'United Arab Emirates'},{c:'sa',d:'+966',n:'Saudi Arabia'},{c:'gb',d:'+44',n:'United Kingdom'},{c:'my',d:'+60',n:'Malaysia'},{c:'sg',d:'+65',n:'Singapore'},{c:'qa',d:'+974',n:'Qatar'},{c:'kw',d:'+965',n:'Kuwait'},{c:'om',d:'+968',n:'Oman'},{c:'bh',d:'+973',n:'Bahrain'},{c:'ca',d:'+1',n:'Canada'},{c:'au',d:'+61',n:'Australia'},{c:'de',d:'+49',n:'Germany'},{c:'it',d:'+39',n:'Italy'},{c:'jp',d:'+81',n:'Japan'},{c:'kr',d:'+82',n:'South Korea'},{c:'cn',d:'+86',n:'China'},{c:'pk',d:'+92',n:'Pakistan'},{c:'np',d:'+977',n:'Nepal'},{c:'lk',d:'+94',n:'Sri Lanka'},{c:'th',d:'+66',n:'Thailand'},{c:'id',d:'+62',n:'Indonesia'},{c:'tr',d:'+90',n:'Turkey'}];
+const getFlag=cc=>(!cc||cc.length!==2)?'🇧🇩':String.fromCodePoint(...cc.toUpperCase().split('').map(c=>127397+c.charCodeAt()));
 
 function populateCountrySelects(){
   const dSel=document.getElementById('countryDialCode'),tSel=document.getElementById('target_country'),cSel=document.getElementById('countrySelect');
@@ -1895,20 +2288,29 @@ function populateCountrySelects(){
     tSel.innerHTML=COUNTRY_DATA.map(c=>`<option value="${c.c}"${c.c==='bd'?' selected':''}>${getFlag(c.c)} ${c.n.toUpperCase()}</option>`).join('');
   }
   if(cSel){
-    cSel.innerHTML=COUNTRY_DATA.map(c=>`<option value="${c.n}"${c.c==='bd'?' selected':''}>${c.n}</option>`).join('');
+    cSel.innerHTML=COUNTRY_DATA.map(c=>`<option value="${c.n}"${c.c==='bd'?' selected':''}>${getFlag(c.c)} ${c.n}</option>`).join('');
   }
 }
 
-const MAX_SELLER_PRODUCTS=50,ITEMS_PER_PAGE=20,RETAIL_COMMISSION_RATE=15,RETAIL_NET_MULTIPLIER=(100-RETAIL_COMMISSION_RATE)/100,WHOLESALE_COMMISSION_RATE=7,WHOLESALE_NET_MULTIPLIER=(100-WHOLESALE_COMMISSION_RATE)/100,BDT_AUTO_RATE=120,MAX_VIDEO_SECONDS=45,MIN_REQUIRED_IMAGES=3;
+/* PLATFORM FEES & MINIMUM AFFILIATE RULES (BDT ONLY) */
+const MAX_SELLER_PRODUCTS = 50;
+const ITEMS_PER_PAGE = 20;
+const PLATFORM_RETAIL_FEE_PERCENT = 7;     // Platform takes 7% on Retail
+const PLATFORM_WHOLESALE_FEE_PERCENT = 2;  // Platform takes 2% on Wholesale
+const MIN_RETAIL_AFFILIATE_PERCENT = 3;    // Minimum 3% Affiliate on Retail
+const MIN_WHOLESALE_AFFILIATE_PERCENT = 1; // Minimum 1% Affiliate on Wholesale
+const MAX_VIDEO_SECONDS = 45;
+const MIN_REQUIRED_IMAGES = 3;
+
 let cachedSellerProducts=[],currentProductPage=1,approvalPollTimer=null;
 const chartInstances={};
 let currentUploadStep=1,selectedModeValue="retail",uploadedImageUrls=[],uploadedVideoItems=[],currentProductSKU="",variantsSkuList=[],generatedMagicCode='',temporarySellerEmail='',temporarySellerPhone='';
 let draggedMediaType=null,draggedMediaIndex=null;
 window.selectedCategoryValue="";
+window.selectedSubCategoryValue="";
 let compressedLogoData="";
 let hasUploadedCustomLogo=false;
 let currentApprovalStatus=(localStorage.getItem('rorraxy_seller_approval_status')||'pending').toLowerCase();
-let autoDetectedCountryData={code:'bd',dialCode:'+880',name:'Bangladesh',flag:'🇧🇩'};
 
 function getApiUrl(path){
   const origin=window.location.origin;
@@ -1973,47 +2375,71 @@ function showCustomNotify(msg,ok=true,hot=false){
   clearTimeout(window._slimToastTimer);
   window._slimToastTimer=setTimeout(()=>t.classList.remove('show'),2800);
 }
-function closeCustomNotify(){const t=document.getElementById('slimToast');if(t)t.classList.remove('show');}
 function showPendingPopup(status='pending'){
   const banner=document.getElementById('pending24hBanner');
   if(banner)banner.style.display='block';
   if(status==='rejected')showCustomNotify('Application declined. Update valid documents and resubmit.',false);
 }
-function closePendingPopup(){}
 
 const isAuthenticEmail=e=>{const b=['tempmail','10minutemail','throwaway','mailinator','yopmail','disposable'],p=e.split('@');return p.length===2&&!b.some(x=>p[1].includes(x));};
 const isSellerVerifiedAndComplete=()=>localStorage.getItem('rorraxy_seller_verified')==='true'&&localStorage.getItem('rorraxy_seller_info_completed')==='true';
 const isSellerApproved=()=>((localStorage.getItem('rorraxy_seller_approval_status')||currentApprovalStatus)||'pending').toLowerCase()==='approved';
 
-/* REAL-TIME PRICING & BDT AUTO-CALCULATION SYNC */
-function syncAllPricingLive(){
-  const rUsd=Number(parseFloat(document.getElementById('retail_min_price').value)||0);
-  const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
-  document.getElementById('retail_max_price').value=rUsd;
-  document.getElementById('retail_min_price_bdt').value=rBdt;
-  document.getElementById('retail_max_price_bdt').value=rBdt;
+function setAffiliatePreset(mode, val) {
+  if (mode === 'retail') {
+    const el = document.getElementById('retail_affiliate_percent');
+    if (el) el.value = Math.max(MIN_RETAIL_AFFILIATE_PERCENT, val);
+  } else {
+    const el = document.getElementById('wholesale_affiliate_percent');
+    if (el) el.value = Math.max(MIN_WHOLESALE_AFFILIATE_PERCENT, val);
+  }
+  syncAllPricingLive();
+}
 
-  // Retail price goes directly to Wholesale Sample Price with FREE SHIPPING badge
-  const mirror=document.getElementById('wholesaleSampleMirrorBadge');
-  if(mirror){
-    mirror.innerHTML=`<i class="fa-solid fa-truck-fast"></i> SAMPLE: $${rUsd.toFixed(2)} • FREE SHIPPING`;
+/* REAL-TIME PRICING IN BDT (৳) + PLATFORM FEE (7% / 2%) + AFFILIATE COMMISSION */
+function syncAllPricingLive(){
+  const rBdt = Math.max(0, Number(parseFloat(document.getElementById('retail_min_price_bdt')?.value) || 0));
+  document.getElementById('retail_min_price').value = rBdt;
+  document.getElementById('retail_max_price').value = rBdt;
+  document.getElementById('retail_max_price_bdt').value = rBdt;
+
+  const discPct = Math.min(95, Math.max(0, Number(parseFloat(document.getElementById('discount_rate')?.value) || 0)));
+  const effectiveRetailBdt = rBdt * ((100 - discPct) / 100);
+
+  const rAffRaw = Number(parseFloat(document.getElementById('retail_affiliate_percent')?.value) || 0);
+  const rAffPct = Math.max(MIN_RETAIL_AFFILIATE_PERCENT, rAffRaw);
+  const rTotalDeductPct = PLATFORM_RETAIL_FEE_PERCENT + rAffPct;
+  const rNetBdt = Math.max(0, effectiveRetailBdt * ((100 - rTotalDeductPct) / 100));
+
+  const mirror = document.getElementById('wholesaleSampleMirrorBadge');
+  if (mirror) {
+    mirror.innerHTML = `<i class="fa-solid fa-truck-fast"></i> SAMPLE: ৳${Math.round(effectiveRetailBdt).toLocaleString('en-US')} • FREE SHIPPING`;
   }
 
-  document.getElementById('retailNetPreviewText').innerText=`$${(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2)} • Auto ৳${Math.round(rBdt*RETAIL_NET_MULTIPLIER).toLocaleString('en-US')}`;
+  const rPrevEl = document.getElementById('retailNetPreviewText');
+  if (rPrevEl) {
+    rPrevEl.innerText = `৳${Math.round(rNetBdt).toLocaleString('en-US')} (7% Platform + ${rAffPct}% Affiliate = ${rTotalDeductPct}% Fee)`;
+  }
 
-  const q1=parseInt(document.getElementById('moq_units')?.value||100,10);
-  const q2=parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10);
-  const w1=Number(parseFloat(document.getElementById('wholesale_min_price').value)||0);
-  const w2=Number(parseFloat(document.getElementById('wholesale_max_price').value)||0);
+  const q1 = parseInt(document.getElementById('moq_units')?.value || 100, 10);
+  const q2 = parseInt(document.getElementById('wholesale_tier2_qty')?.value || 300, 10);
+  const w1Bdt = Math.max(0, Number(parseFloat(document.getElementById('wholesale_min_price_bdt')?.value) || 0));
+  const w2Bdt = Math.max(0, Number(parseFloat(document.getElementById('wholesale_max_price_bdt')?.value) || 0));
 
-  const w1Bdt=Math.round(w1*BDT_AUTO_RATE);
-  const w2Bdt=Math.round(w2*BDT_AUTO_RATE);
-  const w1BdtEl=document.getElementById('wholesale_min_price_bdt');
-  const w2BdtEl=document.getElementById('wholesale_max_price_bdt');
-  if(w1BdtEl)w1BdtEl.value=w1Bdt;
-  if(w2BdtEl)w2BdtEl.value=w2Bdt;
+  document.getElementById('wholesale_min_price').value = w1Bdt;
+  document.getElementById('wholesale_max_price').value = w2Bdt;
 
-  document.getElementById('wholesaleNetPreviewText').innerText=`Sample: $${rUsd.toFixed(2)} (Free Shipping) | ${q1}+: $${(w1*WHOLESALE_NET_MULTIPLIER).toFixed(2)} (৳${Math.round(w1Bdt*WHOLESALE_NET_MULTIPLIER)}) | ${q2}+: $${(w2*WHOLESALE_NET_MULTIPLIER).toFixed(2)} (৳${Math.round(w2Bdt*WHOLESALE_NET_MULTIPLIER)})`;
+  const wAffRaw = Number(parseFloat(document.getElementById('wholesale_affiliate_percent')?.value) || 0);
+  const wAffPct = Math.max(MIN_WHOLESALE_AFFILIATE_PERCENT, wAffRaw);
+  const wTotalDeductPct = PLATFORM_WHOLESALE_FEE_PERCENT + wAffPct;
+
+  const w1Net = Math.max(0, w1Bdt * ((100 - wTotalDeductPct) / 100));
+  const w2Net = Math.max(0, w2Bdt * ((100 - wTotalDeductPct) / 100));
+
+  const wPrevEl = document.getElementById('wholesaleNetPreviewText');
+  if (wPrevEl) {
+    wPrevEl.innerText = `Sample: ৳${Math.round(rNetBdt)} | ${q1}+: ৳${Math.round(w1Net)} | ${q2}+: ৳${Math.round(w2Net)} (2% + ${wAffPct}% Fee)`;
+  }
 }
 
 function populateEditFormFields(d){
@@ -2034,7 +2460,14 @@ function populateEditFormFields(d){
   const resolvedEmerg=(d.emergency_phone||d.mobile_number||rawVerifiedPhone||'').replace(/[^0-9]/g,'');
   if(resolvedEmerg)document.getElementById('phoneNum').value=resolvedEmerg;
   if(d.country)document.getElementById('countrySelect').value=d.country;
-  if(d.full_address)document.getElementById('fullAddress').value=d.full_address;
+
+  // Populate Structured Bangladesh Address Fields
+  populateBangladeshAddressDropdowns(d.division || "", d.district || "");
+  if(d.upazila_thana)document.getElementById('upazilaThanaInput').value=d.upazila_thana;
+  if(d.union_ward)document.getElementById('unionWardInput').value=d.union_ward;
+  if(d.village)document.getElementById('villageInput').value=d.village;
+  if(d.postal_code)document.getElementById('postalCodeInput').value=d.postal_code;
+
   if(d.doc_type)document.getElementById('docTypeSelect').value=d.doc_type;
   if(d.doc_number)document.getElementById('docNumberInput').value=d.doc_number;
   if(d.trade_license)document.getElementById('tradeLicenseInput').value=d.trade_license;
@@ -2082,9 +2515,6 @@ async function syncSellerApprovalStatus(autoRedirect=false,showFeedback=false){
 
 function startApprovalPolling(){stopApprovalPolling();if(!isSellerVerifiedAndComplete()||isSellerApproved())return;approvalPollTimer=setInterval(async()=>{if(isSellerApproved()){stopApprovalPolling();return;}await syncSellerApprovalStatus(true,false);},8000);}
 function stopApprovalPolling(){if(approvalPollTimer){clearInterval(approvalPollTimer);approvalPollTimer=null;}}
-
-async function autoDetectCountryCode(){try{const res=await fetch('https://ipapi.co/json/').catch(()=>null);if(res&&res.ok){const d=await res.json(),dc=d.country_calling_code||"+880",cc=(d.country_code||"BD").toLowerCase(),cn=d.country_name||"Bangladesh";autoDetectedCountryData={code:cc,dialCode:dc,name:cn,flag:getFlag(cc)};const sel=document.getElementById('countryDialCode');if(sel)for(let o of sel.options)if(o.value===dc){sel.value=dc;break;}const cSel=document.getElementById('countrySelect');if(cSel)for(let o of cSel.options)if(o.value.toLowerCase()===cn.toLowerCase()){cSel.value=o.value;break;}applyAutoTargetCountry();}}catch(e){}}
-function applyAutoTargetCountry(){const t=document.getElementById('target_country');if(!t||!autoDetectedCountryData.code)return;for(let o of t.options)if(o.value.toLowerCase()===autoDetectedCountryData.code.toLowerCase()){t.value=o.value;break;}}
 
 function activateTabDirectly(tabName){
   document.querySelectorAll('.app-view').forEach(v=>v.classList.remove('active'));
@@ -2176,31 +2606,21 @@ function renderProductPage(page){
   const start=(currentProductPage-1)*ITEMS_PER_PAGE,items=cachedSellerProducts.slice(start,start+ITEMS_PER_PAGE);
   document.getElementById('desktopTableBody').innerHTML=items.map((p,i)=>{
     const serial=start+i+1,safeId=p.id||p.product_code||p.sku,skuText=p.sku||p.product_code||'N/A';
-    const rUsd=Number(parseFloat(p.retail_min_price??p.price??0)||0);
-    const rBdt=Math.round(parseFloat(p.retail_min_price_bdt??p.price_bdt??(rUsd*BDT_AUTO_RATE))||0);
-    const netUsd=(rUsd*RETAIL_NET_MULTIPLIER).toFixed(2);
+    const rBdt=Math.round(parseFloat(p.retail_min_price_bdt??p.retail_min_price??p.price??0)||0);
+    const rAff=Number(p.retail_affiliate_percent??3);
+    const wAff=Number(p.wholesale_affiliate_percent??1);
+    const netBdt=Math.round(rBdt*((100-(PLATFORM_RETAIL_FEE_PERCENT+rAff))/100));
     const q1=p.moq||100,q2=p.wholesale_tier2_qty||300;
-    const w1=Number(parseFloat(p.wholesale_min_price||0)).toFixed(2),w2=Number(parseFloat(p.wholesale_max_price||0)).toFixed(2);
+    const w1=Math.round(parseFloat(p.wholesale_min_price_bdt??p.wholesale_min_price??0)||0);
+    const w2=Math.round(parseFloat(p.wholesale_max_price_bdt??p.wholesale_max_price??0)||0);
     const flag=getFlag(p.target_country||'bd');
     const isWholesaleMode=(p.upload_mode==='wholesale'||p.upload_mode==='both');
     const stockBadge=(!p.stock||Number(p.stock)>=999)?`<span style="font-size:.6rem;background:rgba(212,175,55,.15);color:#fcf6ba;padding:3px 7px;border-radius:6px;font-weight:800">MADE TO ORDER</span>`:`${p.stock}`;
-    return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td>${(p.category||'').toUpperCase().replace(/-/g,' ')}</td><td><div style="font-weight:700">Retail: $${rUsd.toFixed(2)} <span style="color:var(--gold-solid)">• Auto ৳${rBdt.toLocaleString('en-US')}</span></div><div style="font-size:.58rem;color:#4ade80">Net: $${netUsd}</div>${isWholesaleMode?`<div style="font-size:.58rem;color:#fcf6ba">W: Sample $${rUsd.toFixed(2)} (Free Shipping) | ${q1}+: $${w1} | ${q2}+: $${w2}</div>`:''}</td><td>${stockBadge}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+    const subLabel=p.sub_category?`<div style="font-size:.56rem;color:var(--gray)">${p.sub_category.replace(/-/g,' ').toUpperCase()}</div>`:'';
+    return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td><div>${(p.category||'').toUpperCase().replace(/-/g,' ')}</div>${subLabel}</td><td><div style="font-weight:700">Retail: ৳${rBdt.toLocaleString('en-US')} <span style="color:var(--gold-solid)">• Aff ${rAff}%</span></div><div style="font-size:.58rem;color:#4ade80">Net: ৳${netBdt.toLocaleString('en-US')} (7% Fee)</div>${isWholesaleMode?`<div style="font-size:.58rem;color:#fcf6ba">W: ${q1}+: ৳${w1.toLocaleString('en-US')} | ${q2}+: ৳${w2.toLocaleString('en-US')} (2% Fee • Aff ${wAff}%)</div>`:''}</td><td>${stockBadge}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
   }).join('');
   const pagBar=document.getElementById('productPaginationBar');
   pagBar.innerHTML=totalPages<=1?'':Array.from({length:totalPages},(_,i)=>`<button type="button" class="page-btn ${i+1===currentProductPage?'active':''}" onclick="renderProductPage(${i+1})">${i+1}</button>`).join('');
-}
-
-function pickFlatCategory(el,key){
-  window.selectedCategoryValue=key;
-  syncFlatCategorySelection(key);
-  ensureAutoSKU();
-  setTimeout(()=>nextUploadStep(3),140);
-}
-
-function syncFlatCategorySelection(key){
-  const k=(key||'').toLowerCase().trim(),inp=document.getElementById('selected-category-input');
-  if(inp)inp.value=k;
-  document.querySelectorAll('#main-categories .cat-box').forEach(b=>b.classList.toggle('clicked',Boolean(k)&&(b.dataset.categoryKey||'').toLowerCase()===k));
 }
 
 function openMultiDeviceSyncModal(){
@@ -2232,18 +2652,23 @@ function updateUploadStepUI(step){
 function nextUploadStep(t){
   if(!document.getElementById('editingProductId').value&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached.`,false);return;}
   if(t===2&&!selectedModeValue){showCustomNotify("Select upload mode.",false);return;}
-  if(t===3&&!window.selectedCategoryValue){showCustomNotify("Select category.",false);return;}
+  if(t===3&&!window.selectedCategoryValue){showCustomNotify("Select a category first.",false);return;}
   if(t===4){
     if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Please upload at least ${MIN_REQUIRED_IMAGES} images.`,false);return;}
     if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);return;}
   }
   if(t===5){
-    const rUsd=parseFloat(document.getElementById('retail_min_price').value)||0;
-    if(rUsd<=0){showCustomNotify("Enter valid Retail / Sample USD price.",false);return;}
+    const rBdt=parseFloat(document.getElementById('retail_min_price_bdt').value)||0;
+    const rAff=parseFloat(document.getElementById('retail_affiliate_percent').value)||0;
+    if(rBdt<=0){showCustomNotify("Enter valid Retail / Sample price in Taka (৳).",false);return;}
+    if(rAff<MIN_RETAIL_AFFILIATE_PERCENT){showCustomNotify(`Retail Affiliate Commission must be at least ${MIN_RETAIL_AFFILIATE_PERCENT}%.`,false);return;}
+
     if(selectedModeValue==='wholesale'||selectedModeValue==='both'){
-      const w1=parseFloat(document.getElementById('wholesale_min_price').value)||0;
-      const w2=parseFloat(document.getElementById('wholesale_max_price').value)||0;
-      if(w1<=0||w2<=0){showCustomNotify("Enter both 100+ and 300+ Wholesale prices.",false);return;}
+      const w1=parseFloat(document.getElementById('wholesale_min_price_bdt').value)||0;
+      const w2=parseFloat(document.getElementById('wholesale_max_price_bdt').value)||0;
+      const wAff=parseFloat(document.getElementById('wholesale_affiliate_percent').value)||0;
+      if(w1<=0||w2<=0){showCustomNotify("Enter both 100+ and 300+ Wholesale prices in Taka (৳).",false);return;}
+      if(wAff<MIN_WHOLESALE_AFFILIATE_PERCENT){showCustomNotify(`Wholesale Affiliate Commission must be at least ${MIN_WHOLESALE_AFFILIATE_PERCENT}%.`,false);return;}
     }
   }
   updateUploadStepUI(t);
@@ -2616,7 +3041,7 @@ window.handleImageSelection=async function(ev){
     }
   }));
   ev.target.value='';
-  lbl.innerText="UPLOAD IMAGES";
+  lbl.innerText="UPLOAD IMAGES (MIN 3)";
   renderImagePreviews();
   checkMediaButtonState();
 };
@@ -2688,14 +3113,16 @@ function checkMediaButtonState(){
   const b=document.getElementById('upload-next-btn-3');
   if(!b)return;
   const totalSec=getTotalVideoSeconds();
-  // ভিডিও বাধ্যতামূলক নয় (০ সেকেন্ড হলেও চলবে), শুধু কমপক্ষে ৩টি ইমেজ থাকলেই বাটন সক্রিয় হবে
   b.disabled=(uploadedImageUrls.length<MIN_REQUIRED_IMAGES||totalSec>MAX_VIDEO_SECONDS);
 }
 
 function resetUploadForm(){
-  ['editingProductId','product_title','product_description','retail_min_price','retail_max_price','retail_min_price_bdt','retail_max_price_bdt','wholesale_min_price','wholesale_max_price','wholesale_min_price_bdt','wholesale_max_price_bdt','discount_rate','stock_count'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['editingProductId','product_title','product_description','retail_min_price','retail_max_price','retail_min_price_bdt','retail_max_price_bdt','wholesale_min_price','wholesale_max_price','wholesale_min_price_bdt','wholesale_max_price_bdt','stock_count'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('moq_units').value='100';
   document.getElementById('wholesale_tier2_qty').value='300';
+  document.getElementById('retail_affiliate_percent').value='3';
+  document.getElementById('wholesale_affiliate_percent').value='1';
+  document.getElementById('discount_rate').value='0';
   document.getElementById('custom_size_note').checked=true;
   currentUploadStep=1;
   selectedModeValue='retail';
@@ -2703,14 +3130,17 @@ function resetUploadForm(){
   currentProductSKU='';
   variantsSkuList=[];
   generateSKU();
-  applyAutoTargetCountry();
+  document.getElementById('target_country').value='bd';
   uploadedImageUrls=[];
   uploadedVideoItems=[];
   updateVideoCounterUI();
   renderImagePreviews();
   renderVideoPreviews();
   window.selectedCategoryValue='';
-  syncFlatCategorySelection('');
+  window.selectedSubCategoryValue='';
+  document.querySelectorAll('#main-categories .cat-box').forEach(b=>b.classList.remove('clicked'));
+  const subW=document.getElementById('subCategoryWrapper');
+  if(subW)subW.style.display='none';
   syncAllPricingLive();
   const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=true;
   const qBtn=document.getElementById('quickSavePricingBtn');if(qBtn)qBtn.style.display='none';
@@ -2724,13 +3154,15 @@ async function editProduct(pid){
     document.getElementById('editingProductId').value=p.id||p.product_code||p.sku;
     const sku=p.sku||p.product_code||generateSKU();document.getElementById('product_sku').value=sku;currentProductSKU=sku;
     document.getElementById('product_title').value=p.title||"";document.getElementById('product_description').value=p.description||"";
-    document.getElementById('retail_min_price').value=p.retail_min_price??p.price??"";
-    document.getElementById('wholesale_min_price').value=p.wholesale_min_price??"";
-    document.getElementById('wholesale_max_price').value=p.wholesale_max_price??"";
+    document.getElementById('retail_min_price_bdt').value=p.retail_min_price_bdt??p.retail_min_price??p.price??"";
+    document.getElementById('wholesale_min_price_bdt').value=p.wholesale_min_price_bdt??p.wholesale_min_price??"";
+    document.getElementById('wholesale_max_price_bdt').value=p.wholesale_max_price_bdt??p.wholesale_max_price??"";
     document.getElementById('moq_units').value=p.moq||"100";
     document.getElementById('wholesale_tier2_qty').value=p.wholesale_tier2_qty||"300";
+    document.getElementById('retail_affiliate_percent').value=p.retail_affiliate_percent??3;
+    document.getElementById('wholesale_affiliate_percent').value=p.wholesale_affiliate_percent??1;
     document.getElementById('stock_count').value=(p.stock&&Number(p.stock)<999)?p.stock:"";
-    document.getElementById('discount_rate').value=p.discount_rate||"";
+    document.getElementById('discount_rate').value=p.discount_rate||"0";
     document.getElementById('custom_size_note').checked=p.allow_custom_note===1;
     if(p.target_country)document.getElementById('target_country').value=p.target_country;
 
@@ -2739,7 +3171,7 @@ async function editProduct(pid){
     const showW=selectedModeValue==='wholesale'||selectedModeValue==='both';
     document.getElementById('wholesale-price-row').style.display=showW?'block':'none';
 
-    window.selectedCategoryValue=p.category||"";syncFlatCategorySelection(window.selectedCategoryValue);
+    if(p.category)pickMainCategory(p.category,p.sub_category||"",false);
     uploadedImageUrls=p.images_json?JSON.parse(p.images_json):(p.image_url?[p.image_url]:[]);
     syncImageVariantSkus();
     renderImagePreviews();
@@ -2780,8 +3212,8 @@ async function renderDashboardCharts(){
     const res=await fetch(getApiUrl(`/api/products?seller_id=${encodeURIComponent(sid)}&t=${Date.now()}`),{cache:'no-store'}),r=await res.json(),prods=r.success?(r.data||[]):[];
     cachedSellerProducts=prods.slice(0,MAX_SELLER_PRODUCTS);
     document.getElementById('statProductsVal').innerText=`${cachedSellerProducts.length} / ${MAX_SELLER_PRODUCTS}`;
-    document.getElementById('statRevenueVal').innerText="$0.00";
-    document.getElementById('statBalanceVal').innerText="$0.00";
+    document.getElementById('statRevenueVal').innerText="৳0";
+    document.getElementById('statBalanceVal').innerText="৳0";
     document.getElementById('statOrdersVal').innerText="0";
     createSparkline('chartRevenue',[0,0,0,0,0]);
     createSparkline('chartBalance',[0,0,0,0,0]);
@@ -2858,19 +3290,36 @@ if(businessInfoForm){
     const descVal=document.getElementById('businessDesc').value.trim();
     const phoneVal=document.getElementById('phoneNum').value.trim();
     const countryVal=document.getElementById('countrySelect').value;
-    const addressVal=document.getElementById('fullAddress').value.trim();
+
+    const divisionVal=document.getElementById('divisionSelect').value.trim();
+    const districtVal=document.getElementById('districtSelect').value.trim();
+    const upazilaThanaVal=document.getElementById('upazilaThanaInput').value.trim();
+    const unionWardVal=document.getElementById('unionWardInput').value.trim();
+    const villageVal=document.getElementById('villageInput').value.trim();
+    const postalCodeVal=document.getElementById('postalCodeInput').value.trim();
+
     const docTypeVal=document.getElementById('docTypeSelect').value;
     const docNumVal=document.getElementById('docNumberInput').value.trim();
     const tradeVal=document.getElementById('tradeLicenseInput').value.trim();
 
-    if(!brandVal||!emailVal||!fullNameVal||!waVal||!addressVal||!docNumVal){
-      st.innerText="Please complete all required (*) profile fields.";
+    if(!brandVal||!emailVal||!fullNameVal||!waVal||!divisionVal||!districtVal||!upazilaThanaVal||!villageVal||postalCodeVal.length!==4||!docNumVal){
+      st.innerText="Please complete all required (*) fields including Division, District, Upazila/Thana, Village & 4-digit Postal Code.";
       st.className="status-msg error";
       st.style.display="block";
       return;
     }
 
-    const sellerId=localStorage.getItem('seller_id')||('SEL-'+Math.random().toString(36).substring(2,8).toUpperCase());
+    const formattedFullAddress=[
+      `Village: ${villageVal}`,
+      unionWardVal?`Union/Ward: ${unionWardVal}`:"",
+      `Upazila/Thana: ${upazilaThanaVal}`,
+      `District: ${districtVal}`,
+      `Division: ${divisionVal}`,
+      `Postal Code: ${postalCodeVal}`,
+      countryVal
+    ].filter(Boolean).join(", ");
+
+    const sellerId=localStorage.getItem('seller_id')||('rorraxy-'+emailVal.split('@')[0].replace(/[^a-z0-9]/g,'').slice(0,6)+'-'+Math.random().toString(36).substring(2,8));
     const profilePayload={
       action:'save-profile',
       seller_id:sellerId,
@@ -2882,7 +3331,13 @@ if(businessInfoForm){
       emergency_phone:phoneVal||waVal,
       business_desc:descVal,
       country:countryVal,
-      full_address:addressVal,
+      division:divisionVal,
+      district:districtVal,
+      upazila_thana:upazilaThanaVal,
+      union_ward:unionWardVal,
+      village:villageVal,
+      postal_code:postalCodeVal,
+      full_address:formattedFullAddress,
       doc_type:docTypeVal,
       doc_number:docNumVal,
       trade_license:tradeVal,
@@ -2949,8 +3404,18 @@ async function submitMasterForm(ev){
   if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Please upload at least ${MIN_REQUIRED_IMAGES} images first.`,false);updateUploadStepUI(3);return;}
   if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);updateUploadStepUI(3);return;}
 
-  const rUsd=Number(parseFloat(document.getElementById('retail_min_price').value)||0);
-  if(rUsd<=0){showCustomNotify("Please enter a valid USD price in Step 4.",false);updateUploadStepUI(4);return;}
+  const rBdt=Math.round(parseFloat(document.getElementById('retail_min_price_bdt').value)||0);
+  const rAff=Number(parseFloat(document.getElementById('retail_affiliate_percent').value)||0);
+  if(rBdt<=0){showCustomNotify("Please enter a valid price in Taka (৳) in Step 4.",false);updateUploadStepUI(4);return;}
+  if(rAff<MIN_RETAIL_AFFILIATE_PERCENT){showCustomNotify(`Retail Affiliate Commission must be at least ${MIN_RETAIL_AFFILIATE_PERCENT}%.`,false);updateUploadStepUI(4);return;}
+
+  const w1Bdt=Math.round(parseFloat(document.getElementById('wholesale_min_price_bdt').value)||0);
+  const w2Bdt=Math.round(parseFloat(document.getElementById('wholesale_max_price_bdt').value)||0);
+  const wAff=Number(parseFloat(document.getElementById('wholesale_affiliate_percent').value)||0);
+  if(selectedModeValue==='wholesale'||selectedModeValue==='both'){
+    if(w1Bdt<=0||w2Bdt<=0){showCustomNotify("Please enter Wholesale prices in Taka (৳) in Step 4.",false);updateUploadStepUI(4);return;}
+    if(wAff<MIN_WHOLESALE_AFFILIATE_PERCENT){showCustomNotify(`Wholesale Affiliate Commission must be at least ${MIN_WHOLESALE_AFFILIATE_PERCENT}%.`,false);updateUploadStepUI(4);return;}
+  }
 
   const rawStock=(document.getElementById('stock_count').value||"").trim();
   const parsedStock=parseInt(rawStock,10);
@@ -2966,11 +3431,6 @@ async function submitMasterForm(ev){
   syncImageVariantSkus();
   syncAllPricingLive();
 
-  const rBdt=Math.round(rUsd*BDT_AUTO_RATE);
-  const w1=Number(parseFloat(document.getElementById('wholesale_min_price').value)||0);
-  const w2=Number(parseFloat(document.getElementById('wholesale_max_price').value)||0);
-  const w1Bdt=Math.round(w1*BDT_AUTO_RATE);
-  const w2Bdt=Math.round(w2*BDT_AUTO_RATE);
   const q1=Math.max(1,parseInt(document.getElementById('moq_units')?.value||100,10));
   const q2=Math.max(1,parseInt(document.getElementById('wholesale_tier2_qty')?.value||300,10));
   const videoUrlsArray=uploadedVideoItems.map(v=>v.url);
@@ -2982,18 +3442,24 @@ async function submitMasterForm(ev){
     sku,
     product_code:sku,
     title:titleVal.slice(0,250),
-    category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"watch-bracelet",
+    category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"electronics-gadgets",
+    sub_category:window.selectedSubCategoryValue||document.getElementById('selected-subcategory-input')?.value||"",
     upload_mode:selectedModeValue,
-    retail_min_price:rUsd,
-    retail_max_price:rUsd,
+    currency:"BDT",
+    retail_min_price:rBdt,
+    retail_max_price:rBdt,
     retail_min_price_bdt:rBdt,
     retail_max_price_bdt:rBdt,
-    wholesale_min_price:w1,
-    wholesale_max_price:w2,
+    wholesale_min_price:w1Bdt,
+    wholesale_max_price:w2Bdt,
     wholesale_min_price_bdt:w1Bdt,
     wholesale_max_price_bdt:w2Bdt,
     moq:q1,
     wholesale_tier2_qty:q2,
+    platform_retail_fee_percent:PLATFORM_RETAIL_FEE_PERCENT,
+    platform_wholesale_fee_percent:PLATFORM_WHOLESALE_FEE_PERCENT,
+    retail_affiliate_percent:Math.max(MIN_RETAIL_AFFILIATE_PERCENT,rAff),
+    wholesale_affiliate_percent:Math.max(MIN_WHOLESALE_AFFILIATE_PERCENT,wAff),
     stock:stockVal,
     made_to_order:isMadeToOrder?1:0,
     image_url:uploadedImageUrls[0]||"",
@@ -3053,7 +3519,8 @@ function renderCvPreview(d){
   document.getElementById('prevBusinessDesc').innerText=d.business_desc||"---";
   document.getElementById('prevEmail').innerText=resolvedEmail||"---";
   document.getElementById('prevWhatsapp').innerText=d.whatsapp||"---";
-  document.getElementById('prevCountry').innerText=d.country||"---";
+  const locSummary=[d.village,d.upazila_thana,d.district,d.division].filter(Boolean).join(", ");
+  document.getElementById('prevCountry').innerText=locSummary?(locSummary+(d.postal_code?` - ${d.postal_code}`:"")):(d.country||"Bangladesh");
   document.getElementById('prevSellerId').innerText=d.seller_id||"---";
   updateApprovalBadgeUI(d.admin_approval_status||d.status||'pending');
   document.getElementById('verificationSection').style.display='none';
@@ -3079,7 +3546,11 @@ function cancelEditMode(){
 }
 
 window.addEventListener('DOMContentLoaded',async()=>{
-  populateCountrySelects();autoDetectCountryCode();generateSKU();
+  populateCountrySelects();
+  populateBangladeshAddressDropdowns();
+  renderMainCategoriesGrid();
+  generateSKU();
+
   document.getElementById('verificationSection').style.display='block';
   document.getElementById('magicCodeVerifySection').style.display='none';
   document.getElementById('businessInfoSection').style.display='none';
