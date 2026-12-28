@@ -353,6 +353,63 @@ body {
   color: #fcf6ba;
 }
 
+/* Sub-Category Popup Modal */
+.subcat-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(8px);
+  z-index: 99997;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.subcat-modal-overlay.active {
+  display: flex;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.subcat-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #0d0d16 0%, #07070c 100%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 18px;
+  padding: 18px 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
+}
+
+.subcat-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+}
+
+.subcat-close-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.subcat-close-btn:hover {
+  background: var(--pink);
+}
+
 .commission-notice {
   background: rgba(212, 175, 55, 0.06);
   border: none;
@@ -1808,11 +1865,24 @@ select:-webkit-autofill {
 <div id="main-categories" class="category-grid"></div>
 <div id="subCategoryWrapper" class="subcat-panel" style="display:none">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-<span style="font-size:.68rem;font-weight:800;color:var(--gold-solid)"><i class="fa-solid fa-diagram-project"></i> SELECT SUB-CATEGORY: <span id="activeMainCatLabel" style="color:#fff"></span></span>
-<button type="button" class="btn-gold" style="padding:6px 12px;font-size:.62rem" onclick="nextUploadStep(3)">CONTINUE <i class="fa-solid fa-arrow-right"></i></button>
+<span style="font-size:.68rem;font-weight:800;color:var(--gold-solid)"><i class="fa-solid fa-diagram-project"></i> SELECTED: <span id="activeMainCatLabel" style="color:#fff"></span></span>
+<button type="button" class="btn-secondary" style="padding:5px 10px;font-size:.6rem" onclick="openSubCategoryModal(window.selectedCategoryValue)">CHANGE SUB-CATEGORY</button>
 </div>
-<div id="subCategoryGrid" class="subcat-grid"></div>
 </div>
+</div>
+</div>
+
+<!-- SUB-CATEGORY POPUP MODAL -->
+<div id="subCategoryModal" class="subcat-modal-overlay" onclick="if(event.target===this)closeSubCategoryModal()">
+<div class="subcat-modal-card">
+<div class="subcat-modal-head">
+<div>
+<div style="font-size:.6rem;color:var(--gray);font-weight:700">SELECT SUB-CATEGORY</div>
+<div id="modalMainCatTitle" class="shimmer-text" style="font-size:.9rem;font-weight:800">--</div>
+</div>
+<button type="button" class="subcat-close-btn" onclick="closeSubCategoryModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div id="subCategoryGrid" class="subcat-grid" style="margin-top:12px"></div>
 </div>
 </div>
 
@@ -2230,10 +2300,9 @@ function pickMainCategory(catKey, preselectSubKey = "", autoAdvance = false) {
   });
 
   const subWrapper = document.getElementById("subCategoryWrapper");
-  const subGrid = document.getElementById("subCategoryGrid");
   const activeTitle = document.getElementById("activeMainCatLabel");
 
-  if (!catObj || !subWrapper || !subGrid) return;
+  if (!catObj || !subWrapper) return;
 
   activeTitle.innerText = catObj.label;
   subWrapper.style.display = "block";
@@ -2243,17 +2312,39 @@ function pickMainCategory(catKey, preselectSubKey = "", autoAdvance = false) {
   const subInput = document.getElementById("selected-subcategory-input");
   if (subInput) subInput.value = targetSub;
 
+  ensureAutoSKU();
+
+  if (autoAdvance && targetSub) {
+    setTimeout(() => nextUploadStep(3), 120);
+    return;
+  }
+
+  openSubCategoryModal(catKey, targetSub);
+}
+
+function openSubCategoryModal(catKey, targetSub = "") {
+  const catObj = CATALOG_CATEGORIES.find(c => c.key === (catKey || window.selectedCategoryValue));
+  const modal = document.getElementById("subCategoryModal");
+  const subGrid = document.getElementById("subCategoryGrid");
+  const modalTitle = document.getElementById("modalMainCatTitle");
+  if (!catObj || !modal || !subGrid) return;
+
+  const activeSub = targetSub || window.selectedSubCategoryValue || "";
+  if (modalTitle) modalTitle.innerText = catObj.label;
+
   subGrid.innerHTML = catObj.subs.map((sub, idx) => `
-    <button type="button" class="subcat-pill ${sub.key === targetSub ? "active" : ""}" data-sub-key="${sub.key}" onclick="pickSubCategory('${sub.key}', true)">
+    <button type="button" class="subcat-pill ${sub.key === activeSub ? "active" : ""}" data-sub-key="${sub.key}" onclick="pickSubCategory('${sub.key}', true)">
       <strong>${idx + 1}. ${sub.label}</strong>
       <small>${sub.desc}</small>
     </button>
   `).join("");
 
-  ensureAutoSKU();
-  if (autoAdvance) {
-    setTimeout(() => nextUploadStep(3), 120);
-  }
+  modal.classList.add("active");
+}
+
+function closeSubCategoryModal() {
+  const modal = document.getElementById("subCategoryModal");
+  if (modal) modal.classList.remove("active");
 }
 
 function pickSubCategory(subKey, advanceStep = false) {
@@ -2266,6 +2357,7 @@ function pickSubCategory(subKey, advanceStep = false) {
   });
 
   ensureAutoSKU();
+  closeSubCategoryModal();
   if (advanceStep) {
     setTimeout(() => nextUploadStep(3), 120);
   }
@@ -3144,6 +3236,7 @@ function resetUploadForm(){
   document.querySelectorAll('#main-categories .cat-box').forEach(b=>b.classList.remove('clicked'));
   const subW=document.getElementById('subCategoryWrapper');
   if(subW)subW.style.display='none';
+  closeSubCategoryModal();
   syncAllPricingLive();
   const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=true;
   const qBtn=document.getElementById('quickSavePricingBtn');if(qBtn)qBtn.style.display='none';
