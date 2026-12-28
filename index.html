@@ -252,8 +252,8 @@ body {
 }
 
 .cat-box {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.012) 100%);
-  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.032);
+  border: none;
   border-radius: 14px;
   padding: 15px 6px;
   display: flex;
@@ -266,7 +266,7 @@ body {
   text-align: center;
   position: relative;
   overflow: hidden;
-  transition: transform 0.22s, background 0.22s, border-color 0.22s;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .cat-box i {
@@ -286,8 +286,7 @@ body {
 }
 
 .cat-box:hover, .cat-box.clicked {
-  background: linear-gradient(145deg, rgba(212, 175, 55, 0.2) 0%, rgba(255, 42, 133, 0.14) 100%);
-  border-color: rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.16);
   transform: translateY(-2px);
 }
 
@@ -298,13 +297,12 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Sub-Category Pills Panel */
 .subcat-panel {
   margin-top: 14px;
   padding: 14px 12px;
   border-radius: 14px;
-  background: rgba(212, 175, 55, 0.045);
-  border: 1px solid rgba(212, 175, 55, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  border: none;
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -322,13 +320,13 @@ body {
 }
 
 .subcat-pill {
-  background: #0d0d16;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.03);
+  border: none;
   border-radius: 11px;
-  padding: 10px 12px;
+  padding: 11px 12px;
   text-align: left;
   cursor: pointer;
-  transition: all 0.18s;
+  transition: all 0.18s ease;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -344,12 +342,11 @@ body {
   font-size: 0.58rem;
   color: var(--gray);
   text-transform: none;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .subcat-pill:hover, .subcat-pill.active {
   background: rgba(212, 175, 55, 0.16);
-  border-color: var(--gold-solid);
 }
 
 .subcat-pill.active strong {
@@ -2241,21 +2238,21 @@ function pickMainCategory(catKey, preselectSubKey = "", autoAdvance = false) {
   activeTitle.innerText = catObj.label;
   subWrapper.style.display = "block";
 
-  const targetSub = preselectSubKey || (catObj.subs[0] ? catObj.subs[0].key : "");
+  const targetSub = preselectSubKey || "";
   window.selectedSubCategoryValue = targetSub;
   const subInput = document.getElementById("selected-subcategory-input");
   if (subInput) subInput.value = targetSub;
 
-  subGrid.innerHTML = catObj.subs.map(sub => `
+  subGrid.innerHTML = catObj.subs.map((sub, idx) => `
     <button type="button" class="subcat-pill ${sub.key === targetSub ? "active" : ""}" data-sub-key="${sub.key}" onclick="pickSubCategory('${sub.key}', true)">
-      <strong>${sub.label}</strong>
+      <strong>${idx + 1}. ${sub.label}</strong>
       <small>${sub.desc}</small>
     </button>
   `).join("");
 
   ensureAutoSKU();
   if (autoAdvance) {
-    setTimeout(() => nextUploadStep(3), 140);
+    setTimeout(() => nextUploadStep(3), 120);
   }
 }
 
@@ -2270,7 +2267,7 @@ function pickSubCategory(subKey, advanceStep = false) {
 
   ensureAutoSKU();
   if (advanceStep) {
-    setTimeout(() => nextUploadStep(3), 140);
+    setTimeout(() => nextUploadStep(3), 120);
   }
 }
 
@@ -2650,9 +2647,15 @@ function updateUploadStepUI(step){
 }
 
 function nextUploadStep(t){
+  if (!isSellerVerifiedAndComplete() || !isSellerApproved()) {
+    showCustomNotify("Verification, profile, and admin approval are required to upload.", false);
+    activateTabDirectly("settings");
+    return;
+  }
   if(!document.getElementById('editingProductId').value&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached.`,false);return;}
   if(t===2&&!selectedModeValue){showCustomNotify("Select upload mode.",false);return;}
   if(t===3&&!window.selectedCategoryValue){showCustomNotify("Select a category first.",false);return;}
+  if(t===3&&!window.selectedSubCategoryValue){showCustomNotify("Select a sub-category first.",false);return;}
   if(t===4){
     if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Please upload at least ${MIN_REQUIRED_IMAGES} images.`,false);return;}
     if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);return;}
@@ -3399,8 +3402,14 @@ function togglePublishOverlay(show,title="PUBLISHING PRODUCT...",sub="Syncing me
 
 async function submitMasterForm(ev){
   if(ev&&typeof ev.preventDefault==='function')ev.preventDefault();
+  if (!isSellerVerifiedAndComplete() || !isSellerApproved()) {
+    showCustomNotify("Verification, profile, and admin approval are required to publish.", false);
+    activateTabDirectly("settings");
+    return;
+  }
   const editingId=document.getElementById('editingProductId').value;
   if(!editingId&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached!`,false);return;}
+  if(!window.selectedCategoryValue||!window.selectedSubCategoryValue){showCustomNotify("Select both category and sub-category first.",false);updateUploadStepUI(2);return;}
   if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Please upload at least ${MIN_REQUIRED_IMAGES} images first.`,false);updateUploadStepUI(3);return;}
   if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);updateUploadStepUI(3);return;}
 
