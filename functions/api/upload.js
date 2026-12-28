@@ -25,7 +25,6 @@ export async function onRequest(context) {
       .replace(/[^a-zA-Z0-9_\/-]/g, "")
       .replace(/^\/+|\/+$/g, "");
 
-    // Fallback gracefully if single bucket or dual bucket binding is configured
     const targetBucket =
       bucketType === "video"
         ? (env.video || env.VIDEO || env.R2 || env.image)
@@ -56,7 +55,6 @@ export async function onRequest(context) {
       });
     }
 
-    // Allow up to 35MB for optimized 45s WebM video & 4MB for WebP image
     const maxBytes = bucketType === "video" ? 35 * 1024 * 1024 : 4 * 1024 * 1024;
     if (fileBuffer.byteLength > maxBytes) {
       return new Response(JSON.stringify({
@@ -82,12 +80,11 @@ export async function onRequest(context) {
       }
     });
 
-    const domainMap = {
-      image: "https://img.rorraxy.com",
-      video: "https://vid.rorraxy.com"
-    };
+    // আপনার Cloudflare R2 বাকেটের Settings থেকে Public Development URL (r2.dev) অথবা কাস্টম ডোমেইন দিন
+    const IMAGE_BASE_URL = env.R2_IMAGE_PUBLIC_URL || "https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev";
+    const VIDEO_BASE_URL = env.R2_VIDEO_PUBLIC_URL || "https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev";
 
-    const fileUrl = `${domainMap[bucketType] || "https://img.rorraxy.com"}/${objectKey}`;
+    const fileUrl = `${bucketType === "video" ? VIDEO_BASE_URL : IMAGE_BASE_URL}/${objectKey}`;
 
     return new Response(JSON.stringify({
       success: true,
