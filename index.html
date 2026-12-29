@@ -230,7 +230,7 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* 11 Main Categories Responsive Grid */
+/* 14 Flat Luxury Categories Responsive Grid */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -253,7 +253,7 @@ body {
 
 .cat-box {
   background: rgba(255, 255, 255, 0.032);
-  border: none;
+  border: 1px solid rgba(212, 175, 55, 0.12);
   border-radius: 14px;
   padding: 15px 6px;
   display: flex;
@@ -266,7 +266,7 @@ body {
   text-align: center;
   position: relative;
   overflow: hidden;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .cat-box i {
@@ -287,6 +287,7 @@ body {
 
 .cat-box:hover, .cat-box.clicked {
   background: rgba(212, 175, 55, 0.16);
+  border-color: rgba(212, 175, 55, 0.55);
   transform: translateY(-2px);
 }
 
@@ -295,169 +296,6 @@ body {
   background-size: 220% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-
-.subcat-panel {
-  margin-top: 14px;
-  padding: 14px 12px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.025);
-  border: none;
-  animation: fadeIn 0.2s ease-out;
-}
-
-.subcat-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
-
-@media (max-width: 520px) {
-  .subcat-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.subcat-pill {
-  background: rgba(255, 255, 255, 0.03);
-  border: none;
-  border-radius: 11px;
-  padding: 11px 12px;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.18s ease;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.subcat-pill strong {
-  font-size: 0.68rem;
-  color: #fff;
-  font-weight: 700;
-}
-
-.subcat-pill small {
-  font-size: 0.58rem;
-  color: var(--gray);
-  text-transform: none;
-  line-height: 1.35;
-}
-
-.subcat-pill:hover, .subcat-pill.active {
-  background: rgba(212, 175, 55, 0.16);
-}
-
-.subcat-pill.active strong {
-  color: #fcf6ba;
-}
-
-/* Sub-Category Popup Modal */
-.subcat-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.84);
-  backdrop-filter: blur(8px);
-  z-index: 99997;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-}
-
-.subcat-modal-overlay.active {
-  display: flex;
-  animation: fadeIn 0.2s ease-out;
-}
-
-.subcat-modal-card {
-  width: 100%;
-  max-width: 680px;
-  max-height: 85vh;
-  overflow-y: auto;
-  background: linear-gradient(160deg, #0d0d16 0%, #07070c 100%);
-  border: 1px solid rgba(212, 175, 55, 0.34);
-  border-radius: 20px;
-  padding: 22px 20px;
-  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.9);
-}
-
-.subcat-modal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
-}
-
-.subcat-close-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: none;
-  color: #fff;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
-.subcat-close-btn:hover {
-  background: var(--pink);
-}
-
-.subcat-modal-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 16px;
-}
-
-@media (max-width: 600px) {
-  .subcat-modal-card {
-    padding: 18px 14px;
-    border-radius: 18px;
-  }
-  .subcat-modal-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-}
-
-.subcat-modal-btn {
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(212, 175, 55, 0.16);
-  border-radius: 14px;
-  padding: 16px 16px;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.18s ease;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  color: #ffffff;
-  font-size: 0.92rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.subcat-modal-btn:hover, .subcat-modal-btn.active {
-  background: rgba(212, 175, 55, 0.18);
-  border-color: rgba(212, 175, 55, 0.55);
-  color: #fcf6ba;
-  transform: translateY(-1px);
-}
-
-.subcat-modal-num {
-  color: var(--gold-solid);
-  font-weight: 800;
-  margin-right: 6px;
 }
 
 .commission-notice {
@@ -1905,7 +1743,7 @@ select:-webkit-autofill {
 </div>
 </div>
 
-<!-- STEP 2: CATEGORY (11 MAIN CATEGORIES + SUB-CATEGORIES FROM catagory.txt) -->
+<!-- STEP 2: CATEGORY (14 FLAT LUXURY CATEGORIES FROM RETAIL/WHOLESALE) -->
 <div class="step-section" id="upload-step-2" style="display:none;width:100%">
 <div class="info-card">
 <div class="info-card-title"><span><i class="fa-solid fa-border-all"></i> STEP 2: SELECT CATEGORY</span></div>
@@ -1913,26 +1751,6 @@ select:-webkit-autofill {
 <input type="hidden" id="selected-category-input" value="">
 <input type="hidden" id="selected-subcategory-input" value="">
 <div id="main-categories" class="category-grid"></div>
-<div id="subCategoryWrapper" class="subcat-panel" style="display:none">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-<span style="font-size:.68rem;font-weight:800;color:var(--gold-solid)"><i class="fa-solid fa-diagram-project"></i> SELECTED: <span id="activeMainCatLabel" style="color:#fff"></span></span>
-<button type="button" class="btn-secondary" style="padding:5px 10px;font-size:.6rem" onclick="openSubCategoryModal(window.selectedCategoryValue)">CHANGE SUB-CATEGORY</button>
-</div>
-</div>
-</div>
-</div>
-
-<!-- SUB-CATEGORY POPUP MODAL -->
-<div id="subCategoryModal" class="subcat-modal-overlay" onclick="if(event.target===this)closeSubCategoryModal()">
-<div class="subcat-modal-card">
-<div class="subcat-modal-head">
-<div>
-<div style="font-size:.72rem;color:var(--gray);font-weight:700;letter-spacing:.6px">SELECT SUB-CATEGORY</div>
-<div id="modalMainCatTitle" class="shimmer-text" style="font-size:1.15rem;font-weight:800;margin-top:2px">--</div>
-</div>
-<button type="button" class="subcat-close-btn" onclick="closeSubCategoryModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-</div>
-<div id="subCategoryGrid" class="subcat-modal-grid"></div>
 </div>
 </div>
 
@@ -2203,213 +2021,51 @@ function populateDistrictsByDivision(divisionName, preselectDist = "") {
   distSel.innerHTML = `<option value="">Select District</option>` + districts.map(dist => `<option value="${dist}"${dist === preselectDist ? " selected" : ""}>${dist}</option>`).join("");
 }
 
-/* 11 STRUCTURED CATEGORIES FROM catagory.txt */
+/* Exact 14 Luxury Flat Categories (Identical to Retail & Wholesale) */
 const CATALOG_CATEGORIES = [
-  {
-    key: "electronics-gadgets",
-    label: "ELECTRONICS & GADGETS",
-    icon: "fa-solid fa-microchip",
-    subs: [
-      { key: "smartphones-tablets", label: "Smartphones & Tablets", desc: "Android Phones, iPhones, Tablets, Power Banks, Chargers, Cases" },
-      { key: "computers-laptops", label: "Computers & Laptops", desc: "Laptops, Desktop PCs, Monitors, Keyboards, Mouse, Printers, Networking" },
-      { key: "tv-audio-cameras", label: "TV, Audio & Cameras", desc: "Smart TVs, Soundbars, Headphones, Earbuds, DSLR & Action Cameras, Drones" },
-      { key: "smartwatches-wearables", label: "Smartwatches & Wearables", desc: "Smartwatches, Fitness Bands, VR Headsets, Smart Glasses" },
-      { key: "home-kitchen-appliances", label: "Home & Kitchen Appliances", desc: "Refrigerators, Washing Machines, ACs, Microwave Ovens, Blenders, Fans" }
-    ]
-  },
-  {
-    key: "fashion-apparel",
-    label: "FASHION & APPAREL",
-    icon: "fa-solid fa-shirt",
-    subs: [
-      { key: "mens-fashion", label: "Men’s Fashion", desc: "Shirts, T-Shirts, Pants, Jeans, Panjabi, Suits, Innerwear, Winter Wear" },
-      { key: "womens-fashion", label: "Women’s Fashion", desc: "Saree, Salwar Kameez, Kurtis, Tops, Western Wear, Hijab & Abaya, Lingerie" },
-      { key: "kids-baby-fashion", label: "Kids & Baby Fashion", desc: "Boys’ Clothing, Girls’ Clothing, Newborn Baby Sets, School Uniforms" },
-      { key: "footwear", label: "Footwear", desc: "Men’s Shoes, Women’s Heels & Flats, Sneakers, Sandals, Kids’ Footwear" },
-      { key: "bags-watches-accessories", label: "Bags, Watches & Accessories", desc: "Backpacks, Handbags, Wallets, Luggage, Wristwatches, Sunglasses, Jewelry" }
-    ]
-  },
-  {
-    key: "health-beauty-care",
-    label: "HEALTH, BEAUTY & PERSONAL CARE",
-    icon: "fa-solid fa-spa",
-    subs: [
-      { key: "skincare-makeup", label: "Skincare & Makeup", desc: "Face Wash, Moisturizers, Sunscreen, Serums, Foundation, Lipstick, Eye Makeup" },
-      { key: "hair-body-care", label: "Hair & Body Care", desc: "Shampoo, Conditioner, Hair Oil, Body Wash, Lotions, Deodorants" },
-      { key: "perfumes-grooming", label: "Perfumes & Grooming", desc: "Men’s & Women’s Perfumes, Trimmers, Shaving Kits, Beard Care" },
-      { key: "health-wellness", label: "Health & Wellness", desc: "Vitamins, Supplements, Protein Powder, First Aid, BP & Glucose Monitors" }
-    ]
-  },
-  {
-    key: "home-furniture-living",
-    label: "HOME, FURNITURE & LIVING",
-    icon: "fa-solid fa-couch",
-    subs: [
-      { key: "furniture", label: "Furniture", desc: "Sofa Sets, Beds, Wardrobes, Dining Tables, Office Chairs & Desks" },
-      { key: "home-decor-lighting", label: "Home Decor & Lighting", desc: "Wall Art, Curtains, Carpets, Mirrors, Showpieces, LED Lights & Lamps" },
-      { key: "kitchen-dining", label: "Kitchen & Dining", desc: "Cookware, Dinner Sets, Water Bottles, Lunch Boxes, Kitchen Organizers" },
-      { key: "bedding-bath", label: "Bedding & Bath", desc: "Bedsheets, Pillows, Blankets, Towels, Bathroom Accessories" },
-      { key: "cleaning-garden", label: "Cleaning & Garden", desc: "Mops, Detergents, Air Fresheners, Indoor Plants, Pots & Gardening Tools" }
-    ]
-  },
-  {
-    key: "groceries-food-essentials",
-    label: "GROCERIES & FOOD ESSENTIALS",
-    icon: "fa-solid fa-basket-shopping",
-    subs: [
-      { key: "cooking-essentials", label: "Cooking Essentials", desc: "Rice, Flour, Cooking Oil, Spices, Salt, Sugar, Lentils" },
-      { key: "fresh-produce", label: "Fresh Produce", desc: "Fresh Fruits, Vegetables, Fish, Meat, Eggs, Dairy Products" },
-      { key: "snacks-beverages", label: "Snacks & Beverages", desc: "Biscuits, Chips, Chocolates, Tea, Coffee, Juices, Soft Drinks" },
-      { key: "bakery-breakfast", label: "Bakery & Breakfast", desc: "Bread, Cakes, Honey, Jam, Oats, Cereals, Noodles" },
-      { key: "organic-frozen-foods", label: "Organic & Frozen Foods", desc: "Organic Honey & Ghee, Diet Foods, Frozen Snacks" }
-    ]
-  },
-  {
-    key: "mother-baby-kids",
-    label: "MOTHER, BABY & KIDS",
-    icon: "fa-solid fa-baby-carriage",
-    subs: [
-      { key: "baby-care-diapering", label: "Baby Care & Diapering", desc: "Diapers, Baby Wipes, Baby Lotion, Powder, Shampoo, Bath Tubs" },
-      { key: "feeding-nursing", label: "Feeding & Nursing", desc: "Baby Formula, Milk Bottles, Sterilizers, Breast Pumps, Baby Food" },
-      { key: "baby-gear-nursery", label: "Baby Gear & Nursery", desc: "Strollers, Baby Carriers, Walkers, Cribs, Car Seats" },
-      { key: "toys-learning", label: "Toys & Learning", desc: "Soft Toys, Action Figures, Board Games, Puzzles, RC Toys, Educational Kits" }
-    ]
-  },
-  {
-    key: "sports-fitness-outdoors",
-    label: "SPORTS, FITNESS & OUTDOORS",
-    icon: "fa-solid fa-dumbbell",
-    subs: [
-      { key: "gym-fitness", label: "Gym & Fitness", desc: "Dumbbells, Treadmills, Yoga Mats, Resistance Bands, Gym Gloves" },
-      { key: "sports-gear", label: "Sports Gear", desc: "Cricket, Football, Badminton, Tennis, Swimming & Cycling Accessories" },
-      { key: "activewear", label: "Activewear", desc: "Sports Jerseys, Tracksuits, Gym Shorts, Running Shoes" },
-      { key: "travel-camping", label: "Travel & Camping", desc: "Tents, Sleeping Bags, Travel Pillows, Flasks, Hiking Gear" }
-    ]
-  },
-  {
-    key: "automotive-tools-industrial",
-    label: "AUTOMOTIVE, TOOLS & INDUSTRIAL",
-    icon: "fa-solid fa-screwdriver-wrench",
-    subs: [
-      { key: "car-bike-accessories", label: "Car & Bike Accessories", desc: "Helmets, Riding Jackets, Car Chargers, Seat Covers, Polish & Cleaners" },
-      { key: "parts-tyres-lubricants", label: "Parts, Tyres & Lubricants", desc: "Engine Oil, Tyres, Batteries, Spare Parts, Brake Pads" },
-      { key: "power-hand-tools", label: "Power & Hand Tools", desc: "Drill Machines, Grinders, Screwdrivers, Wrenches, Toolboxes, Welding Machines" },
-      { key: "hardware-electrical", label: "Hardware & Electrical", desc: "Wires, Switches, Lights, Locks, Plumbing & Sanitary Fittings" },
-      { key: "industrial-safety", label: "Industrial & Safety", desc: "Commercial Machinery, Safety Helmets, Gloves, Fire Extinguishers" }
-    ]
-  },
-  {
-    key: "books-stationery-hobbies",
-    label: "BOOKS, STATIONERY & HOBBIES",
-    icon: "fa-solid fa-book-open",
-    subs: [
-      { key: "books", label: "Books", desc: "Fiction, Non-Fiction, Academic & Exam Guides, Religious Books, Children’s Books" },
-      { key: "office-school-stationery", label: "Office & School Stationery", desc: "Notebooks, Pens, Files, Calculators, Whiteboards, Packaging Materials" },
-      { key: "art-craft-music", label: "Art, Craft & Music", desc: "Paints, Brushes, Canvas, DIY Craft Kits, Guitars, Keyboards, Microphones" }
-    ]
-  },
-  {
-    key: "pet-supplies",
-    label: "PET SUPPLIES",
-    icon: "fa-solid fa-paw",
-    subs: [
-      { key: "pet-food", label: "Pet Food", desc: "Cat Food, Dog Food, Bird Seeds, Fish Food, Pet Treats" },
-      { key: "pet-care-accessories", label: "Pet Care & Accessories", desc: "Litter Boxes, Pet Shampoo, Collars, Leashes, Toys, Cages, Aquariums" }
-    ]
-  },
-  {
-    key: "digital-products-services",
-    label: "DIGITAL PRODUCTS, SERVICES & OTHERS",
-    icon: "fa-solid fa-cubes",
-    subs: [
-      { key: "digital-goods", label: "Digital Goods", desc: "Software Licenses, Mobile Recharge, Gift Cards, E-Books, Online Courses" },
-      { key: "services-custom-orders", label: "Services & Custom Orders", desc: "Repair Services, Event Tickets, Handmade & Eco-Friendly Crafts, Custom Printing" }
-    ]
-  }
+  { key: 'tools', label: 'tools', icon: 'fa-solid fa-screwdriver-wrench' },
+  { key: 'machinery', label: 'machinery', icon: 'fa-solid fa-gears' },
+  { key: 'materials', label: 'materials', icon: 'fa-solid fa-cubes' },
+  { key: 'watches-bracelets', label: 'watches & bracelets', icon: 'fa-regular fa-clock' },
+  { key: 'jewelry', label: 'jewelry', icon: 'fa-regular fa-gem' },
+  { key: 'fashion-apparel', label: 'fashion & apparel', icon: 'fa-solid fa-shirt' },
+  { key: 'footwear-bags', label: 'footwear & bags', icon: 'fa-solid fa-bag-shopping' },
+  { key: 'accessories', label: 'accessories', icon: 'fa-solid fa-glasses' },
+  { key: 'wall-art-clocks', label: 'wall art & clocks', icon: 'fa-solid fa-image' },
+  { key: 'lamps-lighting', label: 'lamps & lighting', icon: 'fa-regular fa-lightbulb' },
+  { key: 'furniture-living', label: 'furniture & living', icon: 'fa-solid fa-couch' },
+  { key: 'kids-toys', label: 'kids & toys', icon: 'fa-solid fa-puzzle-piece' },
+  { key: 'health-beauty', label: 'health & beauty', icon: 'fa-solid fa-wand-magic-sparkles' },
+  { key: 'luxury-gifts', label: 'luxury gifts', icon: 'fa-solid fa-gift' }
 ];
 
 function renderMainCategoriesGrid() {
   const container = document.getElementById("main-categories");
   if (!container) return;
   container.innerHTML = CATALOG_CATEGORIES.map(cat => `
-    <div class="cat-box" data-category-key="${cat.key}" onclick="pickMainCategory('${cat.key}')">
+    <div class="cat-box" data-category-key="${cat.key}" onclick="pickMainCategory('${cat.key}', true)">
       <i class="${cat.icon}"></i>
       <span>${cat.label}</span>
     </div>
   `).join("");
 }
 
-function pickMainCategory(catKey, preselectSubKey = "", autoAdvance = false) {
-  const catObj = CATALOG_CATEGORIES.find(c => c.key === catKey);
+function pickMainCategory(catKey, autoAdvance = false) {
   window.selectedCategoryValue = catKey;
+  window.selectedSubCategoryValue = "";
   const catInput = document.getElementById("selected-category-input");
+  const subInput = document.getElementById("selected-subcategory-input");
   if (catInput) catInput.value = catKey;
+  if (subInput) subInput.value = "";
 
   document.querySelectorAll("#main-categories .cat-box").forEach(b => {
     b.classList.toggle("clicked", b.dataset.categoryKey === catKey);
   });
 
-  const subWrapper = document.getElementById("subCategoryWrapper");
-  const activeTitle = document.getElementById("activeMainCatLabel");
-
-  if (!catObj || !subWrapper) return;
-
-  activeTitle.innerText = catObj.label;
-  subWrapper.style.display = "block";
-
-  const targetSub = preselectSubKey || "";
-  window.selectedSubCategoryValue = targetSub;
-  const subInput = document.getElementById("selected-subcategory-input");
-  if (subInput) subInput.value = targetSub;
-
   ensureAutoSKU();
 
-  if (autoAdvance && targetSub) {
-    setTimeout(() => nextUploadStep(3), 120);
-    return;
-  }
-
-  openSubCategoryModal(catKey, targetSub);
-}
-
-function openSubCategoryModal(catKey, targetSub = "") {
-  const catObj = CATALOG_CATEGORIES.find(c => c.key === (catKey || window.selectedCategoryValue));
-  const modal = document.getElementById("subCategoryModal");
-  const subGrid = document.getElementById("subCategoryGrid");
-  const modalTitle = document.getElementById("modalMainCatTitle");
-  if (!catObj || !modal || !subGrid) return;
-
-  const activeSub = targetSub || window.selectedSubCategoryValue || "";
-  if (modalTitle) modalTitle.innerText = catObj.label;
-
-  subGrid.innerHTML = catObj.subs.map((sub, idx) => `
-    <button type="button" class="subcat-modal-btn ${sub.key === activeSub ? "active" : ""}" data-sub-key="${sub.key}" onclick="pickSubCategory('${sub.key}', true)">
-      <span><span class="subcat-modal-num">${idx + 1}.</span>${sub.label}</span>
-      <i class="fa-solid fa-chevron-right" style="font-size:.78rem;color:var(--gold-solid)"></i>
-    </button>
-  `).join("");
-
-  modal.classList.add("active");
-}
-
-function closeSubCategoryModal() {
-  const modal = document.getElementById("subCategoryModal");
-  if (modal) modal.classList.remove("active");
-}
-
-function pickSubCategory(subKey, advanceStep = false) {
-  window.selectedSubCategoryValue = subKey;
-  const subInput = document.getElementById("selected-subcategory-input");
-  if (subInput) subInput.value = subKey;
-
-  document.querySelectorAll("#subCategoryGrid .subcat-pill").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.subKey === subKey);
-  });
-
-  ensureAutoSKU();
-  closeSubCategoryModal();
-  if (advanceStep) {
-    setTimeout(() => nextUploadStep(3), 120);
+  if (autoAdvance) {
+    setTimeout(() => nextUploadStep(3), 140);
   }
 }
 
@@ -2755,8 +2411,9 @@ function renderProductPage(page){
     const flag=getFlag(p.target_country||'bd');
     const isWholesaleMode=(p.upload_mode==='wholesale'||p.upload_mode==='both');
     const stockBadge=(!p.stock||Number(p.stock)>=999)?`<span style="font-size:.6rem;background:rgba(212,175,55,.15);color:#fcf6ba;padding:3px 7px;border-radius:6px;font-weight:800">MADE TO ORDER</span>`:`${p.stock}`;
-    const subLabel=p.sub_category?`<div style="font-size:.56rem;color:var(--gray)">${p.sub_category.replace(/-/g,' ').toUpperCase()}</div>`:'';
-    return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td><div>${(p.category||'').toUpperCase().replace(/-/g,' ')}</div>${subLabel}</td><td><div style="font-weight:700">Retail: ৳${rBdt.toLocaleString('en-US')} <span style="color:var(--gold-solid)">• Aff ${rAff}%</span></div><div style="font-size:.58rem;color:#4ade80">Net: ৳${netBdt.toLocaleString('en-US')} (7% Fee)</div>${isWholesaleMode?`<div style="font-size:.58rem;color:#fcf6ba">W: ${q1}+: ৳${w1.toLocaleString('en-US')} | ${q2}+: ৳${w2.toLocaleString('en-US')} (2% Fee • Aff ${wAff}%)</div>`:''}</td><td>${stockBadge}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+    const catObj=CATALOG_CATEGORIES.find(c=>c.key===p.category);
+    const catDisplay=catObj?catObj.label.toUpperCase():(p.category||'').toUpperCase().replace(/-/g,' ');
+    return `<tr><td style="color:var(--gold-solid);font-weight:800">${serial}</td><td><div style="display:flex;align-items:center;gap:8px"><img src="${p.image_url||'https://placehold.co/38x38/000/d4af37?text=PRD'}" class="prod-thumb" alt="prd"><div><strong>${p.title}</strong><div style="font-size:.58rem;color:var(--gold-solid);font-weight:700">SKU: ${skuText} • ${flag} ${p.discount_rate||0}% OFF</div></div></div></td><td><div>${catDisplay}</div></td><td><div style="font-weight:700">Retail: ৳${rBdt.toLocaleString('en-US')} <span style="color:var(--gold-solid)">• Aff ${rAff}%</span></div><div style="font-size:.58rem;color:#4ade80">Net: ৳${netBdt.toLocaleString('en-US')} (7% Fee)</div>${isWholesaleMode?`<div style="font-size:.58rem;color:#fcf6ba">W: ${q1}+: ৳${w1.toLocaleString('en-US')} | ${q2}+: ৳${w2.toLocaleString('en-US')} (2% Fee • Aff ${wAff}%)</div>`:''}</td><td>${stockBadge}</td><td><button onclick="editProduct('${safeId}')" style="background:rgba(212,175,55,.14);border:none;color:var(--gold-solid);padding:5px 9px;border-radius:7px;cursor:pointer;margin-right:4px"><i class="fa-solid fa-pen"></i></button><button onclick="deleteProduct('${safeId}')" style="background:rgba(255,42,133,.14);border:none;color:var(--pink);padding:5px 9px;border-radius:7px;cursor:pointer"><i class="fa-solid fa-trash"></i></button></td></tr>`;
   }).join('');
   const pagBar=document.getElementById('productPaginationBar');
   pagBar.innerHTML=totalPages<=1?'':Array.from({length:totalPages},(_,i)=>`<button type="button" class="page-btn ${i+1===currentProductPage?'active':''}" onclick="renderProductPage(${i+1})">${i+1}</button>`).join('');
@@ -2797,7 +2454,6 @@ function nextUploadStep(t){
   if(!document.getElementById('editingProductId').value&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached.`,false);return;}
   if(t===2&&!selectedModeValue){showCustomNotify("Select upload mode.",false);return;}
   if(t===3&&!window.selectedCategoryValue){showCustomNotify("Select a category first.",false);return;}
-  if(t===3&&!window.selectedSubCategoryValue){showCustomNotify("Select a sub-category first.",false);return;}
   if(t===4){
     if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Please upload at least ${MIN_REQUIRED_IMAGES} images.`,false);return;}
     if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);return;}
@@ -3284,9 +2940,6 @@ function resetUploadForm(){
   window.selectedCategoryValue='';
   window.selectedSubCategoryValue='';
   document.querySelectorAll('#main-categories .cat-box').forEach(b=>b.classList.remove('clicked'));
-  const subW=document.getElementById('subCategoryWrapper');
-  if(subW)subW.style.display='none';
-  closeSubCategoryModal();
   syncAllPricingLive();
   const b=document.getElementById('upload-next-btn-3');if(b)b.disabled=true;
   const qBtn=document.getElementById('quickSavePricingBtn');if(qBtn)qBtn.style.display='none';
@@ -3317,7 +2970,7 @@ async function editProduct(pid){
     const showW=selectedModeValue==='wholesale'||selectedModeValue==='both';
     document.getElementById('wholesale-price-row').style.display=showW?'block':'none';
 
-    if(p.category)pickMainCategory(p.category,p.sub_category||"",false);
+    if(p.category)pickMainCategory(p.category,false);
     uploadedImageUrls=p.images_json?JSON.parse(p.images_json):(p.image_url?[p.image_url]:[]);
     syncImageVariantSkus();
     renderImagePreviews();
@@ -3552,7 +3205,7 @@ async function submitMasterForm(ev){
   }
   const editingId=document.getElementById('editingProductId').value;
   if(!editingId&&cachedSellerProducts.length>=MAX_SELLER_PRODUCTS){showCustomNotify(`Max ${MAX_SELLER_PRODUCTS} products limit reached!`,false);return;}
-  if(!window.selectedCategoryValue||!window.selectedSubCategoryValue){showCustomNotify("Select both category and sub-category first.",false);updateUploadStepUI(2);return;}
+  if(!window.selectedCategoryValue){showCustomNotify("Select a category first.",false);updateUploadStepUI(2);return;}
   if(uploadedImageUrls.length<MIN_REQUIRED_IMAGES){showCustomNotify(`Please upload at least ${MIN_REQUIRED_IMAGES} images first.`,false);updateUploadStepUI(3);return;}
   if(getTotalVideoSeconds()>MAX_VIDEO_SECONDS){showCustomNotify(`Maximum ${MAX_VIDEO_SECONDS} seconds video allowed.`,false,true);updateUploadStepUI(3);return;}
 
@@ -3594,8 +3247,8 @@ async function submitMasterForm(ev){
     sku,
     product_code:sku,
     title:titleVal.slice(0,250),
-    category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"electronics-gadgets",
-    sub_category:window.selectedSubCategoryValue||document.getElementById('selected-subcategory-input')?.value||"",
+    category:window.selectedCategoryValue||document.getElementById('selected-category-input')?.value||"tools",
+    sub_category:"",
     upload_mode:selectedModeValue,
     currency:"BDT",
     retail_min_price:rBdt,
